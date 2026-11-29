@@ -875,10 +875,7 @@ class listener implements EventSubscriberInterface
 	 */
 	public function check_forum_permissions($event)
 	{
-		// Quick Reply has no checkbox. In the full editor an omitted checkbox means off.
-		$checked = $event['mode'] === 'reply' && $this->request->is_set_post('markdown_quick_reply')
-			? !empty($event['post_data']['enable_markdown'])
-			: $this->request->variable('enable_markdown', false, false, request::POST);
+		$checked = $this->request->variable('enable_markdown', false, false, request::POST);
 
 		$this->markdown_enabled = $checked && $this->post_markdown_allowed($event['forum_id']);
 		$event['post_data'] = array_merge($event['post_data'], [
