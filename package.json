@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "build": "npm run build-css",
-    "build-css": "sass --no-source-map --style=compressed theme/stylesheet.scss:theme/stylesheet.css",
-    "watch-css": "sass --no-source-map --watch --style=compressed theme/stylesheet.scss:theme/stylesheet.css"
+    "build-css": "sass --no-source-map --style=compressed styles/elegance/theme/stylesheet.scss:styles/elegance/theme/stylesheet.css",
+    "watch-css": "sass --no-source-map --watch --style=compressed styles/elegance/theme/stylesheet.scss:styles/elegance/theme/stylesheet.css"
   },
   "devDependencies": {
     "sass": "^1.89.2"
