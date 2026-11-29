@@ -101,12 +101,12 @@ class listener implements EventSubscriberInterface
 			'core.acp_board_config_edit_add' => 'acp_markdown_configuration',
 			'core.permissions' => 'acp_markdown_permissions',
 			'core.text_formatter_s9e_configure_after' => 'configure_markdown',
-			'core.text_formatter_s9e_parser_setup' => 'enable_markdown',
+			'core.text_formatter_s9e_parse_before' => 'enable_markdown',
 			'core.text_formatter_s9e_render_before' => 'plain_block_spacing',
 			'core.ucp_display_module_before' => 'ucp_markdown_status',
 			'core.ucp_prefs_post_data' => 'ucp_markdown_configuration',
 			'core.ucp_prefs_post_update_data' => 'ucp_markdown_configuration_data',
-			'core.posting_modify_default_variables' => 'default_post_data',
+			'core.posting_modify_post_data' => 'default_post_data',
 			'core.posting_modify_message_text' => 'check_forum_permissions',
 			'core.posting_modify_submit_post_before' => 'add_post_data',
 			'core.submit_post_modify_sql_data' => 'save_post_data',
@@ -466,6 +466,19 @@ class listener implements EventSubscriberInterface
 	public function enable_markdown($event)
 	{
 		$parser = $event['parser']->get_parser();
+		// phpBB can reuse the formatter after the posting option has changed.
+		foreach (['Escaper', 'Litedown', 'PipeTables', 'TaskLists'] as $plugin)
+		{
+			if ($this->markdown_enabled)
+			{
+				$parser->enablePlugin($plugin);
+			}
+			else
+			{
+				$parser->disablePlugin($plugin);
+			}
+		}
+
 		if ($this->markdown_enabled)
 		{
 			$parser->disablePlugin('MarkdownPlainLineBreaks');
@@ -480,10 +493,6 @@ class listener implements EventSubscriberInterface
 			}
 		}, '/\n/');
 		$parser->enablePlugin('MarkdownPlainLineBreaks');
-		$parser->disablePlugin('Escaper');
-		$parser->disablePlugin('Litedown');
-		$parser->disablePlugin('PipeTables');
-		$parser->disablePlugin('TaskLists');
 	}
 
 	/**
@@ -846,17 +855,14 @@ class listener implements EventSubscriberInterface
 	 */
 	public function default_post_data($event)
 	{
-		if (isset($event['post_data']['enable_markdown']))
+		if ($event['mode'] === 'edit' && isset($event['post_data']['enable_markdown']))
 		{
 			return;
 		}
 
-		// New posts use the account default; edits retain the saved post setting.
+		// A quote starts a new reply even though phpBB loads the quoted post's data.
 		$event['post_data'] = array_merge($event['post_data'], [
-			'enable_markdown' => !empty($this->user->data['user_allow_markdown']) &&
-				!empty($this->config['allow_post_markdown']) &&
-				!empty($this->auth->acl_get('f_markdown', $event['post_data']['forum_id'])) &&
-				!empty($this->auth->acl_get('u_post_markdown'))
+			'enable_markdown' => !empty($this->user->data['user_allow_markdown'])
 		]);
 	}
 
@@ -869,15 +875,15 @@ class listener implements EventSubscriberInterface
 	 */
 	public function check_forum_permissions($event)
 	{
-		$event['post_data'] = array_merge($event['post_data'], [
-			'enable_markdown' => $this->request->variable('enable_markdown', false)
-		]);
+		// Quick Reply has no checkbox. In the full editor an omitted checkbox means off.
+		$checked = $event['mode'] === 'reply' && $this->request->is_set_post('markdown_quick_reply')
+			? !empty($event['post_data']['enable_markdown'])
+			: $this->request->variable('enable_markdown', false, false, request::POST);
 
-		$this->markdown_enabled = !empty($this->config['allow_markdown']) &&
-			!empty($this->config['allow_post_markdown']) &&
-			!empty($this->auth->acl_get('f_markdown', $event['forum_id'])) &&
-			!empty($this->auth->acl_get('u_post_markdown')) &&
-			!empty($event['post_data']['enable_markdown']);
+		$this->markdown_enabled = $checked && $this->post_markdown_allowed($event['forum_id']);
+		$event['post_data'] = array_merge($event['post_data'], [
+			'enable_markdown' => $this->markdown_enabled
+		]);
 
 		if (!$this->markdown_enabled && $this->request->is_set_post('message'))
 		{
@@ -940,10 +946,7 @@ class listener implements EventSubscriberInterface
 	 */
 	public function posting_template_variables($event)
 	{
-		$allowed = !empty($this->config['allow_markdown']) &&
-			!empty($this->config['allow_post_markdown']) &&
-			!empty($this->auth->acl_get('f_markdown', $event['forum_id'])) &&
-			!empty($this->auth->acl_get('u_post_markdown'));
+		$allowed = $this->post_markdown_allowed($event['forum_id']);
 
 		$event['page_data'] = array_merge($event['page_data'], [
 			'S_MARKDOWN_ALLOWED' => $allowed,
@@ -955,6 +958,14 @@ class listener implements EventSubscriberInterface
 			),
 			'S_MARKDOWN_CHECKED' => (!empty($event['post_data']['enable_markdown']) ? ' checked="checked"' : '')
 		]);
+	}
+
+	private function post_markdown_allowed($forum_id)
+	{
+		return !empty($this->config['allow_markdown']) &&
+			!empty($this->config['allow_post_markdown']) &&
+			!empty($this->auth->acl_get('f_markdown', $forum_id)) &&
+			!empty($this->auth->acl_get('u_post_markdown'));
 	}
 
 	/**
