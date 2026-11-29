@@ -874,7 +874,6 @@ li.breadcrumbs span:first-child > a {
 	border-left-width: 0;
 	border-right-width: 1px;
 	float: right;
-	padding: 3px;
 }
 
 .rtl .button-search,

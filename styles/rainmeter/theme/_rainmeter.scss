@@ -1,0 +1,673 @@
+html.rainmeter-style {
+	color-scheme: if($rainmeter-dark, dark, light);
+}
+
+// This style has its own dark palette. Prevent the legacy extension from
+// inverting it when a visitor has a dark mode cookie from another style.
+html.rainmeter-style.darkmode,
+html.rainmeter-style.darkmode :is(img, iframe, video, .adsbygoogle) {
+	filter: none;
+}
+
+#callLight,
+#callDark {
+	display: none !important;
+}
+
+body#phpbb:not(.simple) {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100dvh;
+	padding-block-end: 0;
+	background:
+		radial-gradient(ellipse 46% 360px at left top, rainmeter-color(glow-left), transparent),
+		radial-gradient(ellipse 65% 480px at 83% 190px, rainmeter-color(glow-right), transparent 85%),
+		$page-background;
+
+	#wrap {
+		background: transparent;
+		border: 0;
+		box-shadow: none;
+
+		@media (width > 700px) {
+			padding-inline: 0;
+		}
+	}
+}
+
+#page-header {
+	margin-top: 16px;
+}
+
+a:focus-visible,
+button:focus-visible {
+	outline: 2px solid $primary-color;
+	outline-offset: 3px;
+}
+
+.navbar.tabbed,
+.navbar.secondary {
+	box-shadow: none;
+}
+
+#page-header .forum-nav-row {
+	display: flex;
+	align-items: center;
+	gap: 8px 16px;
+
+	&::after {
+		display: none;
+	}
+
+	.nav-tabs {
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	.forum-nav-search {
+		flex: 0 0 auto;
+		margin-inline-start: auto;
+
+		fieldset {
+			display: flex;
+		}
+
+		.inputbox,
+		.button {
+			box-sizing: border-box;
+			height: $tab-height;
+		}
+
+		.button {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+		}
+	}
+}
+
+@media (max-width: 700px) {
+	#page-header .forum-nav-row {
+		gap: 8px;
+		padding-inline: 8px;
+
+		.forum-nav-search {
+			width: min(46%, 210px);
+
+			.search-box {
+				float: none;
+			}
+
+			fieldset {
+				min-inline-size: 0;
+			}
+
+			.inputbox {
+				flex: 1 1 0;
+				min-width: 0;
+			}
+
+			.button {
+				flex: 0 0 auto;
+			}
+		}
+	}
+}
+
+@media (max-width: 359px) {
+	#page-header .forum-nav-row {
+		flex-wrap: wrap;
+
+		.forum-nav-search {
+			width: 100%;
+		}
+	}
+}
+
+#page-header .navbar.secondary:has(> ul > li:not(.responsive-menu)) {
+	margin-block: 8px 10px;
+
+	> ul > li {
+		margin-inline-end: 8px;
+	}
+}
+
+.post:not(.reported),
+.forabg,
+.forumbg:not(.forumbg-table) {
+	background-image: none;
+	border-color: $content-border-color;
+	box-shadow: none;
+}
+
+.forabg,
+.forumbg:not(.forumbg-table) {
+	background-color: mix($block-background, $page-background, 40%);
+}
+
+.post.bg1:not(.reported) {
+	background-color: mix($block-background, $page-background, if($rainmeter-dark, 40%, 80%));
+}
+
+.post.bg2:not(.reported) {
+	background-color: mix($block-background, $page-background, if($rainmeter-dark, 25%, 66%));
+}
+
+// Extend the heading through the panel padding, stopping at its border.
+.forabg ul.topiclist > li.header,
+.forumbg:not(.forumbg-table) ul.topiclist > li.header {
+	margin: -4px -4px 0;
+	border-bottom: 1px solid $content-border-color;
+}
+
+.forabg ul.topiclist > li.header,
+.forumbg ul.topiclist > li.header {
+	background: if($rainmeter-dark, $block-background, mix($content-border-color, $page-background, 45%));
+	box-shadow: none;
+	filter: none;
+	color: $text-color;
+
+	a,
+	a:hover {
+		color: $link-color;
+	}
+}
+
+table.table1 thead th {
+	background-image: none;
+	box-shadow: none;
+}
+
+@media (max-width: 700px) {
+	#page-header {
+		margin-top: 8px;
+	}
+}
+
+.navbar.forum-breadcrumbs {
+	background: rgba($primary-color, 0.045);
+	border-color: transparent;
+	box-shadow: none;
+}
+
+@if $rainmeter-dark {
+	.button.button-search,
+	.button.button-search-end {
+		background: $button-bg;
+		border-color: $input-border;
+		color: $primary-color;
+
+		.icon {
+			color: inherit;
+		}
+
+		&:hover,
+		&:focus-visible {
+			background: $control-hover-bg;
+			border-color: $control-hover-border;
+			color: $control-hover-color;
+		}
+
+		&:focus-visible {
+			outline: 2px solid $primary-color;
+			outline-offset: 2px;
+		}
+	}
+}
+
+/* Keep underlines for link interaction across inherited styles. */
+a[href] {
+	text-decoration-line: none !important;
+
+	&:not(:where(.button, .button1, .button2, .button3, #navigation a, .site-header-band a, #page-header a)):is(:hover, :focus-visible) {
+		text-decoration-line: underline !important;
+	}
+}
+
+.site-header .brand .brand-light {
+	display: if($rainmeter-dark, none, block);
+}
+
+.site-header .brand .brand-dark {
+	display: if($rainmeter-dark, block, none);
+}
+
+.rainmeter-page {
+	flex: 1 0 auto;
+}
+
+.rainmeter-footer {
+	margin-block-start: 24px;
+	padding-block: 16px;
+	background: rainmeter-color(header);
+	color: $muted-color;
+	font-size: 0.8rem;
+	font-weight: 600;
+}
+
+.rainmeter-footer-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	align-items: center;
+	gap: 8px 16px;
+}
+
+.rainmeter-footer-timezone {
+	text-align: center;
+}
+
+.rainmeter-footer-acp {
+	white-space: nowrap;
+}
+
+.rainmeter-theme-control {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 4px 16px;
+
+	button {
+		padding: 0;
+		border: 0;
+		font: inherit;
+		font-weight: 600;
+		color: $link-color;
+		background: transparent;
+		cursor: pointer;
+
+		&:hover {
+			color: $link-hover-color;
+		}
+	}
+}
+
+@media (max-width: 700px) {
+	.rainmeter-footer-row {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 8px;
+		padding-inline: 12px;
+	}
+}
+
+@media (width > 700px) {
+	.section-viewtopic .post.profile-visible::before {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: 0;
+		inline-size: $profile-width + 10px;
+		box-sizing: border-box;
+		border-start-start-radius: inherit;
+		border-end-start-radius: inherit;
+		background: rgba($primary-color, if($rainmeter-dark, 0.06, 0.05));
+		border-inline-end: 1px solid rgba($primary-color, 0.13);
+		pointer-events: none;
+	}
+
+	.section-viewtopic .postprofile {
+		border: 0;
+	}
+
+	.section-viewtopic .postprofile + .postbody > div {
+		padding-inline-start: 10px;
+	}
+}
+
+.search-box .button.button-search-end {
+	border-radius: 0;
+	border-start-end-radius: $big-button-border-radius;
+	border-end-end-radius: $big-button-border-radius;
+}
+
+// Draw the shared edge without changing the width of either search button.
+.button.button-search-end:is(:hover, :focus-visible) {
+	box-shadow: inset 1px 0 $control-hover-border;
+}
+
+.rtl .button.button-search-end:is(:hover, :focus-visible) {
+	box-shadow: inset -1px 0 $control-hover-border;
+}
+
+h2:is(.topic-title, .forum-title, .posting-title) {
+	margin-block: 16px 12px;
+
+	&,
+	> a {
+		color: if($rainmeter-dark, mix(#fff, $text-color, 65%), $text-color);
+		font-weight: 650;
+	}
+}
+
+.section-viewtopic .action-bar.bar-top {
+	margin-block: 0 14px;
+}
+
+.forumbg:has(> .inner > ul.topiclist.topics) {
+	padding: 0;
+
+	> .inner > ul.topiclist > li.header {
+		margin: 0;
+	}
+
+	> .inner > ul.topiclist.topics > li.row {
+		padding-inline: 4px;
+		border: 0;
+
+		&:is(.announce, .global-announce, .sticky):not(.reported) {
+			background-color: if($rainmeter-dark, #262c30, mix(#df9b55, $block-background, 13%));
+		}
+
+		& + li.row {
+			border-top: 1px solid mix($primary-color, $content-border-color, 22%);
+		}
+
+		&:last-child {
+			border-end-start-radius: inherit;
+			border-end-end-radius: inherit;
+		}
+	}
+
+	> .inner,
+	> .inner > ul.topiclist.topics {
+		border-radius: inherit;
+	}
+}
+
+.section-viewforum #page-body {
+	> .action-bar.bar-top,
+	> .action-bar.bar-bottom,
+	> .forumbg + .forumbg {
+		margin-block-start: 16px;
+	}
+
+	> .action-bar.bar-top {
+		margin-block-end: 14px;
+	}
+}
+
+.forum-description:not(.toggle),
+ul.topiclist.topics > li.row {
+	color: $muted-color;
+}
+
+// Match the website's dark prose and emphasis colors.
+@if $rainmeter-dark {
+	.post .postbody .content {
+		color: $muted-color;
+
+		b,
+		strong {
+			color: $text-color;
+		}
+	}
+}
+
+.bottom-breadcrumb-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin-block-start: 24px;
+
+	&::after {
+		display: none;
+	}
+
+	.bottom-breadcrumbs {
+		flex: 0 0 100%;
+		min-width: 0;
+	}
+
+	> .jumpbox {
+		margin-inline-start: auto;
+	}
+}
+
+.section-viewtopic .post.has-profile > .inner {
+	padding-block-start: 10px;
+}
+
+.section-viewtopic .postbody .rainmeter-post-heading {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+
+	> h3 {
+		flex: 1 1 auto;
+		min-width: 0;
+		margin-inline: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	> .post-buttons {
+		flex: 0 1 auto;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 3px;
+		position: relative;
+		inset: auto;
+		margin: 0;
+
+		> li {
+			margin: 0;
+		}
+	}
+}
+
+@media (width > 700px) {
+	ul.topiclist.forums > li.row > dl.row-item {
+		display: flex;
+		align-items: center;
+
+		&::before,
+		&::after {
+			display: none;
+		}
+
+		> dt {
+			flex: 1 1 0;
+			min-width: 0;
+			width: auto;
+		}
+
+		> dt,
+		> dt > .list-inner {
+			margin-inline: 0;
+		}
+
+		> dd {
+			flex: 0 0 auto;
+		}
+	}
+}
+
+@media (max-width: 700px) {
+	#format-buttons {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px;
+
+		> .button,
+		> select {
+			margin: 0;
+		}
+	}
+
+	#attach-panel .attach-controls {
+		display: flex;
+		float: none;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px;
+
+		> .button2 {
+			margin: 0;
+		}
+	}
+}
+
+@media (width > 700px) {
+	#attach-panel .attach-controls {
+		display: inline-flex;
+		align-items: center;
+		white-space: nowrap;
+
+		> .button2 {
+			flex: none;
+		}
+	}
+}
+
+.post-timestamp {
+	color: $muted-color;
+	font-size: 0.9em;
+}
+
+@media (width > 700px) {
+	#format-buttons > :is(.button, select) {
+		margin-block-end: 5px;
+	}
+}
+
+.action-bar > .button,
+#postform .submit-buttons :is(.button1, .button2) {
+	font-family: $font-family;
+	font-size: $nav-primary-font-size;
+	font-weight: 500;
+}
+
+#postform .submit-buttons :is(.button1, .button2) {
+	box-sizing: border-box;
+	min-height: $button-outer-height;
+	padding: $button-top-padding $button-side-padding;
+	line-height: $button-line-height;
+	border-color: $button-border;
+	border-radius: $big-button-border-radius;
+	background: $button-bg;
+	color: $primary-color;
+
+	&.default-submit-action {
+		border-color: $primary-color;
+		background: $control-hover-bg;
+	}
+
+	&:hover,
+	&:focus-visible {
+		border-color: $control-hover-border;
+		background: $control-hover-bg;
+		color: $control-hover-color;
+	}
+
+	&.default-submit-action:is(:hover, :focus-visible) {
+		background: $primary-color;
+		border-color: $primary-color;
+		color: $overlay-color;
+	}
+
+	&:focus-visible {
+		outline: 2px solid $primary-color;
+		outline-offset: 2px;
+	}
+}
+
+@media (max-width: 700px) {
+	.section-viewtopic .post.has-profile {
+		.postprofile {
+			min-height: 0;
+			border: 0;
+			padding-block-end: 0;
+			margin-block-end: 8px;
+			line-height: 1.25;
+		}
+
+		.postprofile :is(.has-avatar, .no-avatar) .avatar-container {
+			padding-inline: 0;
+			margin-inline-end: 8px;
+		}
+
+		.postprofile .avatar {
+			margin-inline: 0;
+		}
+
+		.rainmeter-post-heading {
+			align-items: center;
+
+			> h3 {
+				padding-block-start: 0;
+				margin-block-end: 0 !important;
+				font-size: $input-button-font-size;
+			}
+		}
+
+		.postbody p.author {
+			margin-block-end: 0;
+			padding-block-end: 6px;
+		}
+	}
+}
+
+#postform > .panel:has(> .inner > fieldset.submit-buttons) {
+	margin: 12px 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+}
+
+// Separate unread titles from the blue used for regular links.
+ul.topiclist.topics dt:has(> .row-item-link) .topictitle {
+	color: if($rainmeter-dark, #e8b471, #a65300);
+}
+
+.post.unreadpost .rainmeter-post-heading > h3 > a {
+	color: if($rainmeter-dark, #e8b471, #87501e);
+}
+
+@if $rainmeter-dark {
+	.avatar img,
+	.profile-avatar img {
+		background-color: $avatar-background;
+		border-radius: $big-button-border-radius;
+	}
+}
+
+.section-viewtopic .postprofile > dd:not(.profile-rank, .profile-warnings) {
+	color: $muted-color;
+
+	> strong,
+	> a,
+	> .dropdown-container > .dropdown-trigger {
+		color: inherit;
+	}
+
+	> a:hover,
+	> .dropdown-container > .dropdown-trigger:hover {
+		color: $link-hover-color;
+	}
+}
+
+@media (width > 700px) {
+	.section-viewtopic .postprofile {
+		> dt,
+		> .profile-rank {
+			margin-inline: 0 10px;
+			text-align: center;
+		}
+
+		.avatar-container {
+			margin-inline: auto;
+			margin-block-end: 3px;
+		}
+
+		.avatar {
+			display: inline-block;
+			float: none;
+		}
+	}
+}

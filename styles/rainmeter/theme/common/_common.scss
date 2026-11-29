@@ -324,7 +324,6 @@ $nav-alert-font-size:		9px !default;
 .navbar {
 	$navtabs-border-radius: min(5px, $border-radius) !default;
 	$navtabs-border-radius-small: max(0px, $navtabs-border-radius - 2) !default;
-	$tab-height: $nav-primary-font-size + 18px !default;
 	$tab-padding: 12px !default;
 	$tab-padding-glyph: 8px !default;
 
@@ -1859,7 +1858,7 @@ $pagination-link-line-height:		$font-size !default;
 	width: 24px;
 	height: 24px;
 	overflow: hidden;
-	text-decoration: none !important;
+	text-decoration: none;
 	background: transparent none 0 0 no-repeat;
 	margin-top: -12px;
 	margin-right: -36px;

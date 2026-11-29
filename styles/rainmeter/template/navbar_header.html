@@ -4,16 +4,6 @@
 	<!-- IF S_DISPLAY_SEARCH -->
 		<li class="separator"></li>
 		<li>
-			<a href="https://www.rainmeter.net" role="menuitem">
-				<i class="icon fa-home fa-fw icon-blue" aria-hidden="true"></i><span>Rainmeter Home</span>
-			</a>
-		</li>
-		<li>
-			<a href="http://docs.rainmeter.net" role="menuitem">
-				<i class="icon fa-question-circle fa-fw icon-blue" aria-hidden="true"></i><span>Documentation</span>
-			</a>
-		</li>
-		<li>
 			<a href="https://web.libera.chat/#rainmeter">
 				<i class="icon fa-comment fa-fw icon-blue" aria-hidden="true"></i><span>WebIRC</span>
 			</a>
@@ -65,13 +55,27 @@
 {% endset %}
 
 {% set quick_links_last_block %}
+	<!-- IF U_CONTACT_US -->
+		<li><a href="{U_CONTACT_US}" role="menuitem"><i class="icon fa-envelope fa-fw" aria-hidden="true"></i><span>{L_CONTACT_US}</span></a></li>
+	<!-- ENDIF -->
+	<!-- EVENT overall_footer_teamlink_before -->
+	<!-- IF U_TEAM -->
+		<li><a href="{U_TEAM}" role="menuitem"><i class="icon fa-shield fa-fw" aria-hidden="true"></i><span>{L_THE_TEAM}</span></a></li>
+	<!-- ENDIF -->
+	<!-- EVENT overall_footer_teamlink_after -->
+	<!-- IF not S_IS_BOT -->
+		<!-- IF S_DISPLAY_MEMBERLIST -->
+			<li><a href="{U_MEMBERLIST}" title="{L_MEMBERLIST_EXPLAIN}" role="menuitem"><i class="icon fa-group fa-fw" aria-hidden="true"></i><span>{L_MEMBERLIST}</span></a></li>
+		<!-- ENDIF -->
+		<li><a href="{U_DELETE_COOKIES}" data-ajax="true" data-refresh="true" role="menuitem"><i class="icon fa-trash fa-fw" aria-hidden="true"></i><span>{L_DELETE_COOKIES}</span></a></li>
+	<!-- ENDIF -->
 	<!-- EVENT navbar_header_quick_links_after -->
 {% endset %}
 
 {% set quick_links_all %}{{ quick_links_first_block|trim }}{{ quick_links_last_block|trim }}{% endset %}
 
 <div class="navbar tabbed not-static" role="navigation">
-	<div class="inner page-width">
+	<div class="inner page-width forum-nav-row">
 		<div class="nav-tabs" data-current-page="<!-- IF $NAV_SECTION -->{$NAV_SECTION}<!-- ELSE -->{SCRIPT_NAME}<!-- ENDIF -->">
 			<ul class="leftside">
 				<li id="quick-links" class="quick-links tab responsive-menu dropdown-container{% if quick_links_all == '' %} empty{% endif %}">
@@ -81,7 +85,7 @@
 						<ul class="dropdown-contents" role="menu">
 							{{ quick_links_first_block }}
 							{% if quick_links_last_block|trim %}
-								<li class="separator"></li>
+								{% if quick_links_first_block|trim %}<li class="separator"></li>{% endif %}
 								{{ quick_links_last_block }}
 							{% endif %}
 						</ul>
@@ -201,10 +205,13 @@
 				<!-- ENDIF -->
 			</ul>
 		</div>
+		{% if definition.SEARCH_IN_NAVBAR == 1 && definition.SEARCH_BOX %}
+			<div class="forum-nav-search">{$SEARCH_BOX}</div>
+		{% endif %}
 	</div>
 </div>
 
-<div class="navbar secondary{% if definition.SEARCH_IN_NAVBAR == 1 && definition.SEARCH_BOX %} with-search{% endif %}">
+<div class="navbar secondary">
 	<ul role="menubar">
 		{% set secondary_links %}
 		<!-- EVENT secondary_navlinks_before -->
@@ -224,19 +231,7 @@
 		{% endset %}
 		{% if secondary_links|trim %}
 			{{ secondary_links }}
-			<!-- IF $NAVLINKS_SHOW_DEFAULT && S_DISPLAY_SEARCH -->
-				<li class="small-icon icon-search{% if definition.SEARCH_IN_NAVBAR == 1 && definition.SEARCH_BOX %} responsive-hide{% endif %}"><a href="{U_SEARCH}">{L_SEARCH}</a></li>
-				<!-- IF S_USER_LOGGED_IN -->
-					<li class="small-icon icon-new-posts"><a href="{U_SEARCH_NEW}" role="menuitem">{L_SEARCH_NEW}</a></li>
-				<!-- ENDIF -->
-			<!-- ENDIF -->
 		{% else %}
-			<!-- IF S_DISPLAY_SEARCH -->
-				<li class="small-icon icon-search{% if definition.SEARCH_IN_NAVBAR == 1 && definition.SEARCH_BOX %} responsive-hide{% endif %}"><a href="{U_SEARCH}">{L_SEARCH}</a></li>
-				<!-- IF S_USER_LOGGED_IN -->
-					<li class="small-icon icon-new-posts"><a href="{U_SEARCH_NEW}" role="menuitem">{L_SEARCH_NEW}</a></li>
-				<!-- ENDIF -->
-			<!-- ENDIF -->
 			<!-- IF not S_REGISTERED_USER -->
 				<li class="small-icon icon-login"><a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}">{L_LOGIN_LOGOUT}</a></li>
 				<!-- IF S_REGISTER_ENABLED -->
@@ -247,45 +242,17 @@
 			<!-- ENDIF -->
 		{% endif %}
 
-		{% if definition.SEARCH_IN_NAVBAR == 1 && definition.SEARCH_BOX %}
-			<li class="search-box not-responsive">{$SEARCH_BOX}</li>
-		{% endif %}
+		<!-- IF $SHOW_MARK_FORUMS and U_MARK_FORUMS -->
+			<li><a href="{U_MARK_FORUMS}" accesskey="m" data-ajax="mark_forums_read"><i class="icon fa-check fa-fw" aria-hidden="true"></i> {L_MARK_FORUMS_READ}</a></li>
+		<!-- ENDIF -->
+		<!-- IF S_DISPLAY_SEARCH and S_USER_LOGGED_IN -->
+			<li><a href="{U_SEARCH_NEW}"><i class="icon fa-file-o fa-fw" aria-hidden="true"></i> {L_SEARCH_NEW}</a></li>
+		<!-- ENDIF -->
 	</ul>
 </div>
 
 <!-- DEFINE $BREADCRUMBS -->
-<div class="navbar">
-	<ul id="nav-breadcrumbs" class="nav-breadcrumbs linklist navlinks" role="menubar">
-		<!-- DEFINE $MICRODATA = ' itemtype="http://schema.org/ListItem" itemprop="itemListElement" itemscope' -->
-		{% set navlink_position = 1 %}
-		<!-- EVENT overall_header_breadcrumbs_before -->
-		<li class="breadcrumbs" itemscope itemtype="http://schema.org/BreadcrumbList">
-			<!-- IF U_SITE_HOME -->
-				<span class="crumb" {$MICRODATA}><a href="{U_SITE_HOME}" itemtype="https://schema.org/Thing" itemscope itemprop="item" data-navbar-reference="home"><i class="icon fa-home fa-fw" aria-hidden="true"></i><span itemprop="name">{L_SITE_HOME}</span></a><meta itemprop="position" content="{{ navlink_position }}{% set navlink_position = navlink_position + 1 %}" /></span>
-			<!-- ENDIF -->
-			<!-- EVENT overall_header_breadcrumb_prepend -->
-				<span class="crumb" {$MICRODATA}><a href="{U_INDEX}" itemtype="https://schema.org/Thing" itemscope itemprop="item" accesskey="h" data-navbar-reference="index"><!-- IF not U_SITE_HOME --><i class="icon fa-home fa-fw"></i><!-- ENDIF --><span itemprop="name">{L_INDEX}</span></a><meta itemprop="position" content="{{ navlink_position }}{% set navlink_position = navlink_position + 1 %}" /></span>
-
-			<!-- BEGIN navlinks -->
-				{% set NAVLINK_NAME = navlinks.BREADCRUMB_NAME | default(navlinks.FORUM_NAME) %}
-				{% set NAVLINK_LINK = navlinks.U_BREADCRUMB | default(navlinks.U_VIEW_FORUM) %}
-				<!-- EVENT overall_header_navlink_prepend -->
-				<span class="crumb" {$MICRODATA}<!-- IF navlinks.MICRODATA --> {navlinks.MICRODATA}<!-- ENDIF -->><a href="{{ NAVLINK_LINK }}" itemtype="https://schema.org/Thing" itemscope itemprop="item"><span itemprop="name">{{ NAVLINK_NAME }}</span></a><meta itemprop="position" content="{{ navlink_position }}{% set navlink_position = navlink_position + 1 %}" /></span>
-				<!-- EVENT overall_header_navlink_append -->
-			<!-- END navlinks -->
-			<!-- EVENT overall_header_breadcrumb_append -->
-		</li>
-		<!-- EVENT overall_header_breadcrumbs_after -->
-
-		<!-- IF S_DISPLAY_SEARCH and not S_IN_SEARCH -->
-			<li class="rightside responsive-search">
-				<a href="{U_SEARCH}" title="{L_SEARCH_ADV_EXPLAIN}" role="menuitem">
-					<i class="icon fa-search fa-fw" aria-hidden="true"></i><span class="sr-only">{L_SEARCH}</span>
-				</a>
-			</li>
-		<!-- ENDIF -->
-	</ul>
-</div>
+<!-- INCLUDE forum_breadcrumbs.html -->
 <!-- ENDDEFINE -->
 <!-- IF $WRAP_HEADER != 0 -->
 	{$BREADCRUMBS}

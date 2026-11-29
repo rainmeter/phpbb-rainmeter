@@ -22,7 +22,7 @@ ul.topiclist li {
 			margin-top: -8px;
 			height: 16px;
 			width: 16px;
-			text-decoration: none !important;
+			text-decoration: none;
 			outline-style: none !important;
 			color: inherit;
 			transition: opacity 0.3s ease;
@@ -437,7 +437,6 @@ dd.option {
 	}
 	a {
 		background: none !important;
-		text-decoration: underline !important;
 		border-width: 0 !important;
 	}
 	span.arrow {
@@ -1172,11 +1171,36 @@ dd.profile-contact {
 }
 
 .no-avatar .avatar-container {
+	position: relative;
 	display: block;
+	box-sizing: border-box;
 	width: 92px;
 	height: 92px;
-	background: transparent none 50% 50% no-repeat;
-	background-size: cover;
+	border-radius: $big-button-border-radius;
+	background: $avatar-background;
+
+	&::before,
+	&::after {
+		content: '';
+		position: absolute;
+		background: rgba($muted-color, 0.58);
+	}
+
+	&::before {
+		inset-block-start: 19%;
+		inset-inline-start: 36%;
+		width: 28%;
+		height: 28%;
+		border-radius: 50%;
+	}
+
+	&::after {
+		inset-block-end: 17%;
+		inset-inline-start: 21%;
+		width: 58%;
+		height: 31%;
+		border-radius: 50% 50% 20% 20%;
+	}
 }
 
 // Profile used on view-profile

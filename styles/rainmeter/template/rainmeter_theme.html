@@ -1,0 +1,52 @@
+<link id="rainmeter-dark-stylesheet" href="{T_THEME_PATH}/stylesheet-dark.css?assets_version={T_ASSETS_VERSION}" rel="stylesheet" media="screen and (prefers-color-scheme: dark)">
+<script>
+(function () {
+	var stylesheet = document.getElementById('rainmeter-dark-stylesheet');
+	var system = window.matchMedia('(prefers-color-scheme: dark)');
+	var preference;
+	var toggle;
+
+	try {
+		preference = localStorage.getItem('rainmeter-forum-theme');
+	} catch (error) {
+		// The system preference still works when storage is unavailable.
+	}
+
+	function isDark() {
+		return preference === 'dark' || (preference !== 'light' && system.matches);
+	}
+
+	function update() {
+		var dark = isDark();
+		stylesheet.media = preference === 'dark' ? 'screen' :
+			preference === 'light' ? 'not all' : 'screen and (prefers-color-scheme: dark)';
+
+		if (toggle) {
+			toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+			toggle.querySelector('i').className = dark ? 'icon fa-sun-o' : 'icon fa-moon-o';
+			toggle.querySelector('span').textContent = dark ? 'Light theme' : 'Dark theme';
+		}
+	}
+
+	update();
+	system.addEventListener('change', update);
+	document.addEventListener('DOMContentLoaded', function () {
+		toggle = document.getElementById('rainmeter-theme-toggle');
+		if (!toggle) {
+			return;
+		}
+
+		update();
+		toggle.hidden = false;
+		toggle.addEventListener('click', function () {
+			preference = isDark() ? 'light' : 'dark';
+			try {
+				localStorage.setItem('rainmeter-forum-theme', preference);
+			} catch (error) {
+				// Apply the selection even when it cannot be saved.
+			}
+			update();
+		});
+	});
+})();
+</script>

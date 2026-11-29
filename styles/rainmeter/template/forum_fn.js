@@ -382,6 +382,18 @@ function checkNavigation(force)
 
 		// Check width
 		containerWidth = nav.container.width();
+		// Measure the available row space so hidden tabs can reappear on resize.
+		var $row = nav.container.parent('.forum-nav-row');
+		if ($row.length) {
+			containerWidth = $row.width();
+			if ($row.css('flex-wrap') === 'nowrap') {
+				var gap = parseFloat($row.css('column-gap'));
+				var $search = $row.children('.forum-nav-search');
+				if ($search.length) {
+					containerWidth -= $search.outerWidth() + gap;
+				}
+			}
+		}
 		if (!force && containerWidth == nav.lastWidth) {
 			return;
 		}
@@ -502,6 +514,11 @@ function parseDocument($container) {
 	 * Change stuff for extensions
 	 */
 	$('#top_five.forabg').removeClass('forabg').addClass('forumbg');
+
+	// phpBB supplies the join date already formatted in the viewer's locale.
+	$container.find('.profile-joined-date').text(function (index, date) {
+		return date.replace(/(?:,\s*|\s+)\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]\.?m\.?)?\s*$/i, '');
+	});
 
 	/**
 	* Adjust navigation tabs

@@ -790,14 +790,12 @@ blockquote {
 }
 
 blockquote blockquote,
-blockquote .codebox,
 blockquote .attachbox {
 	// Nested quotes
 	background-color: $bbcode-background2;
 }
 
 blockquote blockquote blockquote,
-blockquote blockquote .codebox,
 blockquote blockquote .attachbox {
 	// Nested quotes
 	background-color: mix($bbcode-background, $bbcode-background2);
@@ -807,18 +805,45 @@ blockquote blockquote .attachbox {
 	color: $muted-color;
 }*/
 
-// Code block
-.codebox {
-	background-color: #FFFFFF;
-	border-color: $bbcode-outer-border;
+// Code surfaces from the Rainmeter docs theme.
+$code-panel-bg: if($rainmeter-dark, rgba(#fff, 0.025), $block-background);
+$code-panel-border: if($rainmeter-dark, #152a3a, #dce6ef);
+$code-panel-text: if($rainmeter-dark, $bbcode-code-color, #4f5c72);
+
+.codebox,
+.content pre:not(.codebox pre),
+pre.markdown-code {
+	background-color: $code-panel-bg;
+	border: 1px solid $code-panel-border;
+	border-radius: 4px;
 }
 
-.codebox p {
-	border-bottom-color:  $bbcode-inner-border;
+.codebox > p {
+	color: $muted-color;
+	border-bottom-color: $code-panel-border;
+	padding: 6px 12px;
+	margin: 0;
 }
 
-.codebox code {
-	color: #004c0b;
+.codebox code,
+.content pre:not(.codebox pre),
+pre.markdown-code {
+	color: $code-panel-text;
+	padding: 0.8rem;
+	max-height: 22rem;
+	overflow: auto;
+	tab-size: 4;
+}
+
+.content code:not(pre code, .codebox code) {
+	color: $text-color;
+	background-color: if($rainmeter-dark, #102838, #dceaf6);
+	border-radius: 3px;
+	padding: 0.1em 0.3em;
+}
+
+.content a code:not(pre code, .codebox code) {
+	color: inherit;
 }
 
 // Attachments
@@ -930,13 +955,6 @@ dd.profile-warnings {
 	color: #BC2A4D;
 }
 
-.no-avatar .avatar-container {
-	background-image: url("./images/no_avatar.png");
-	@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi), (min-resolution: 1.5dppx) {
-		background-image: url("./images/no_avatar_hd.png");
-	}
-}
-
 .postbody .content::-webkit-scrollbar, #topicreview::-webkit-scrollbar, #post_details::-webkit-scrollbar, .codebox code::-webkit-scrollbar, .attachbox dd::-webkit-scrollbar, .attach-image::-webkit-scrollbar, .dropdown-extended ul::-webkit-scrollbar {
 	background: rgba(0, 0, 0, .1);
 }
@@ -952,10 +970,7 @@ dd.profile-warnings {
 .button {
 	&, .buttons > &.locked-icon {
 		border-color: $button-border;
-		background-color: #eee;
-		background-image: -webkit-linear-gradient(top, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
-		background-image: linear-gradient(to bottom, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
-		filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#FFFFFFFF, endColorstr=#00FFFFFF);
+		background-color: $button-bg;
 		color: $primary-color;
 		box-shadow: none;
 	}
@@ -980,9 +995,6 @@ dd.profile-warnings {
 	.buttons > &, &.report-icon, &.delete-icon {
 		border-color: $primary-color;
 		background-color: $primary-color;
-		background-image: -webkit-linear-gradient(top, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%);
-		background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%);
-		filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#30FFFFFF, endColorstr=#00FFFFFF);
 		box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.15), 1px 1px 1px rgba(255, 255, 255, 0.1) inset;
 		color: $overlay-color;
 
@@ -1024,15 +1036,12 @@ dd.profile-warnings {
 .dropdown-visible .dropdown-select, .dropdown-visible .dropdown-select:hover, .nojs .dropdown-container:hover .dropdown-select,
 .buttons > .button:hover,
 .button:hover, .dropdown-visible .dropdown-select, .nojs .dropdown-container:hover .dropdown-select {
-	border-color: $secondary-color !important;
-	background-color: $secondary-color;
-	background-image: -webkit-linear-gradient(bottom, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 100%);
-	background-image: linear-gradient(to top, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 100%);
-	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#00FFFFFF, endColorstr=#26FFFFFF);
-	color: $overlay-color;
+	border-color: $control-hover-border !important;
+	background-color: $control-hover-bg;
+	color: $control-hover-color;
 
 	&:after, &:before {
-		color: $overlay-color !important;
+		color: $control-hover-color !important;
 	}
 }
 
@@ -1304,33 +1313,21 @@ ul.cplist {
 #navigation a {
 	color: $text-color;
 	background: $block-background;
-	background-image: -webkit-linear-gradient(top, rgba(255, 255, 255, .5) 0, rgba(255, 255, 255, 0) 100%);
-	background-image: linear-gradient(to bottom, rgba(255, 255, 255, .5) 0, rgba(255, 255, 255, 0) 100%);
-	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#80FFFFFF, endColorstr=#00FFFFFF);
 	box-shadow: 0 2px 2px -2px rgba(0, 0, 0, .1);
 }
 
-#navigation a:hover {
-	background: $block-background2;
-	color: $link-hover-color;
-	background-image: -webkit-linear-gradient(top, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, .25) 100%);
-	background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, .25) 100%);
-	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#00FFFFFF, endColorstr=#40FFFFFF);
+#navigation a:is(:hover, :focus-visible) {
+	background: $control-hover-bg;
+	color: $control-hover-color;
 }
 
 #navigation #active-subsection a {
-	background: $primary-color;
-	color: $overlay-color;
-	background-image: -webkit-linear-gradient(top, rgba(255, 255, 255, .2) 0, rgba(255, 255, 255, 0) 100%);
-	background-image: linear-gradient(to bottom, rgba(255, 255, 255, .2) 0, rgba(255, 255, 255, 0) 100%);
-	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#30FFFFFF, endColorstr=#00FFFFFF);
+	background: mix($primary-color, $block-background, 20%);
+	color: $control-hover-color;
 }
 
-#navigation #active-subsection a:hover {
-	background-color: $secondary-color;
-	background-image: -webkit-linear-gradient(top, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, .1) 100%);
-	background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, .1) 100%);
-	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#00FFFFFF, endColorstr=#18FFFFFF);
+#navigation #active-subsection a:is(:hover, :focus-visible) {
+	background: mix($primary-color, $block-background, 26%);
 }
 
 #navigation > hr {
@@ -1512,9 +1509,6 @@ a.button1, input.button1, input.button3, a.button2, input.button2 {
 	color: $button-text;
 	border-color: $button-border;
 	background-color: $button-bg;
-	background-image: -webkit-linear-gradient(top, rgba(255, 255, 255, .2) 0, rgba(255, 255, 255, 0) 100%);
-	background-image: linear-gradient(to bottom, rgba(255, 255, 255, .2) 0, rgba(255, 255, 255, 0) 100%);
-	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#30FFFFFF, endColorstr=#00FFFFFF);
 }
 
 a.button1, input.button1 {
@@ -1522,18 +1516,11 @@ a.button1, input.button1 {
 	background-color: mix($button-bg, $white-color, 40%);
 }
 
-input.button3 {
-	background-image: none;
-	filter: progid:DXImageTransform.Microsoft.gradient(enabled=false);
-}
-
 // Hover states
 a.button1:hover, input.button1:hover, a.button2:hover, input.button2:hover, input.button3:hover {
-	border-color: mix($block-background, $secondary-color, 20%);
-	color: $secondary-color;
-	background-image: -webkit-linear-gradient(top, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, .1) 100%);
-	background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, .1) 100%);
-	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#00FFFFFF, endColorstr=#18FFFFFF);
+	border-color: $control-hover-border;
+	background-color: $control-hover-bg;
+	color: $control-hover-color;
 }
 
 // Focus states

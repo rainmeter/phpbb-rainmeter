@@ -1,9 +1,4 @@
-<!-- DEFINE $NAVLINKS -->
-	<!-- IF U_MARK_FORUMS -->
-		<li class="small-icon icon-mark"><a href="{U_MARK_FORUMS}" accesskey="m" data-ajax="mark_forums_read">{L_MARK_FORUMS_READ}</a></li>
-		<!-- DEFINE $NAVLINKS_SHOW_DEFAULT = 1 -->
-	<!-- ENDIF -->
-<!-- ENDDEFINE -->
+<!-- DEFINE $SHOW_MARK_FORUMS = 1 -->
 <!-- INCLUDE overall_header.html -->
 
 <!-- EVENT index_body_markforums_before -->
@@ -35,6 +30,13 @@
 <!-- ENDIF -->
 
 <!-- EVENT index_body_stat_blocks_before -->
+
+<div class="bottom-breadcrumb-row">
+	<div class="bottom-breadcrumbs">
+		{% set bottom_breadcrumbs = true %}
+		<!-- INCLUDE forum_breadcrumbs.html -->
+	</div>
+</div>
 
 <!-- IF S_DISPLAY_ONLINE_LIST -->
 	<div class="stat-block online-list">

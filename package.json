@@ -3,9 +3,11 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "build": "npm run build-css",
+    "build": "npm run build-css && npm run build:rainmeter",
     "build-css": "sass --no-source-map --style=compressed styles/elegance/theme/stylesheet.scss:styles/elegance/theme/stylesheet.css",
-    "watch-css": "sass --no-source-map --watch --style=compressed styles/elegance/theme/stylesheet.scss:styles/elegance/theme/stylesheet.css"
+    "watch-css": "sass --no-source-map --watch --style=compressed styles/elegance/theme/stylesheet.scss:styles/elegance/theme/stylesheet.css",
+    "build:rainmeter": "sass --no-source-map --style=compressed styles/rainmeter/theme/stylesheet.scss:styles/rainmeter/theme/stylesheet.css styles/rainmeter/theme/stylesheet-dark.scss:styles/rainmeter/theme/stylesheet-dark.css",
+    "watch:rainmeter": "npm run build:rainmeter -- --watch"
   },
   "devDependencies": {
     "sass": "^1.89.2"
