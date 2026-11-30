@@ -23,7 +23,7 @@
 
 		if (toggle) {
 			toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-			toggle.querySelector('i').className = dark ? 'icon fa-sun-o' : 'icon fa-moon-o';
+			toggle.dataset.nextTheme = dark ? 'light' : 'dark';
 			toggle.querySelector('span').textContent = dark ? 'Light theme' : 'Dark theme';
 		}
 	}

@@ -17,16 +17,20 @@ html.rainmeter-style.darkmode :is(img, iframe, video, .adsbygoogle) {
 	display: none !important;
 }
 
+html.rainmeter-style:has(> body#phpbb:not(.simple)) {
+	background-color: rainmeter-color(header);
+}
+
+
 body#phpbb:not(.simple) {
+	padding-left: env(safe-area-inset-left);
+	padding-right: env(safe-area-inset-right);
 	display: flex;
 	flex-direction: column;
 	min-height: 100vh;
 	min-height: 100dvh;
 	padding-block-end: 0;
-	background:
-		radial-gradient(ellipse 46% 360px at left top, rainmeter-color(glow-left), transparent),
-		radial-gradient(ellipse 65% 480px at 83% 190px, rainmeter-color(glow-right), transparent 85%),
-		$page-background;
+	background: $page-background;
 
 	#wrap {
 		background: transparent;
@@ -41,6 +45,10 @@ body#phpbb:not(.simple) {
 
 #page-header {
 	margin-top: 24px;
+}
+
+:where(#page-header) a:is(:hover, :focus-visible) {
+	text-decoration: none;
 }
 
 a:focus-visible,
@@ -66,6 +74,39 @@ button:focus-visible {
 	.nav-tabs {
 		min-width: 0;
 		max-width: 100%;
+		background: $toolbar-background;
+		outline: 1px solid $content-border-color;
+		outline-offset: -1px;
+		box-shadow: none;
+
+		> ul > .tab:is(:hover, :has(> .nav-link:focus-visible)) {
+			background-color: $control-hover-bg;
+			color: $control-hover-color;
+			outline: 1px solid $control-hover-border;
+			outline-offset: -1px;
+		}
+
+		> ul > .tab:is(.selected, .dropdown-visible, :has(> .nav-link:active)) {
+			background-color: $primary-nav-selected-bg;
+			color: $primary-nav-selected-color;
+			outline: 1px solid $control-hover-border;
+			outline-offset: -1px;
+		}
+
+		> ul > .tab:has(> .nav-link:focus-visible) {
+			outline: 2px solid $primary-color;
+			outline-offset: -2px;
+		}
+
+		@media (min-width: 700px) {
+			> ul > :is(.responsive-menu, .faq, .acp, .mcp, .account, .pm, .notifications, .logout, .login, .register) > .nav-link {
+				padding-inline: 14px;
+
+				&::after {
+					inset-inline: 14px auto;
+				}
+			}
+		}
 	}
 
 	.forum-nav-search {
@@ -87,6 +128,15 @@ button:focus-visible {
 			align-items: center;
 			justify-content: center;
 		}
+	}
+}
+
+
+#quick-links .dropdown-contents {
+	overscroll-behavior-y: contain;
+
+	> li {
+		padding-right: 0;
 	}
 }
 
@@ -204,17 +254,14 @@ button:focus-visible {
 	}
 }
 
-/* Keep underlines for link interaction across inherited styles. */
-a[href] {
-	text-decoration-line: none !important;
-
-	&:not(:where(.button, .button1, .button2, .button3, .last-post-link, #navigation a, .site-header-band a, #page-header a)):is(:hover, :focus-visible) {
-		text-decoration-line: underline !important;
-	}
+.search-box .inputbox,
+.search-box :is(.button-search, .button-search-end):where(:not(:hover, :focus-visible)) {
+	background: $toolbar-background;
 }
 
-.last-post-link {
+a.last-post-link {
 	color: $muted-color;
+	text-decoration: none;
 
 	> .icon {
 		color: inherit;
@@ -226,7 +273,12 @@ a[href] {
 	}
 }
 
-.topiclist > .header dd.lastpost,
+// Keep the search headings inside the panel’s outer border.
+.section-search .panel > .inner > h3:first-child {
+	margin: -4px -9px 5px;
+	font-size: $nav-primary-font-size;
+}
+
 .forum-lastpost > span > strong,
 .last-post-label {
 	color: $muted-color;
@@ -246,11 +298,12 @@ a[href] {
 
 .rainmeter-footer {
 	margin-block-start: 24px;
-	padding-block: 16px;
-	background: rainmeter-color(footer);
+	padding-block: 16px calc(16px + env(safe-area-inset-bottom));
+	background: rainmeter-color(header);
+	border-block-start: 1px solid rgba($content-border-color, 0.30);
 	color: $muted-color;
 	font-size: 0.8rem;
-	font-weight: 600;
+	font-weight: 400;
 }
 
 .rainmeter-footer-row {
@@ -262,7 +315,6 @@ a[href] {
 
 .rainmeter-footer-timezone {
 	text-align: center;
-	font-weight: 400;
 }
 
 .rainmeter-footer-acp {
@@ -280,8 +332,7 @@ a[href] {
 		padding: 0;
 		border: 0;
 		font: inherit;
-		font-weight: 600;
-		color: $link-color;
+		color: inherit;
 		background: transparent;
 		cursor: pointer;
 
@@ -289,6 +340,26 @@ a[href] {
 			color: $link-hover-color;
 		}
 	}
+}
+
+#rainmeter-theme-toggle:not([hidden]) {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+}
+
+.theme-icon {
+	flex: none;
+}
+.theme-icon + span {
+	transform: translateY(-0.02em);
+}
+.theme-icon-sun,
+[data-next-theme="light"] .theme-icon-moon {
+	display: none;
+}
+[data-next-theme="light"] .theme-icon-sun {
+	display: inline;
 }
 
 @media (max-width: 700px) {
@@ -346,10 +417,6 @@ a[href] {
 		padding-inline: 0;
 	}
 
-	.button-search {
-		border-inline-end-width: 0;
-	}
-
 	.button-search-end {
 		box-shadow: none;
 	}
@@ -360,13 +427,9 @@ a[href] {
 	min-block-size: $button-outer-height;
 }
 
-// Draw the shared edge without changing the width of either search button.
-.button.button-search-end:is(:hover, :focus-visible) {
-	box-shadow: inset 1px 0 $control-hover-border;
-}
-
-.rtl .button.button-search-end:is(:hover, :focus-visible) {
-	box-shadow: inset -1px 0 $control-hover-border;
+// The search button owns the border it shares with advanced search.
+.search-box .button-search:has(+ .button-search-end:is(:hover, :focus-visible)) {
+	border-inline-end-color: $control-hover-border;
 }
 
 h2:is(.topic-title, .forum-title, .posting-title) {
@@ -374,7 +437,7 @@ h2:is(.topic-title, .forum-title, .posting-title) {
 
 	&,
 	> a {
-		color: if($rainmeter-dark, mix(#fff, $text-color, 65%), $text-color);
+		color: $bold-text-color;
 		font-weight: 650;
 	}
 }
@@ -415,7 +478,7 @@ h2:is(.topic-title, .forum-title, .posting-title) {
 
 		&:is(.announce, .global-announce, .sticky):not(.reported) {
 			@if $rainmeter-dark {
-				background: mix($primary-color, $block-background, 6%);
+				background: mix($rules-color, $block-background, 5%);
 			} @else {
 				background-color: mix(#df9b55, $block-background, 13%);
 			}
@@ -450,7 +513,7 @@ h2:is(.topic-title, .forum-title, .posting-title) {
 }
 
 .forum-description:not(.toggle),
-.forabg ul.topiclist dd.topics,
+.forabg ul.topiclist > li.row dd.topics,
 ul.topiclist:is(.forums, .topics) > li.row,
 ul.topiclist.forums .forum-moderators > strong,
 ul.topiclist.forums .responsive-show > strong,
@@ -458,15 +521,18 @@ ul.topiclist.forums .responsive-show > strong,
 	color: $muted-color;
 }
 
-// Match the website's dark prose and emphasis colors.
-@if $rainmeter-dark {
-	.post .postbody .content {
-		color: $muted-color;
+.newest-member :is(strong, .username-coloured) {
+	font-weight: normal;
+}
 
-		b,
-		strong {
-			color: $text-color;
-		}
+.post .postbody .content {
+	@if $rainmeter-dark {
+		color: $muted-color;
+	}
+
+	b,
+	strong {
+		color: $bold-text-color;
 	}
 }
 
@@ -504,6 +570,7 @@ ul.topiclist.forums .responsive-show > strong,
 		flex: 1 1 auto;
 		min-width: 0;
 		margin-inline: 0;
+		margin-block-end: 3px !important;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
@@ -526,6 +593,10 @@ ul.topiclist.forums .responsive-show > strong,
 }
 
 @media (width > 700px) {
+	ul.topiclist.topics > li.row > dl.row-item > dt > .list-inner {
+		padding-block: 2px 8px;
+	}
+
 	ul.topiclist:has(+ ul.topiclist:is(.forums, .topics)) > li.header > dl.row-item,
 	ul.topiclist:is(.forums, .topics) > li.row > dl.row-item {
 		display: flex;
@@ -603,16 +674,70 @@ ul.topiclist.forums .responsive-show > strong,
 
 .post-timestamp {
 	color: $muted-color;
-	font-size: 0.9em;
+	font-size: $font-size;
+}
+
+@if $rainmeter-dark {
+	.section-posting .posting-editor-field label,
+	.section-posting #smiley-box > strong {
+		color: mix($text-color, $muted-color, 35%);
+	}
+}
+
+.section-posting #smiley-box :is(.markdown-status, .bbcode-status) {
+	display: none;
 }
 
 @media (width > 700px) {
+	.section-posting fieldset.fields1 > .posting-editor-field {
+		display: grid;
+		grid-template-columns: 6rem minmax(0, 1fr);
+		column-gap: .5rem;
+
+		> dt {
+			width: auto;
+			overflow-wrap: anywhere;
+		}
+
+		> dd {
+			margin-inline: 0;
+		}
+	}
+
+	.section-posting .posting-editor-body {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 18%;
+		column-gap: 8px;
+
+		> .smiley-box,
+		> .message-box {
+			grid-row: 1;
+			width: auto;
+			min-width: 0;
+		}
+
+		> .smiley-box {
+			grid-column: 2;
+		}
+
+		> .message-box {
+			grid-column: 1;
+
+			textarea {
+				display: block;
+				box-sizing: border-box;
+				min-block-size: 100%;
+			}
+		}
+	}
+
 	#format-buttons > :is(.button, select) {
 		margin-block-end: 5px;
 	}
 }
 
 .action-bar > .button,
+#format-buttons :is(.button, .button1, .button2),
 .submit-buttons :is(.button1, .button2),
 [type="submit"]:is(.button1, .button2) {
 	font-family: $font-family;
@@ -691,7 +816,7 @@ ul.topiclist.forums .responsive-show > strong,
 	}
 }
 
-.panel:has(> .inner:only-child > fieldset.submit-buttons:only-child, > fieldset.submit-buttons:only-child) {
+.submit-panel {
 	margin: 12px 0;
 	padding: 0;
 	border: 0;
@@ -714,7 +839,7 @@ dl.row-item:has(> dt > .row-status-icon) {
 
 	> dt > :is(.row-status-icon, .row-item-link) {
 		inset: 50% auto auto;
-		inset-inline-start: 10px;
+		inset-inline-start: 8px;
 		width: 36px;
 		height: 36px;
 		margin: 0;
@@ -752,6 +877,18 @@ dl.row-item:has(> dt > .row-status-icon) {
 	place-items: center;
 	font-size: 22px;
 
+	&:is(.fa-comment-o, .fa-commenting-o) {
+		font-size: 24px;
+
+		&::before {
+			transform: translateY(-2px);
+		}
+	}
+
+	&.fa-thumb-tack::before {
+		transform: translateY(-1px);
+	}
+
 	&::before {
 		padding: 0;
 	}
@@ -762,8 +899,7 @@ dl.row-item:has(> dt > .row-status-icon) {
 }
 
 // Separate unread titles from the blue used for regular links.
-ul.topiclist.topics dt:has(> .row-item-link) .topictitle,
-ul.topiclist.forums dt:has(> .row-item-link) .forumtitle,
+.row-item.unread > dt :is(.topictitle, .forumtitle),
 ul.topiclist.forums a.subforum.unread,
 .icon.unread-icon,
 .imageset.icon_post_target_unread::after {

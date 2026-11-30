@@ -1,4 +1,5 @@
 <!-- INCLUDE overall_header.html -->
+{% from 'topic_mark_icon.html' import topic_mark_class %}
 
 <!-- EVENT search_results_header_before -->
 
@@ -76,9 +77,9 @@
 		<!-- BEGIN searchresults -->
 			<!-- EVENT search_results_topic_before -->
 			<li class="row<!-- IF searchresults.S_ROW_COUNT is even --> bg1<!-- ELSE --> bg2<!-- ENDIF -->">
-				<dl class="row-item {searchresults.TOPIC_IMG_STYLE}">
-					{% set topic_mark_icon = searchresults.TOPIC_ICON_IMG ends with 'check_mark.png' ? 'fa-check-square-o' : (searchresults.TOPIC_ICON_IMG ends with 'star_gold_22x.gif' ? 'fa-star' : '') %}
-					<dt{% if searchresults.TOPIC_ICON_IMG and not topic_mark_icon %} style="background-image: url({T_ICONS_PATH}{searchresults.TOPIC_ICON_IMG}); background-repeat: no-repeat;"{% endif %} title="{searchresults.TOPIC_FOLDER_IMG_ALT}">
+				<dl class="row-item {searchresults.TOPIC_IMG_STYLE}<!-- IF searchresults.S_UNREAD_TOPIC --> unread<!-- ENDIF -->">
+					{% set topic_mark_icon = topic_mark_class(searchresults.TOPIC_ICON_IMG) %}
+					<dt{% if searchresults.TOPIC_ICON_IMG and not topic_mark_icon %} style="background-image: url({T_ICONS_PATH}{searchresults.TOPIC_ICON_IMG}); background-repeat: no-repeat;"{% endif %} title="{searchresults.TOPIC_FOLDER_IMG_ALT}{% if '_mine' in searchresults.TOPIC_IMG_STYLE %} · You’ve posted{% endif %}">
 						{% include 'thread_status_icon.html' with { thread_style: searchresults.TOPIC_IMG_STYLE, thread_locked: searchresults.S_TOPIC_LOCKED|default(false), thread_pinned: searchresults.S_POST_STICKY|default(false), thread_unread: searchresults.S_UNREAD_TOPIC } %}
 						<!-- IF searchresults.S_UNREAD_TOPIC and not S_IS_BOT --><a href="{searchresults.U_NEWEST_POST}" class="row-item-link"></a><!-- ENDIF -->
 						<div class="list-inner">
@@ -109,7 +110,7 @@
 
 							<!-- IF not S_IS_BOT -->
 								<div class="responsive-show" style="display: none;">
-									<span class="last-post-label">{L_LAST_POST}</span> <!-- IF searchresults.U_LAST_POST --><a href="{searchresults.U_LAST_POST}" class="last-post-link" title="{L_GOTO_LAST_POST}"><time class="last-post-time" datetime="{searchresults.LAST_POST_TIME_RFC3339}">{searchresults.LAST_POST_TIME}</time> <i class="icon fa-arrow-circle-right fa-fw icon-md" aria-hidden="true"></i></a><!-- ELSE --><time datetime="{searchresults.LAST_POST_TIME_RFC3339}">{searchresults.LAST_POST_TIME}</time><!-- ENDIF --> {L_POST_BY_AUTHOR} <!-- EVENT search_results_last_post_author_username_prepend -->{searchresults.LAST_POST_AUTHOR_FULL}<!-- EVENT search_results_last_post_author_username_append -->
+									<span class="last-post-label">{L_LAST_POST}</span> <!-- IF searchresults.U_LAST_POST --><a href="{searchresults.U_LAST_POST}" class="last-post-link" title="{L_GOTO_LAST_POST}"><time class="last-post-time" datetime="{searchresults.LAST_POST_TIME_RFC3339}">{searchresults.LAST_POST_TIME}</time> <i class="icon fa-arrow-circle-right fa-fw icon-md" aria-hidden="true"></i></a><!-- ELSE --><time datetime="{searchresults.LAST_POST_TIME_RFC3339}">{searchresults.LAST_POST_TIME}</time><!-- ENDIF --><br />{L_POST_BY_AUTHOR} <!-- EVENT search_results_last_post_author_username_prepend -->{searchresults.LAST_POST_AUTHOR_FULL}<!-- EVENT search_results_last_post_author_username_append -->
 									<br />{L_POSTED} {L_IN} <a href="{searchresults.U_VIEW_FORUM}">{searchresults.FORUM_TITLE}</a>
 								</div>
 							<!-- ENDIF -->

@@ -1,0 +1,7 @@
+{% macro topic_mark_class(image) -%}
+	{%- if image ends with 'check_mark.png' -%}
+		fa-check-square-o
+	{%- elseif image ends with 'star_gold_22x.gif' -%}
+		fa-star
+	{%- endif -%}
+{%- endmacro %}

@@ -44,7 +44,7 @@ $nav-primary-font-size:					$font-size + 1px !default;
 $tab-height: $nav-primary-font-size + 18px !default;
 $nav-secondary-font-size:				$font-size !default;
 
-$heading-font-size:						$font-size + 4px !default;
+$heading-font-size:						$font-size + 2px !default;
 $panel-heading-font-size:				$font-size + 6px !default;
 
 $list-heading-font-size:				$font-size + 1px !default;
@@ -169,19 +169,13 @@ $header-link-hover:						mix($header-link, $header-bg, 80%) !default;
 
 // Primary navigation
 $primary-nav-bg:						$primary-color !default;
-$primary-nav-gradient-start:			rgba(255, 255, 255, .25) !default;
-$primary-nav-gradient-end:				rgba(255, 255, 255, 0) !default;
 $primary-nav-color:						$overlay-color !default;
 $primary-nav-shadow:					0 5px 5px -5px rgba(0, 0, 0, 0.2) !default;
 
 $primary-nav-selected-bg:				$content-background !default;
-$primary-nav-selected-gradient-start:	rgba(255, 255, 255, .5) !default;
-$primary-nav-selected-gradient-end:		rgba(255, 255, 255, 0) !default;
 $primary-nav-selected-color:			$primary-color !default;
 
 $primary-nav-hover-bg:					$content-background !default;
-$primary-nav-hover-gradient-start:		rgba(255, 255, 255, .5) !default;
-$primary-nav-hover-gradient-end:		rgba(255, 255, 255, 0) !default;
 $primary-nav-hover-color:				$secondary-color !default;
 
 $primary-nav-alert-bg:					$secondary-color !default;
@@ -191,8 +185,6 @@ $primary-nav-alert-shadow:				1px 1px 3px rgba(0, 0, 0, .2) !default;
 // Secondary navigation
 $secondary-nav-hover-bg:				$secondary-color !default;
 $secondary-nav-hover-link:				$overlay-color !default;
-$secondary-nav-hover-gradient-start:	rgba(255, 255, 255, .25) !default;
-$secondary-nav-hover-gradient-end:		rgba(255, 255, 255, 0) !default;
 $secondary-nav-hover-shadow:			0 0 2px rgba(0, 0, 0, 0.1), 0 5px 5px -5px rgba(0, 0, 0, 0.2) !default;
 
 // Dropdown
@@ -210,8 +202,6 @@ $dropdown-heading-link-hover-color:		$overlay-color !default;
 
 $forum-description-color:				$overlay-color !default;
 $forum-description-bg:					desaturate(if($light, darken($primary-color, 30%), lighten($primary-color, 30%)), 25%) !default;
-$forum-description-gradient-start:		rgba(255, 255, 255, .25) !default;
-$forum-description-gradient-end:		rgba(255, 255, 255, 0) !default;
 
 // Notifications
 $notification-unread-bg:				mix($content-background, $rules-color, 90%) !default;
@@ -296,7 +286,6 @@ $post-side:								if($profile-side == left, right, left) !default;
 	border: 1px solid $block-border;
 	border-radius: $border-radius;
 	padding: 4px 9px;
-	background-image: rainmeter-color(panel);
 	box-shadow: 0 8px 24px rainmeter-color(shadow);
 }
 

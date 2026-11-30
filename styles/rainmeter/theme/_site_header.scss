@@ -1,6 +1,8 @@
 // Adapted from rainmeter-www's navigation and responsive styles.
 .site-header-band {
+	padding-block-start: env(safe-area-inset-top);
 	background: rainmeter-color(header);
+	border-block-end: 1px solid rgba($content-border-color, 0.30);
 }
 
 .site-header {

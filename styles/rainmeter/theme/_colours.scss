@@ -43,21 +43,9 @@ hr {
 }
 
 /* Post body links */
-.postlink {
-	border-bottom-color: $link-color;
-	text-decoration: underline;
-	color: $primary-color;
-}
-
-.postlink:visited {
-	border-bottom-color: $link-color;
-	text-decoration: underline;
-	color: $primary-color;
-}
-
+.postlink,
 .postlink:hover {
-	background-color: darken($block-background, 10%);
-	text-decoration: underline;
+	border-bottom-color: $link-color;
 	color: $primary-color;
 }
 
@@ -104,7 +92,7 @@ hr {
 
 // Navigation
 .breadcrumbs .crumb:before {
-	color: $muted-color;
+	color: $link-color;
 }
 
 .navbar {
@@ -119,9 +107,6 @@ hr {
 				color: $secondary-nav-hover-link;
 			}
 			background-color: $secondary-nav-hover-bg;
-			background-image: -webkit-linear-gradient(top, $secondary-nav-hover-gradient-start 0, $secondary-nav-hover-gradient-end 100%);
-			background-image: linear-gradient(to bottom, $secondary-nav-hover-gradient-start 0, $secondary-nav-hover-gradient-end 100%);
-			filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#{ie-hex-str($secondary-nav-hover-gradient-start)}', endColorstr='#{ie-hex-str($secondary-nav-hover-gradient-end)}');
 			box-shadow: $secondary-nav-hover-shadow;
 		}
 		.dropdown {
@@ -131,9 +116,6 @@ hr {
 
 	.nav-tabs {
 		background-color: $primary-nav-bg;
-		background-image: -webkit-linear-gradient(top, $primary-nav-gradient-start 0, $primary-nav-gradient-end 100%);
-		background-image: linear-gradient(to bottom, $primary-nav-gradient-start 0, $primary-nav-gradient-end 100%);
-		filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#{ie-hex-str($primary-nav-gradient-start)}', endColorstr='#{ie-hex-str($primary-nav-gradient-end)}');
 		box-shadow: $primary-nav-shadow;
 
 		.tab {
@@ -141,18 +123,12 @@ hr {
 			&:hover {
 				color: $primary-nav-hover-color;
 				background-color: $primary-nav-hover-bg;
-				background-image: -webkit-linear-gradient(top, $primary-nav-hover-gradient-start 0, $primary-nav-hover-gradient-end 100%);
-				background-image: linear-gradient(to bottom, $primary-nav-hover-gradient-start 0, $primary-nav-hover-gradient-end 100%);
-				filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#{ie-hex-str($primary-nav-hover-gradient-start)}', endColorstr='#{ie-hex-str($primary-nav-hover-gradient-end)}');
 			}
 			&.selected,
 			&.dropdown-visible,
 			&:has(> .nav-link:active) {
 				color: $primary-nav-selected-color;
 				background-color: $primary-nav-selected-bg;
-				background-image: -webkit-linear-gradient(top, $primary-nav-selected-gradient-start 0, $primary-nav-selected-gradient-end 100%);
-				background-image: linear-gradient(to bottom, $primary-nav-selected-gradient-start 0, $primary-nav-selected-gradient-end 100%);
-				filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#{ie-hex-str($primary-nav-selected-gradient-start)}', endColorstr='#{ie-hex-str($primary-nav-selected-gradient-end)}');
 			}
 			& > strong {
 				color: $primary-nav-alert-color;
@@ -179,14 +155,10 @@ hr {
 					background-color: $block-background;
 
 					@include tabbed-nav-layout-alt {
-						background-image: -webkit-linear-gradient(top, rgba(224, 224, 224, 0) 0%, rgba(224, 224, 224, .2) 50%, rgba(224, 224, 224, .7) 100%);
-						background-image: linear-gradient(to bottom, rgba(224, 224, 224, 0) 0%, rgba(224, 224, 224, .2) 50%, rgba(224, 224, 224, .7) 100%);
 						box-shadow: none;
 					}
 
 					@include tabbed-nav-layout-default {
-						background-image: -webkit-linear-gradient(top, rgba(224, 224, 224, 0) 0%, rgba(224, 224, 224, 0) 70%, rgba(224, 224, 224, .3) 100%);
-						background-image: linear-gradient(to bottom, rgba(224, 224, 224, 0) 0%, rgba(224, 224, 224, 0) 70%, rgba(224, 224, 224, .3) 100%);
 						box-shadow: 0 0 1px 1px rgba(255, 255, 255, 0.5) inset, 0 0 3px 1px rgba(128, 128, 128, 0.1) inset, 1px 1px 3px rgba(0, 0, 0, 0.15);
 					}
 
@@ -195,16 +167,6 @@ hr {
 							background-color: $block-background;
 							color: $link-color;
 							border-color: $block-inner-border;
-						}
-
-						@include tabbed-nav-layout-alt {
-							background-image: -webkit-linear-gradient(top, rgba(255, 255, 255, .5), rgba(224, 224, 224, .2));
-							background-image: linear-gradient(to bottom, rgba(255, 255, 255, .5), rgba(224, 224, 224, .2));
-						}
-
-						@include tabbed-nav-layout-default {
-							background-image: -webkit-linear-gradient(top, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0));
-							background-image: linear-gradient(to bottom, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0));
 						}
 
 						&:after {
@@ -224,16 +186,6 @@ hr {
 							color: $link-hover-color;
 							border-color: $block-inner-border;
 						}
-
-						@include tabbed-nav-layout-alt {
-							background-image: -webkit-linear-gradient(top, rgba(255, 255, 255, .7), rgba(224, 224, 224, .2));
-							background-image: linear-gradient(to bottom, rgba(255, 255, 255, .7), rgba(224, 224, 224, .2));
-						}
-
-						@include tabbed-nav-layout-default {
-							background-image: -webkit-linear-gradient(top, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0));
-							background-image: linear-gradient(to bottom, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0));
-						}
 					}
 
 					&.dropdown-visible {
@@ -241,8 +193,6 @@ hr {
 							background-color: $heading-bg;
 							color: $heading-color;
 							border-color: $heading-bg;
-							background-image: -webkit-linear-gradient(top, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0));
-							background-image: linear-gradient(to bottom, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0));
 							box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
 						}
 					}
@@ -256,11 +206,6 @@ hr {
 				color: $link-color;
 				background-color: $block-background;
 				box-shadow: 0 0 1px 1px rgba(255, 255, 255, 0.5) inset, 0 0 3px 1px rgba(128, 128, 128, 0.1) inset, 1px 1px 3px rgba(0, 0, 0, 0.1), 0 5px 5px -5px rgba(0, 0, 0, 0.1);
-
-				@include tabbed-nav-layout-alt {
-					background-image: -webkit-linear-gradient(top, rgba(224, 224, 224, .2), rgba(224, 224, 224, .2));
-					background-image: linear-gradient(to bottom, rgba(224, 224, 224, .2), rgba(224, 224, 224, .2));
-				}
 
 				@include tabbed-nav-layout-default {
 					background-image: none;
@@ -309,16 +254,18 @@ table.zebra-list tr:nth-child(even) td, ul.zebra-list li:nth-child(even) {
 	background-color: $block-background2;
 }
 
+@if $rainmeter-dark {
+	table.markdown tbody tr:nth-child(even) {
+		background-color: $block-background;
+	}
+}
+
 .bg3 { 
 	background-color: $block-background3;
 	&.panel {
 		background: transparent none;
 		background-color: rgba($content-background, .3);
 		border-top-color: $tab-selected-background;
-		&:before, &:after {
-			background: -webkit-linear-gradient(to bottom, $tab-selected-background 0%, rgba($tab-selected-background, 0) 100%);
-			background: linear-gradient(to bottom, $tab-selected-background 0%, rgba($tab-selected-background, 0) 100%);
-		}
 	}
 	.section-posting &.panel {
 		background-color: $block-background;
@@ -379,9 +326,6 @@ ul.navlinks {
 .forum-description.toggle {
 	color: $forum-description-color;
 	background-color: fade-out($forum-description-bg, .2);
-	background-image: -webkit-linear-gradient(top, $forum-description-gradient-start 0, $forum-description-gradient-end 100%);
-	background-image: linear-gradient(to bottom, $forum-description-gradient-start 0, $forum-description-gradient-end 100%);
-	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#{ie-hex-str($forum-description-gradient-start)}', endColorstr='#{ie-hex-str($forum-description-gradient-end)}');
 	a {
 		color: inherit !important;
 	}
@@ -528,15 +472,13 @@ dl.details dd {
 
 .pagination li.ellipsis span {
 	background-color: transparent;
-	color: $bold-text-color;
+	color: $muted-color;
 }
 
 .pagination li.active span {
 	color: $overlay-color;
 	background-color: $primary-color;
 	border-color: $primary-color;
-	background-image: -webkit-linear-gradient(top, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%), linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100%);
-	background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%), linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100%);
 }
 
 .pagination li.page-jump > a {
@@ -637,13 +579,13 @@ a.time {
 	}
 }
 
-// Links on gradient backgrounds
-.forumbg .header a, .forabg .header a, th a {
+// Links in forum and table headings
+.forumbg .header a, .forabg .header a, table.table1 thead th a {
 	color: $heading-link;
-}
 
-.forumbg .header a:hover, .forabg .header a:hover, th a:hover {
-	color: $heading-link-hover;
+	&:is(:hover, :focus-visible) {
+		color: $heading-link-hover;
+	}
 }
 
 // Notification mark read link
@@ -812,10 +754,29 @@ pre.markdown-code {
 }
 
 .codebox > p {
+	display: flex;
+	align-items: center;
+	gap: 8px;
 	color: $muted-color;
 	border-bottom-color: $code-panel-border;
 	padding: 6px 12px;
 	margin: 0;
+
+	> a {
+		margin-inline-start: auto;
+		padding: 2px 8px;
+		border: 1px solid $button-border;
+		border-radius: $button-border-radius;
+		background-color: $button-bg;
+		color: $link-color;
+		font-weight: 500;
+
+		&:is(:hover, :focus-visible) {
+			background-color: $control-hover-bg;
+			border-color: $control-hover-border;
+			color: $control-hover-color;
+		}
+	}
 }
 
 .codebox code,
@@ -872,7 +833,7 @@ pre.markdown-code {
 .content code:not(pre code, .codebox code) {
 	color: $text-color;
 	background-color: if($rainmeter-dark, $bbcode-background, #dceaf6);
-	border-radius: 3px;
+	border-radius: 2px;
 	padding: 0.1em 0.3em;
 }
 
@@ -932,9 +893,6 @@ fieldset.polls dd div {
 }
 
 %pollbar {
-	background-image: -webkit-linear-gradient(top, rgba(255, 255, 255, .2) 0, rgba(255, 255, 255, 0) 100%);
-	background-image: linear-gradient(to bottom, rgba(255, 255, 255, .2) 0, rgba(255, 255, 255, 0) 100%);
-	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#30FFFFFF, endColorstr=#00FFFFFF);
 	box-shadow: 0 5px 5px -5px rgba(0, 0, 0, 0.2);
 }
 
@@ -1198,6 +1156,14 @@ ul.cplist {
 .panel-container table.table1 thead th {
 	color: $post-text-color;
 	border-bottom-color: $block-inner-border;
+
+	a {
+		color: $link-color;
+
+		&:is(:hover, :focus-visible) {
+			color: $link-hover-color;
+		}
+	}
 }
 
 #cp-main .pm-message {
@@ -1220,10 +1186,7 @@ ul.cplist {
 #tabs .activetab > a,
 #tabs .activetab > a:hover {
 	background: $tab-selected-background;
-	background: -webkit-linear-gradient(top, $tab-background 0%, $tab-selected-background 100%);
-	background: linear-gradient(to bottom, $tab-background 0%, $tab-selected-background 100%);
 	box-shadow: 0 10px 10px -10px $tab-selected-background;
-	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#{ie-hex-str($tab-background)}', endColorstr='#{ie-hex-str($tab-selected-background)}', GradientType=0 );
 	border-color: $tab-selected-background;
 	color: $tab-selected-color;
 }
@@ -1521,9 +1484,6 @@ input.disabled {
 
 .dropdown-extended .header {
 	background: $dropdown-heading-top;
-	// background-image: -webkit-linear-gradient(top, $dropdown-heading-top 0, $dropdown-heading-bottom 100%);
-	// background-image: linear-gradient(to bottom, $dropdown-heading-top 0, $dropdown-heading-bottom 100%);
-	// filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#{ie-hex-str($dropdown-heading-top)}', endColorstr='#{ie-hex-str($dropdown-heading-top)}');
 	color: $dropdown-heading-color;
 	a {
 		color: $dropdown-heading-link-color;

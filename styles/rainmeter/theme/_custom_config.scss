@@ -11,12 +11,8 @@ $rainmeter-palette: (
 	muted: #30485e,
 	accent: #0871ae,
 	hover: #004099,
-	glow-left: rgb(45 131 220 / 3%),
-	glow-right: rgb(29 116 210 / 6%),
-	header: rgb(0 64 153 / 7%),
-	footer: rgb(0 64 153 / 4%),
+	header: mix(#004099, #eaf4fd, 6%),
 	panel-border: #c3d9e9,
-	panel: linear-gradient(145deg, #f7fcff, #e8f3fa),
 	shadow: rgb(0 64 80 / 8%),
 	warning: #795015,
 	code: #e2edf6,
@@ -33,12 +29,8 @@ $rainmeter-palette: (
 		muted: #9eafc6,
 		accent: #1da5df,
 		hover: #45c3ed,
-		glow-left: rgb(0 64 153 / 7%),
-		glow-right: rgb(0 64 153 / 18%),
-		header: rgb(45 131 220 / 5%),
-		footer: rgb(0 0 0 / 15%),
+		header: mix(#2d83dc, #071222, 4%),
 		panel-border: rgb(154 229 254 / 14%),
-		panel: linear-gradient(145deg, rgb(29 165 223 / 8%), rgb(0 64 153 / 14%)),
 		shadow: rgb(0 0 0 / 14%),
 		warning: #dfc49a,
 		code: #14283f,
@@ -56,6 +48,7 @@ $page-background: rainmeter-color(page);
 $content-background: $page-background;
 $content-border-color: rainmeter-color(line);
 $block-background: rainmeter-color(surface);
+$toolbar-background: if($rainmeter-dark, rgba(rainmeter-color(accent), 0.1), rgba(#fff, 0.28));
 $block-background2: mix($block-background, $page-background, 65%);
 $block-background3: $block-background;
 $block-background-sticky: mix($block-background, rainmeter-color(accent), 90%);
@@ -67,6 +60,7 @@ $block-bottom-border: $content-border-color;
 
 $text-color: rainmeter-color(text);
 $muted-color: rainmeter-color(muted);
+$bold-text-color: mix($text-color, $muted-color, 75%);
 $primary-color: rainmeter-color(accent);
 $avatar-background: rgba($primary-color, 0.09);
 $secondary-color: rainmeter-color(hover);
@@ -74,28 +68,26 @@ $rules-color: rainmeter-color(warning);
 $overlay-color: if($rainmeter-dark, #0a203a, #fff);
 $primary-nav-bg: if($rainmeter-dark, mix($primary-color, $block-background, 6%), mix($block-background, $page-background, 65%));
 $primary-nav-color: $primary-color;
-$primary-nav-gradient-start: transparent;
 $primary-nav-selected-bg: mix($primary-color, $block-background, if($rainmeter-dark, 23%, 18%));
 $primary-nav-selected-color: $text-color;
-$primary-nav-selected-gradient-start: transparent;
 $control-hover-bg: mix($primary-color, $block-background, 14%);
 $control-hover-color: if($rainmeter-dark, $primary-color, $secondary-color);
 $control-hover-border: mix($primary-color, $content-border-color, 40%);
 $primary-nav-hover-bg: mix($primary-color, $block-background, if($rainmeter-dark, 13%, 9%));
 $primary-nav-hover-color: $control-hover-color;
-$primary-nav-hover-gradient-start: transparent;
 $secondary-nav-hover-bg: $control-hover-bg;
 $secondary-nav-hover-link: $control-hover-color;
-$secondary-nav-hover-gradient-start: transparent;
 $secondary-nav-hover-shadow: none;
 $dropdown-border: $content-border-color;
+$dropdown-shadow: 0 6px 20px rainmeter-color(shadow);
+$dropdown-shadow-up: 0 -6px 20px rainmeter-color(shadow);
 $dropdown-heading-top: $primary-color;
 $forum-description-bg: $primary-color;
-$heading-bg: if($rainmeter-dark, $block-background, mix($content-border-color, $page-background, 45%));
+$heading-bg: if($rainmeter-dark, #064166, #075787);
 $heading-border: $content-border-color;
-$heading-color: $text-color;
-$heading-link: $primary-color;
-$heading-link-hover: $primary-color;
+$heading-color: if($rainmeter-dark, #d1dfed, #fff);
+$heading-link: $heading-color;
+$heading-link-hover: $heading-color;
 
 $input-bg: $block-background;
 $input-border: $content-border-color;
@@ -111,11 +103,11 @@ $bbcode-background: rainmeter-color(code);
 $bbcode-background2: $block-background2;
 $bbcode-heading-text: $muted-color;
 $bbcode-code-color: rainmeter-color(code-text);
-$bbcode-border-radius: 6px;
-$input-border-radius: 6px;
-$button-border-radius: 6px;
-$big-button-border-radius: 6px;
-$border-radius: 12px;
+$bbcode-border-radius: 2px;
+$input-border-radius: 2px;
+$button-border-radius: 2px;
+$big-button-border-radius: 4px;
+$border-radius: 4px;
 
 $max-width: 1200px;
 $font-size: 13px;

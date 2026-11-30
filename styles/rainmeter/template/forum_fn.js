@@ -1772,6 +1772,32 @@ jQuery(function($) {
 	// Responsive navigation
 	initResponsiveNavigation();
 
+	// Fit Quick Links to the visible space once the dropdown opens.
+	var quickLinks = document.getElementById('quick-links');
+	if (quickLinks && window.ResizeObserver) {
+		var quickLinksList = quickLinks.querySelector('.dropdown-contents');
+		var viewport = window.visualViewport;
+
+		var fitQuickLinks = function() {
+			if (!quickLinksList.clientHeight) {
+				return;
+			}
+
+			var menu = quickLinksList.getBoundingClientRect();
+			var viewportTop = viewport ? viewport.offsetTop : 0;
+			var viewportBottom = viewportTop + (viewport ? viewport.height : window.innerHeight);
+			var available = quickLinks.closest('.dropdown-up') ?
+				menu.bottom - viewportTop : viewportBottom - menu.top;
+			quickLinksList.style.maxHeight = Math.max(40, Math.floor(available)) + 'px';
+		};
+
+		new ResizeObserver(fitQuickLinks).observe(quickLinksList);
+		window.addEventListener('resize', fitQuickLinks);
+		if (viewport) {
+			viewport.addEventListener('resize', fitQuickLinks);
+		}
+	}
+
 	// Parse body
 	parseDocument($('body'));
 

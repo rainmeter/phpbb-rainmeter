@@ -30,7 +30,7 @@
 		<!-- EVENT forumlist_body_forum_row_before -->
 		<li class="row forum-{forumrow.FORUM_ID}">
 			<!-- EVENT forumlist_body_forum_row_prepend -->
-			<dl class="row-item {forumrow.FORUM_IMG_STYLE}">
+			<dl class="row-item {forumrow.FORUM_IMG_STYLE}<!-- IF forumrow.S_UNREAD_FORUM --> unread<!-- ENDIF -->">
 				<dt title="{forumrow.FORUM_FOLDER_IMG_ALT}">
 					{% if forumrow.S_IS_LINK %}
 						{% set forum_icon = 'fa-external-link' %}
@@ -84,7 +84,7 @@
 							<!-- IF not forumrow.S_IS_LINK and forumrow.LAST_POST_TIME -->
 							<div class="forum-lastpost" style="display: none;">
 								<span><strong>{L_LAST_POST}{L_COLON}</strong> <a href="{forumrow.U_LAST_POST}" title="{forumrow.LAST_POST_SUBJECT}" class="lastsubject">{forumrow.LAST_POST_SUBJECT_TRUNCATED}</a></span>
-								<span><!-- IF forumrow.U_LAST_POST --><a href="{forumrow.U_LAST_POST}" class="last-post-link" title="{L_VIEW_LATEST_POST}"><span class="last-post-time">{forumrow.LAST_POST_TIME}</span> <i class="icon fa-arrow-circle-right fa-fw icon-md" aria-hidden="true"></i></a><!-- ELSE -->{forumrow.LAST_POST_TIME}<!-- ENDIF --> {L_POST_BY_AUTHOR} {forumrow.LAST_POSTER_FULL}</span>
+								<span><!-- IF forumrow.U_LAST_POST --><a href="{forumrow.U_LAST_POST}" class="last-post-link" title="{L_VIEW_LATEST_POST}"><span class="last-post-time">{forumrow.LAST_POST_TIME}</span> <i class="icon fa-arrow-circle-right fa-fw icon-md" aria-hidden="true"></i></a><!-- ELSE -->{forumrow.LAST_POST_TIME}<!-- ENDIF --><br />{L_POST_BY_AUTHOR} {forumrow.LAST_POSTER_FULL}</span>
 							</div>
 							<!-- ENDIF -->
 						<!-- ENDIF -->

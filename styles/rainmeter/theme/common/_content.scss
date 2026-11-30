@@ -217,9 +217,12 @@ li.header dl dt, li.header dl dd {
 }
 
 li.header dl.row-item dt .list-inner {
-	// Tweak for headers alignment when folder icon used
-	.forabg & {
+	.forabg &,
+	.forumbg & {
 		padding-left: 0;
+	}
+
+	.forabg & {
 		padding-right: 50px;
 	}
 }
@@ -749,7 +752,7 @@ blockquote {
 	font-size: $post-quote-font-size;
 	margin: 20px 12px;
 	overflow: hidden;
-	padding: 5px;
+	padding: 10px 12px;
 	position: relative;
 }
 
@@ -808,12 +811,11 @@ $post-code-line-height:		1.3 !default;
 }
 
 .codebox p {
-	text-transform: uppercase;
 	border-bottom: 1px solid transparent;
 	margin-bottom: 3px;
 	padding: 3px;
 	font-family: $post-block-title-font-family;
-	font-size: $post-block-title-font-size !important;
+	font-size: $post-block-title-font-size - 2px;
 	line-height: $post-block-title-line-height;
 	font-weight: bold;
 	display: block;
@@ -1259,11 +1261,11 @@ table.fixed-width-table {
 	width: 8px;
 	height: 8px;
 	-webkit-appearance: none;
-	border-radius: 3px;
+	border-radius: 2px;
 }
 
 .postbody .content::-webkit-scrollbar-thumb, .topicreview::-webkit-scrollbar-thumb, .post_details::-webkit-scrollbar-thumb, .codebox code::-webkit-scrollbar-thumb, .attachbox dd::-webkit-scrollbar-thumb, .attach-image::-webkit-scrollbar-thumb, .dropdown-extended ul::-webkit-scrollbar-thumb {
-	border-radius: 3px;
+	border-radius: 2px;
 }
 
 #memberlist tr.inactive, #team tr.inactive {

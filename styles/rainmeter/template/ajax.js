@@ -15,7 +15,7 @@ phpbb.addAjaxCallback('mark_forums_read', function(res) {
 	};
 
 	$('li.row').find('dl[class*="forum_unread"]').each(function() {
-		var $this = $(this);
+		var $this = $(this).removeClass('unread');
 
 		$.each(iconsArray, function(unreadClass, readClass) {
 			if ($this.hasClass(unreadClass)) {
@@ -80,7 +80,7 @@ phpbb.addAjaxCallback('mark_topics_read', function(res, updateTopicLinks) {
 	unreadClassSelectors = '.' + classNames.join(',.');
 
 	$('li.row').find(unreadClassSelectors).each(function() {
-		var $this = $(this);
+		var $this = $(this).removeClass('unread');
 		$.each(classMap, function(unreadClass, readClass) {
 			if ($this.hasClass(unreadClass)) {
 				$this.removeClass(unreadClass).addClass(readClass);

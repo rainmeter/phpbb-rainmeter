@@ -59,7 +59,7 @@
 			</p>
 		<!-- ENDIF -->
 		<!-- IF TOTAL_USERS or NEWEST_USER -->
-			<p>{{ TOTAL_USERS|replace({'Total members ': 'Total members: '}) }}<!-- IF TOTAL_USERS and NEWEST_USER --> &bull; <!-- ENDIF -->{{ NEWEST_USER|replace({'Our newest member ': 'Newest member: '}) }}</p>
+			<p>{{ TOTAL_USERS|replace({'Total members ': 'Total members: '}) }}<!-- IF TOTAL_USERS and NEWEST_USER --> &bull; <!-- ENDIF --><span class="newest-member">{{ NEWEST_USER|replace({'Our newest member ': 'Newest member: '}) }}</span></p>
 		<!-- ENDIF -->
 	</div>
 <!-- ENDIF -->

@@ -11,6 +11,10 @@ a {
 	display: inline-block;
 }
 
+a:where([href]):is(:hover, :focus-visible) {
+	text-decoration: underline;
+}
+
 // Coloured usernames
 .username-coloured {
 	font-weight: bold;
@@ -20,15 +24,6 @@ a {
 
 span.username-coloured {
 		margin-left: 0px;
-}
-
-// Links on gradient backgrounds
-.forumbg .header a, .forabg .header a, th a {
-	text-decoration: none;
-}
-
-.forumbg .header a:hover, .forabg .header a:hover, th a:hover {
-	text-decoration: underline;
 }
 
 // Notification mark read link
@@ -73,10 +68,6 @@ a.forumtitle {
 	line-height: $forum-link-line-height;
 	font-weight: 500;
 	padding-bottom: 2px;
-	text-decoration: none;
-	&:hover {
-		text-decoration: underline;
-	}
 }
 
 a.topictitle {
@@ -87,31 +78,16 @@ a.topictitle {
 
 a.lastsubject {
 	font-weight: bold;
-	text-decoration: none;
-}
-
-a.lastsubject:hover {
-	text-decoration: underline;
 }
 
 // Profile links
 .postprofile a, .postprofile dt.author a {
 	font-weight: bold;
-	text-decoration: none;
-}
-
-.postprofile a:hover, .postprofile dt.author a:hover {
-	text-decoration: underline;
 }
 
 // Profile searchresults
 .search .postprofile a {
-	text-decoration: none;
 	font-weight: normal;
-}
-
-.search .postprofile a:hover {
-	text-decoration: underline;
 }
 
 .top {

@@ -8,6 +8,7 @@
 <!-- DEFINE $NAVLINKS_SHOW_DEFAULT = 1 -->
 <!-- ENDDEFINE -->
 <!-- INCLUDE overall_header.html -->
+{% from 'topic_mark_icon.html' import topic_mark_class %}
 <!-- EVENT viewforum_forum_title_before -->
 <h2 class="forum-title"><!-- EVENT viewforum_forum_name_prepend --><a href="{U_VIEW_FORUM}">{FORUM_NAME}</a><!-- EVENT viewforum_forum_name_append --></h2>
 <!-- EVENT viewforum_forum_title_after -->
@@ -156,9 +157,9 @@
 		<!-- EVENT viewforum_body_topicrow_row_before -->
 		<li class="row<!-- IF topicrow.S_ROW_COUNT is even --> bg1<!-- ELSE --> bg2<!-- ENDIF --><!-- IF topicrow.S_POST_GLOBAL --> global-announce<!-- ENDIF --><!-- IF topicrow.S_POST_ANNOUNCE --> announce<!-- ENDIF --><!-- IF topicrow.S_POST_STICKY --> sticky<!-- ENDIF --><!-- IF topicrow.S_TOPIC_REPORTED --> reported<!-- ENDIF -->">
 			<!-- EVENT viewforum_body_topic_row_prepend -->
-			<dl class="row-item {topicrow.TOPIC_IMG_STYLE}">
-				{% set topic_mark_icon = (S_TOPIC_ICONS and topicrow.TOPIC_ICON_IMG ends with 'check_mark.png') ? 'fa-check-square-o' : ((S_TOPIC_ICONS and topicrow.TOPIC_ICON_IMG ends with 'star_gold_22x.gif') ? 'fa-star' : '') %}
-				<dt{% if topicrow.TOPIC_ICON_IMG and S_TOPIC_ICONS and not topic_mark_icon %} style="background-image: url('{T_ICONS_PATH}{topicrow.TOPIC_ICON_IMG}'); background-repeat: no-repeat;"{% endif %} title="{topicrow.TOPIC_FOLDER_IMG_ALT}">
+			<dl class="row-item {topicrow.TOPIC_IMG_STYLE}<!-- IF topicrow.S_UNREAD_TOPIC --> unread<!-- ENDIF -->">
+				{% set topic_mark_icon = S_TOPIC_ICONS ? topic_mark_class(topicrow.TOPIC_ICON_IMG) : '' %}
+				<dt{% if topicrow.TOPIC_ICON_IMG and S_TOPIC_ICONS and not topic_mark_icon %} style="background-image: url('{T_ICONS_PATH}{topicrow.TOPIC_ICON_IMG}'); background-repeat: no-repeat;"{% endif %} title="{topicrow.TOPIC_FOLDER_IMG_ALT}{% if '_mine' in topicrow.TOPIC_IMG_STYLE %} · You’ve posted{% endif %}">
 					{% include 'thread_status_icon.html' with { thread_style: topicrow.TOPIC_IMG_STYLE, thread_locked: topicrow.S_TOPIC_LOCKED|default(false), thread_pinned: topicrow.S_POST_STICKY|default(false), thread_unread: topicrow.S_UNREAD_TOPIC } %}
 					<!-- IF topicrow.S_UNREAD_TOPIC and not S_IS_BOT --><a href="{topicrow.U_NEWEST_POST}" class="row-item-link"></a><!-- ENDIF -->
 					<div class="list-inner">
@@ -189,7 +190,7 @@
 
 						<!-- IF not S_IS_BOT -->
 						<div class="responsive-show" style="display: none;">
-							<span class="last-post-label">{L_LAST_POST}</span> <!-- IF topicrow.U_LAST_POST --><a href="{topicrow.U_LAST_POST}" class="last-post-link" title="{L_GOTO_LAST_POST}"><time class="last-post-time" datetime="{topicrow.LAST_POST_TIME_RFC3339}">{topicrow.LAST_POST_TIME}</time> <i class="icon fa-arrow-circle-right fa-fw icon-md" aria-hidden="true"></i></a><!-- ELSE --><time datetime="{topicrow.LAST_POST_TIME_RFC3339}">{topicrow.LAST_POST_TIME}</time><!-- ENDIF --> {L_POST_BY_AUTHOR} <!-- EVENT viewforum_body_last_post_author_username_prepend -->{topicrow.LAST_POST_AUTHOR_FULL}<!-- EVENT viewforum_body_last_post_author_username_append -->
+							<span class="last-post-label">{L_LAST_POST}</span> <!-- IF topicrow.U_LAST_POST --><a href="{topicrow.U_LAST_POST}" class="last-post-link" title="{L_GOTO_LAST_POST}"><time class="last-post-time" datetime="{topicrow.LAST_POST_TIME_RFC3339}">{topicrow.LAST_POST_TIME}</time> <i class="icon fa-arrow-circle-right fa-fw icon-md" aria-hidden="true"></i></a><!-- ELSE --><time datetime="{topicrow.LAST_POST_TIME_RFC3339}">{topicrow.LAST_POST_TIME}</time><!-- ENDIF --><br />{L_POST_BY_AUTHOR} <!-- EVENT viewforum_body_last_post_author_username_prepend -->{topicrow.LAST_POST_AUTHOR_FULL}<!-- EVENT viewforum_body_last_post_author_username_append -->
 							<!-- IF topicrow.S_POST_GLOBAL and FORUM_ID != topicrow.FORUM_ID --><br />{L_POSTED} {L_IN} <a href="{topicrow.U_VIEW_FORUM}">{topicrow.FORUM_NAME}</a><!-- ENDIF -->
 						</div>
 						<!-- ENDIF -->

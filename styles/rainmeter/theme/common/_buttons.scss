@@ -43,6 +43,23 @@ $button-outer-height:	$button-inner-height + $button-border-width * 2;
 	vertical-align: top;
 }
 
+.button > .caret {
+	display: inline-block;
+	margin-block: -$button-top-padding;
+	margin-inline-start: 2px;
+	margin-inline-end: -$button-side-padding;
+	padding-block: $button-top-padding;
+	padding-inline: 4px 5px;
+	border-inline-start: 1px solid $button-border;
+	border-start-end-radius: $big-button-border-radius - $button-border-width;
+	border-end-end-radius: $big-button-border-radius - $button-border-width;
+	background-color: rgba($primary-color, 0.07);
+
+	.fa-fw {
+		width: auto;
+	}
+}
+
 /* Posting page styles
 ----------------------------------------*/
 .button-search,

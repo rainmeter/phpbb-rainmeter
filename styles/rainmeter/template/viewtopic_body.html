@@ -5,6 +5,7 @@
 	<!-- ENDIF -->
 <!-- ENDDEFINE -->
 <!-- INCLUDE overall_header.html -->
+{% from 'topic_mark_icon.html' import topic_mark_class %}
 
 <!-- EVENT viewtopic_topic_title_before -->
 <h2 class="topic-title"><!-- EVENT viewtopic_topic_title_prepend --><a href="{U_VIEW_TOPIC}">{TOPIC_TITLE}</a><!-- EVENT viewtopic_topic_title_append --></h2>
@@ -179,12 +180,12 @@
 		<!-- EVENT viewtopic_body_postrow_custom_fields_after -->
 
 		<!-- EVENT viewtopic_body_contact_fields_before -->
-		<!-- IF postrow.POSTER_POSTS >= 100 or postrow.POSTER_JOINED -->
+		<!-- IF postrow.POSTER_POSTS > 0 or postrow.POSTER_JOINED -->
 		<dd class="profile-details">
-			<!-- IF postrow.POSTER_POSTS >= 100 -->
+			<!-- IF postrow.POSTER_POSTS > 0 -->
 				<span class="profile-posts" title="{L_POSTS}{L_COLON} {postrow.POSTER_POSTS}">
 					<i class="icon fa-trophy" aria-hidden="true"></i>
-					<!-- IF postrow.U_SEARCH !== '' --><a href="{postrow.U_SEARCH}"><!-- ENDIF --><span aria-hidden="true">{{ postrow.POSTER_POSTS // 100 }}</span><span class="sr-only">{L_POSTS}{L_COLON} {postrow.POSTER_POSTS}</span><!-- IF postrow.U_SEARCH !== '' --></a><!-- ENDIF -->
+					<!-- IF postrow.U_SEARCH !== '' --><a href="{postrow.U_SEARCH}"><!-- ENDIF --><span aria-hidden="true">{postrow.POSTER_POSTS}</span><span class="sr-only">{L_POSTS}{L_COLON} {postrow.POSTER_POSTS}</span><!-- IF postrow.U_SEARCH !== '' --></a><!-- ENDIF -->
 				</span>
 			<!-- ENDIF -->
 			<!-- IF postrow.POSTER_JOINED -->
@@ -230,7 +231,7 @@
 
 			<div class="rainmeter-post-heading">
 			<!-- EVENT viewtopic_body_post_subject_before -->
-			{% set topic_mark_icon = postrow.POST_ICON_IMG ends with 'check_mark.png' ? 'fa-check-square-o' : (postrow.POST_ICON_IMG ends with 'star_gold_22x.gif' ? 'fa-star' : '') %}
+			{% set topic_mark_icon = topic_mark_class(postrow.POST_ICON_IMG) %}
 			<h3 <!-- IF postrow.S_FIRST_ROW -->class="first"<!-- ENDIF -->>{% if postrow.POST_ICON_IMG and not topic_mark_icon %}<img src="{T_ICONS_PATH}{postrow.POST_ICON_IMG}" width="{postrow.POST_ICON_IMG_WIDTH}" height="{postrow.POST_ICON_IMG_HEIGHT}" alt="{postrow.POST_ICON_IMG_ALT}" title="{postrow.POST_ICON_IMG_ALT}" /> {% endif %}<a href="#p{postrow.POST_ID}" title="{postrow.POST_SUBJECT}">{postrow.POST_SUBJECT}</a>{% if topic_mark_icon %}<i class="icon {{ topic_mark_icon }} topic-mark-icon" aria-hidden="true"></i><span class="sr-only">{postrow.POST_ICON_IMG_ALT}</span>{% endif %}</h3>
 
 		<!-- DEFINE $SHOW_POST_BUTTONS = (postrow.U_EDIT or postrow.U_DELETE or postrow.U_REPORT or postrow.U_WARN or postrow.U_INFO or postrow.U_QUOTE) -->
