@@ -36,9 +36,7 @@ $button-outer-height:	$button-inner-height + $button-border-width * 2;
 }
 
 .caret {
-	border-left: 1px solid;
-	position: relative;
-	right: -6px;
+	margin-inline-start: 4px;
 }
 
 .caret i {

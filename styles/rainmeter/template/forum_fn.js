@@ -515,11 +515,6 @@ function parseDocument($container) {
 	 */
 	$('#top_five.forabg').removeClass('forabg').addClass('forumbg');
 
-	// phpBB supplies the join date already formatted in the viewer's locale.
-	$container.find('.profile-joined-date').text(function (index, date) {
-		return date.replace(/(?:,\s*|\s+)\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]\.?m\.?)?\s*$/i, '');
-	});
-
 	/**
 	* Adjust navigation tabs
 	*/

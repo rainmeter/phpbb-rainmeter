@@ -138,20 +138,21 @@ hr {
 
 		.tab {
 			color: $primary-nav-color;
-			&.selected {
-				color: $primary-nav-selected-color;
-				background-color: $primary-nav-selected-bg;
-				background-image: -webkit-linear-gradient(top, $primary-nav-selected-gradient-start 0, $primary-nav-selected-gradient-end 100%);
-				background-image: linear-gradient(to bottom, $primary-nav-selected-gradient-start 0, $primary-nav-selected-gradient-end 100%);
-				filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#{ie-hex-str($primary-nav-selected-gradient-start)}', endColorstr='#{ie-hex-str($primary-nav-selected-gradient-end)}');
-			}
-			&:hover,
-			&.dropdown-visible {
+			&:hover {
 				color: $primary-nav-hover-color;
 				background-color: $primary-nav-hover-bg;
 				background-image: -webkit-linear-gradient(top, $primary-nav-hover-gradient-start 0, $primary-nav-hover-gradient-end 100%);
 				background-image: linear-gradient(to bottom, $primary-nav-hover-gradient-start 0, $primary-nav-hover-gradient-end 100%);
 				filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#{ie-hex-str($primary-nav-hover-gradient-start)}', endColorstr='#{ie-hex-str($primary-nav-hover-gradient-end)}');
+			}
+			&.selected,
+			&.dropdown-visible,
+			&:has(> .nav-link:active) {
+				color: $primary-nav-selected-color;
+				background-color: $primary-nav-selected-bg;
+				background-image: -webkit-linear-gradient(top, $primary-nav-selected-gradient-start 0, $primary-nav-selected-gradient-end 100%);
+				background-image: linear-gradient(to bottom, $primary-nav-selected-gradient-start 0, $primary-nav-selected-gradient-end 100%);
+				filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#{ie-hex-str($primary-nav-selected-gradient-start)}', endColorstr='#{ie-hex-str($primary-nav-selected-gradient-end)}');
 			}
 			& > strong {
 				color: $primary-nav-alert-color;
@@ -368,10 +369,6 @@ ul.navlinks {
 	}
 }
 
-.forum-statistics {
-	color: $muted-color;
-}
-
 .forum-lastpost {
 	color: $muted-color;
 	span:before {
@@ -394,12 +391,6 @@ ul.navlinks {
 	.rtl & span.arrow {
 		border-right-color: transparent;
 		border-left-color: fade-out(mix($forum-description-bg, $block-background, 85%), .2);
-	}
-}
-
-.forum-statistics {
-	.value {
-		color: $bold-text-color;
 	}
 }
 
@@ -548,20 +539,22 @@ dl.details dd {
 	background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%), linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100%);
 }
 
-.pagination li a:hover, .pagination .dropdown-visible a.dropdown-trigger, .nojs .pagination .dropdown-container:hover a.dropdown-trigger {
-	border-color: $link-hover-color;
-	background-color: $link-hover-color;
-	color: $overlay-color;
-	background-image: -webkit-linear-gradient(top, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%), linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100%);
-	background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%), linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100%);
-}
-
-.pagination li.page-jump a:after {
+.pagination li.page-jump > a {
+	background: transparent;
+	border-color: transparent;
 	color: $link-color;
+
+	> .icon {
+		color: inherit;
+	}
 }
 
-.pagination li.page-jump a:hover:after {
-	color: $link-hover-color;
+.pagination li a:is(:hover, :focus-visible),
+.pagination .dropdown-visible a.dropdown-trigger,
+.nojs .pagination .dropdown-container:hover a.dropdown-trigger {
+	border-color: $control-hover-border;
+	background: $control-hover-bg;
+	color: $control-hover-color;
 }
 
 // Miscellaneous styles
@@ -784,24 +777,21 @@ dl.faq dt {
 // BB Code styles
 // ----------------------------------------
 // Quote block
-$quote-background: if($rainmeter-dark, #302c1d, #fff5d9);
-$nested-quote-background: if($rainmeter-dark, #26251c, #fffaf0);
-
 blockquote {
-	background-color: $quote-background;
+	background-color: $bbcode-background;
 	border-color: $bbcode-outer-border;
 }
 
 blockquote blockquote,
 blockquote .attachbox {
 	// Nested quotes
-	background-color: $nested-quote-background;
+	background-color: $bbcode-background2;
 }
 
 blockquote blockquote blockquote,
 blockquote blockquote .attachbox {
 	// Nested quotes
-	background-color: mix($quote-background, $nested-quote-background);
+	background-color: mix($bbcode-background, $bbcode-background2);
 }
 
 /*blockquote:before {
@@ -810,7 +800,7 @@ blockquote blockquote .attachbox {
 
 // Code surfaces from the Rainmeter docs theme.
 $code-panel-bg: if($rainmeter-dark, rgba(#fff, 0.025), $block-background);
-$code-panel-border: if($rainmeter-dark, #152a3a, #dce6ef);
+$code-panel-border: if($rainmeter-dark, #182a40, #dce6ef);
 $code-panel-text: if($rainmeter-dark, $bbcode-code-color, #4f5c72);
 
 .codebox,
@@ -838,9 +828,50 @@ pre.markdown-code {
 	tab-size: 4;
 }
 
+.content :is(div, figure):not(.codebox):has(> pre) {
+	border: 0 !important;
+	padding: 0 !important;
+
+	&:has(> :is(button, a[download], a[onclick], .button), > :is(div, span) > :is(a, button)) {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 4px;
+		background-color: $code-panel-bg;
+		border: 1px solid $code-panel-border !important;
+		border-radius: $input-border-radius;
+
+		> pre {
+			order: 1;
+			flex: 0 0 100%;
+			box-sizing: border-box;
+			min-width: 0;
+			margin: 0;
+			background: none;
+			border: 0 !important;
+		}
+
+		> :is(div, span):has(> :is(a, button)) {
+			position: static !important;
+			display: flex;
+			flex: 0 0 100%;
+			justify-content: flex-end;
+			gap: 4px;
+			box-sizing: border-box;
+			padding: 6px;
+		}
+
+		> :is(button, a[download], a[onclick], .button),
+		> :is(div, span) > :is(a, button) {
+			position: static !important;
+			border-radius: $input-border-radius;
+		}
+	}
+}
+
 .content code:not(pre code, .codebox code) {
 	color: $text-color;
-	background-color: if($rainmeter-dark, #102838, #dceaf6);
+	background-color: if($rainmeter-dark, $bbcode-background, #dceaf6);
 	border-radius: 3px;
 	padding: 0.1em 0.3em;
 }
@@ -1514,6 +1545,10 @@ ul.linklist li.responsive-menu a.responsive-menu-link:hover:before, ul.linklist 
 	background: $dropdown-bg;
 	border-color: $dropdown-border;
 	box-shadow: $dropdown-shadow;
+
+	hr.dashed {
+		border-top: 1px solid $dropdown-border;
+	}
 }
 
 .dropdown-up .dropdown-contents {

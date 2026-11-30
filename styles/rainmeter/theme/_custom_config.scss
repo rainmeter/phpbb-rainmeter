@@ -13,7 +13,8 @@ $rainmeter-palette: (
 	hover: #004099,
 	glow-left: rgb(45 131 220 / 3%),
 	glow-right: rgb(29 116 210 / 6%),
-	header: rgb(0 64 153 / 4%),
+	header: rgb(0 64 153 / 7%),
+	footer: rgb(0 64 153 / 4%),
 	panel-border: #c3d9e9,
 	panel: linear-gradient(145deg, #f7fcff, #e8f3fa),
 	shadow: rgb(0 64 80 / 8%),
@@ -23,23 +24,25 @@ $rainmeter-palette: (
 );
 
 @if $rainmeter-dark {
+	// Accent and tint colors come from the dark wordmark SVG gradient stops.
 	$rainmeter-palette: (
-		page: #06131f,
-		surface: #0b2032,
-		line: #1b3447,
-		text: #e8f4fa,
-		muted: #9aafbf,
-		accent: #6dc3db,
+		page: #071222,
+		surface: #0d1d33,
+		line: #20344e,
+		text: #eaf2fc,
+		muted: #9eafc6,
+		accent: #1da5df,
 		hover: #45c3ed,
 		glow-left: rgb(0 64 153 / 7%),
 		glow-right: rgb(0 64 153 / 18%),
-		header: rgb(0 0 0 / 15%),
+		header: rgb(45 131 220 / 5%),
+		footer: rgb(0 0 0 / 15%),
 		panel-border: rgb(154 229 254 / 14%),
 		panel: linear-gradient(145deg, rgb(29 165 223 / 8%), rgb(0 64 153 / 14%)),
 		shadow: rgb(0 0 0 / 14%),
 		warning: #dfc49a,
-		code: #112a3c,
-		code-text: #b5e6f5
+		code: #14283f,
+		code-text: #bfdfff
 	);
 }
 
@@ -68,21 +71,31 @@ $primary-color: rainmeter-color(accent);
 $avatar-background: rgba($primary-color, 0.09);
 $secondary-color: rainmeter-color(hover);
 $rules-color: rainmeter-color(warning);
-$overlay-color: if($rainmeter-dark, #062238, #fff);
+$overlay-color: if($rainmeter-dark, #0a203a, #fff);
+$primary-nav-bg: if($rainmeter-dark, mix($primary-color, $block-background, 6%), mix($block-background, $page-background, 65%));
+$primary-nav-color: $primary-color;
 $primary-nav-gradient-start: transparent;
+$primary-nav-selected-bg: mix($primary-color, $block-background, if($rainmeter-dark, 23%, 18%));
+$primary-nav-selected-color: $text-color;
 $primary-nav-selected-gradient-start: transparent;
 $control-hover-bg: mix($primary-color, $block-background, 14%);
 $control-hover-color: if($rainmeter-dark, $primary-color, $secondary-color);
 $control-hover-border: mix($primary-color, $content-border-color, 40%);
-$primary-nav-hover-bg: $control-hover-bg;
+$primary-nav-hover-bg: mix($primary-color, $block-background, if($rainmeter-dark, 13%, 9%));
 $primary-nav-hover-color: $control-hover-color;
 $primary-nav-hover-gradient-start: transparent;
 $secondary-nav-hover-bg: $control-hover-bg;
 $secondary-nav-hover-link: $control-hover-color;
 $secondary-nav-hover-gradient-start: transparent;
-$dropdown-border: $primary-color;
+$secondary-nav-hover-shadow: none;
+$dropdown-border: $content-border-color;
+$dropdown-heading-top: $primary-color;
 $forum-description-bg: $primary-color;
-$heading-link-hover: $overlay-color;
+$heading-bg: if($rainmeter-dark, $block-background, mix($content-border-color, $page-background, 45%));
+$heading-border: $content-border-color;
+$heading-color: $text-color;
+$heading-link: $primary-color;
+$heading-link-hover: $primary-color;
 
 $input-bg: $block-background;
 $input-border: $content-border-color;

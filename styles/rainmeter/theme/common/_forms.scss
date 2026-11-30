@@ -29,6 +29,10 @@ select {
 	border-radius: $input-border-radius;
 	padding: 1px;
 	font-size: $input-font-size;
+
+	&:not([multiple]) {
+		padding-inline-start: 6px;
+	}
 }
 
 select:focus {
@@ -238,7 +242,7 @@ fieldset.forum-selection2 {
 
 // Submit button fieldset
 fieldset.submit-buttons {
-	text-align: center;
+	text-align: start;
 	vertical-align: middle;
 	margin: 5px 0;
 }

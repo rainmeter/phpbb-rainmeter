@@ -9,17 +9,14 @@
 
 	<!-- EVENT forumlist_body_category_header_before -->
 	<!-- IF forumrow.S_IS_CAT or forumrow.S_FIRST_ROW  or forumrow.S_NO_CAT  -->
-		<div class="forabg category-{forumrow.FORUM_ID}{% if definition.STANDARD_FORUMS_LAYOUT == 0 %} elegant{% endif %}" data-hide-description="{$HIDE_FORUM_DESCRIPTION}">
+		<div class="forabg category-{forumrow.FORUM_ID}" data-hide-description="{$HIDE_FORUM_DESCRIPTION}">
 			<div class="inner">
 			<ul class="topiclist">
 				<li class="header">
 					<!-- EVENT forumlist_body_category_header_row_prepend -->
 					<dl class="row-item">
 						<dt><div class="list-inner"><!-- IF forumrow.S_IS_CAT --><a href="{forumrow.U_VIEWFORUM}" data-id="{forumrow.FORUM_ID}">{forumrow.FORUM_NAME}</a><!-- ELSE -->{L_FORUM}<!-- ENDIF --></div></dt>
-						<!-- IF $STANDARD_FORUMS_LAYOUT != 0 -->
 						<dd class="topics">{L_TOPICS}</dd>
-						<dd class="posts">{L_POSTS}</dd>
-						<!-- ENDIF -->
 						<dd class="lastpost"><span>{L_LAST_POST}</span></dd>
 					</dl>
 					<!-- EVENT forumlist_body_category_header_row_append -->
@@ -33,15 +30,7 @@
 		<!-- EVENT forumlist_body_forum_row_before -->
 		<li class="row forum-{forumrow.FORUM_ID}">
 			<!-- EVENT forumlist_body_forum_row_prepend -->
-			<!-- DEFINE $EXTRA_DESC -->
-			<!-- IF $STANDARD_FORUMS_LAYOUT == 0 and not forumrow.CLICKS and not forumrow.S_IS_LINK -->
-				<div class="forum-statistics">
-					<span class="dfn">{L_TOPICS}</span>{L_COLON} <span class="value">{forumrow.TOPICS}</span><span class="comma">{L_COMMA_SEPARATOR}</span>
-					<span class="dfn">{L_POSTS}</span>{L_COLON} <span class="value">{forumrow.POSTS}</span>
-				</div>
-			<!-- ENDIF -->
-			<!-- ENDDEFINE -->
-			<dl class="row-item {forumrow.FORUM_IMG_STYLE}{% if definition.EXTRA_DESC|trim %} elegant-row{% endif %}">
+			<dl class="row-item {forumrow.FORUM_IMG_STYLE}">
 				<dt title="{forumrow.FORUM_FOLDER_IMG_ALT}">
 					{% if forumrow.S_IS_LINK %}
 						{% set forum_icon = 'fa-external-link' %}
@@ -67,7 +56,6 @@
 						<!-- ENDIF -->
 						<a href="{forumrow.U_VIEWFORUM}" class="forumtitle" data-id="{forumrow.FORUM_ID}">{forumrow.FORUM_NAME}</a>
 						<!-- IF forumrow.FORUM_DESC --><div class="forum-description">{forumrow.FORUM_DESC}</div><!-- ENDIF -->
-						{$EXTRA_DESC}
 						<!-- IF forumrow.MODERATORS -->
 							<div class="forum-moderators"><strong>{forumrow.L_MODERATOR_STR}{L_COLON}</strong> {forumrow.MODERATORS}</div>
 						<!-- ENDIF -->
@@ -88,19 +76,15 @@
 						<!-- ENDIF -->
 
 						<!-- IF not S_IS_BOT -->
-						{% if definition.EXTRA_DESC|trim == '' %}
+						<!-- IF forumrow.CLICKS -->
 						<div class="responsive-show" style="display: none;">
-							<!-- IF forumrow.CLICKS -->
-								{L_REDIRECTS}{L_COLON} <strong>{forumrow.CLICKS}</strong>
-							<!-- ELSEIF not forumrow.S_IS_LINK and forumrow.TOPICS -->
-								{L_TOPICS}{L_COLON} <strong>{forumrow.TOPICS}</strong>
-							<!-- ENDIF -->
+							{L_REDIRECTS}{L_COLON} <strong>{forumrow.CLICKS}</strong>
 						</div>
-						{% endif %}
+						<!-- ENDIF -->
 							<!-- IF not forumrow.S_IS_LINK and forumrow.LAST_POST_TIME -->
 							<div class="forum-lastpost" style="display: none;">
 								<span><strong>{L_LAST_POST}{L_COLON}</strong> <a href="{forumrow.U_LAST_POST}" title="{forumrow.LAST_POST_SUBJECT}" class="lastsubject">{forumrow.LAST_POST_SUBJECT_TRUNCATED}</a></span>
-								<span>{L_POST_BY_AUTHOR} {forumrow.LAST_POSTER_FULL}, {forumrow.LAST_POST_TIME}</span>
+								<span><!-- IF forumrow.U_LAST_POST --><a href="{forumrow.U_LAST_POST}" class="last-post-link" title="{L_VIEW_LATEST_POST}"><span class="last-post-time">{forumrow.LAST_POST_TIME}</span> <i class="icon fa-arrow-circle-right fa-fw icon-md" aria-hidden="true"></i></a><!-- ELSE -->{forumrow.LAST_POST_TIME}<!-- ENDIF --> {L_POST_BY_AUTHOR} {forumrow.LAST_POSTER_FULL}</span>
 							</div>
 							<!-- ENDIF -->
 						<!-- ENDIF -->
@@ -109,10 +93,7 @@
 				<!-- IF forumrow.CLICKS -->
 					<dd class="redirect"><span>{L_REDIRECTS}{L_COLON} {forumrow.CLICKS}</span></dd>
 				<!-- ELSEIF not forumrow.S_IS_LINK -->
-					<!-- IF $STANDARD_FORUMS_LAYOUT != 0 -->
 					<dd class="topics">{forumrow.TOPICS} <dfn>{L_TOPICS}</dfn></dd>
-					<dd class="posts">{forumrow.POSTS} <dfn>{L_POSTS}</dfn></dd>
-					<!-- ENDIF -->
 					<dd class="lastpost">
 						<span>
 							<!-- IF forumrow.U_UNAPPROVED_TOPICS -->
@@ -131,13 +112,8 @@
 									<!-- EVENT forumlist_body_last_post_title_prepend -->
 									<a href="{forumrow.U_LAST_POST}" title="{forumrow.LAST_POST_SUBJECT}" class="lastsubject">{forumrow.LAST_POST_SUBJECT_TRUNCATED}</a> <br />
 								<!-- ENDIF -->
-									{L_POST_BY_AUTHOR} {forumrow.LAST_POSTER_FULL}
-								<!-- IF not S_IS_BOT -->
-									<a href="{forumrow.U_LAST_POST}" title="{L_VIEW_LATEST_POST}">
-										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">{L_VIEW_LATEST_POST}</span>
-									</a>
-								<!-- ENDIF -->
-								<br />{forumrow.LAST_POST_TIME}
+								<!-- IF not S_IS_BOT and forumrow.U_LAST_POST --><a href="{forumrow.U_LAST_POST}" class="last-post-link" title="{L_VIEW_LATEST_POST}"><span class="last-post-time">{forumrow.LAST_POST_TIME}</span> <i class="icon fa-arrow-circle-right fa-fw icon-md" aria-hidden="true"></i></a><!-- ELSE -->{forumrow.LAST_POST_TIME}<!-- ENDIF -->
+								<br />{L_POST_BY_AUTHOR} {forumrow.LAST_POSTER_FULL}
 							<!-- ELSE -->
 								{L_NO_POSTS}<br />&nbsp;
 							<!-- ENDIF -->

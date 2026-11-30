@@ -583,13 +583,6 @@ li.breadcrumbs span:first-child > a {
 /**
 * buttons.css
 */
-.rtl .caret {
-	border-right: 1px solid;
-	border-right-color: inherit;
-	border-left: none;
-	right: 6px;
-}
-
 /* Post control buttons
 --------------------------------------------- */
 .rtl .post-buttons {

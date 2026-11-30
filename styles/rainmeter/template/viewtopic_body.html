@@ -136,6 +136,7 @@
 
 <!-- EVENT viewtopic_body_poll_after -->
 
+{% set current_year = 'now'|date('Y') %}
 <!-- BEGIN postrow -->
 	<!-- EVENT viewtopic_body_postrow_post_before -->
 	<!-- IF postrow.S_FIRST_UNREAD -->
@@ -162,8 +163,6 @@
 			<!-- IF postrow.RANK_TITLE or postrow.RANK_IMG --><dd class="profile-rank">{postrow.RANK_TITLE}<!-- IF postrow.RANK_TITLE and postrow.RANK_IMG --><br /><!-- ENDIF -->{postrow.RANK_IMG}</dd><!-- ENDIF -->
 			<!-- EVENT viewtopic_body_postrow_rank_after -->
 
-		<!-- IF postrow.POSTER_POSTS != '' --><dd class="profile-posts"><strong>{L_POSTS}{L_COLON}</strong> <!-- IF postrow.U_SEARCH !== '' --><a href="{postrow.U_SEARCH}"><!-- ENDIF -->{postrow.POSTER_POSTS}<!-- IF postrow.U_SEARCH !== '' --></a><!-- ENDIF --></dd><!-- ENDIF -->
-		<!-- IF postrow.POSTER_JOINED --><dd class="profile-joined"><strong>{L_JOINED}{L_COLON}</strong> <span class="profile-joined-date">{postrow.POSTER_JOINED}</span></dd><!-- ENDIF -->
 		<!-- IF postrow.POSTER_WARNINGS --><dd class="profile-warnings"><strong>{L_WARNINGS}{L_COLON}</strong> {postrow.POSTER_WARNINGS}</dd><!-- ENDIF -->
 
 		<!-- IF postrow.S_PROFILE_FIELD1 -->
@@ -173,40 +172,41 @@
 
 		<!-- EVENT viewtopic_body_postrow_custom_fields_before -->
 		<!-- BEGIN custom_fields -->
-			<!-- IF not postrow.custom_fields.S_PROFILE_CONTACT and postrow.custom_fields.PROFILE_FIELD_IDENT neq 'phpbb_location' -->
+			<!-- IF not postrow.custom_fields.S_PROFILE_CONTACT -->
 				<dd class="profile-custom-field profile-{postrow.custom_fields.PROFILE_FIELD_IDENT}"><strong>{postrow.custom_fields.PROFILE_FIELD_NAME}{L_COLON}</strong> {postrow.custom_fields.PROFILE_FIELD_VALUE}</dd>
 			<!-- ENDIF -->
 		<!-- END custom_fields -->
 		<!-- EVENT viewtopic_body_postrow_custom_fields_after -->
 
 		<!-- EVENT viewtopic_body_contact_fields_before -->
-		<!-- IF not S_IS_BOT and .postrow.contact -->
-			<dd class="profile-contact">
-				<strong>{L_CONTACT}{L_COLON}</strong>
-				<div class="dropdown-container dropdown-{S_CONTENT_FLOW_END} dropdown-down">
-					<a href="#" class="dropdown-trigger" title="{postrow.CONTACT_USER}">
-						<i class="icon fa-commenting-o fa-fw icon-lg" aria-hidden="true"></i><span class="sr-only">{postrow.CONTACT_USER}</span>
-					</a>
-					<div class="dropdown">
-						<div class="pointer"><div class="pointer-inner"></div></div>
-						<div class="dropdown-contents contact-icons">
-							<!-- BEGIN contact -->
-								{% set REMAINDER = postrow.contact.S_ROW_COUNT % 4 %}
-								<!-- DEFINE $S_LAST_CELL = ((REMAINDER eq 3) or (postrow.contact.S_LAST_ROW and postrow.contact.S_NUM_ROWS < 4)) -->
-								<!-- IF REMAINDER eq 0 -->
-									<div>
-								<!-- ENDIF -->
-									<a href="<!-- IF postrow.contact.U_CONTACT -->{postrow.contact.U_CONTACT}<!-- ELSE -->{postrow.U_POST_AUTHOR}<!-- ENDIF -->" title="{postrow.contact.NAME}"<!-- IF $S_LAST_CELL --> class="last-cell"<!-- ENDIF --><!-- IF postrow.contact.ID eq 'jabber' --> onclick="popup(this.href, 750, 320); return false;"<!-- ENDIF -->>
-										<span class="contact-icon {postrow.contact.ID}-icon">{postrow.contact.NAME}</span>
-									</a>
-								<!-- IF REMAINDER eq 3 or postrow.contact.S_LAST_ROW -->
-									</div>
-								<!-- ENDIF -->
-							<!-- END contact -->
-						</div>
-					</div>
-				</div>
-			</dd>
+		<!-- IF postrow.POSTER_POSTS >= 100 or postrow.POSTER_JOINED -->
+		<dd class="profile-details">
+			<!-- IF postrow.POSTER_POSTS >= 100 -->
+				<span class="profile-posts" title="{L_POSTS}{L_COLON} {postrow.POSTER_POSTS}">
+					<i class="icon fa-trophy" aria-hidden="true"></i>
+					<!-- IF postrow.U_SEARCH !== '' --><a href="{postrow.U_SEARCH}"><!-- ENDIF --><span aria-hidden="true">{{ postrow.POSTER_POSTS // 100 }}</span><span class="sr-only">{L_POSTS}{L_COLON} {postrow.POSTER_POSTS}</span><!-- IF postrow.U_SEARCH !== '' --></a><!-- ENDIF -->
+				</span>
+			<!-- ENDIF -->
+			<!-- IF postrow.POSTER_JOINED -->
+				{# phpBB supplies the viewer's formatted date, so only use a standalone four-digit year. #}
+				{% set joined_date = ' ' ~ postrow.POSTER_JOINED|striptags ~ ' ' %}
+				{% set joined_year = null %}
+				{% if joined_date|length >= 6 %}
+					{% for offset in 0..(joined_date|length - 6) %}
+						{% set candidate = joined_date|slice(offset, 6) %}
+						{# phpBB's legacy lexer treats brace quantifiers as template variables. #}
+						{% if joined_year is null and candidate matches '/^[^0-9](?:19|20)[0-9][0-9][^0-9]$/' %}
+							{% set joined_year = candidate|slice(1, 4) %}
+						{% endif %}
+					{% endfor %}
+				{% endif %}
+				<span class="profile-joined" title="{{ (lang('JOINED') ~ lang('COLON') ~ ' ' ~ postrow.POSTER_JOINED)|e('html_attr') }}">
+					<i class="icon fa-graduation-cap" aria-hidden="true"></i>
+					{% if joined_year is not null and joined_year <= current_year %}<span aria-hidden="true">{{ current_year - joined_year }}</span>{% endif %}
+					<span class="sr-only">{L_JOINED}{L_COLON} {postrow.POSTER_JOINED}</span>
+				</span>
+			<!-- ENDIF -->
+		</dd>
 		<!-- ENDIF -->
 		<!-- EVENT viewtopic_body_contact_fields_after -->
 
@@ -230,7 +230,8 @@
 
 			<div class="rainmeter-post-heading">
 			<!-- EVENT viewtopic_body_post_subject_before -->
-			<h3 <!-- IF postrow.S_FIRST_ROW -->class="first"<!-- ENDIF -->><!-- IF postrow.POST_ICON_IMG --><img src="{T_ICONS_PATH}{postrow.POST_ICON_IMG}" width="{postrow.POST_ICON_IMG_WIDTH}" height="{postrow.POST_ICON_IMG_HEIGHT}" alt="{postrow.POST_ICON_IMG_ALT}" title="{postrow.POST_ICON_IMG_ALT}" /> <!-- ENDIF --><a href="#p{postrow.POST_ID}" title="{postrow.POST_SUBJECT}">{postrow.POST_SUBJECT}</a></h3>
+			{% set topic_mark_icon = postrow.POST_ICON_IMG ends with 'check_mark.png' ? 'fa-check-square-o' : (postrow.POST_ICON_IMG ends with 'star_gold_22x.gif' ? 'fa-star' : '') %}
+			<h3 <!-- IF postrow.S_FIRST_ROW -->class="first"<!-- ENDIF -->>{% if postrow.POST_ICON_IMG and not topic_mark_icon %}<img src="{T_ICONS_PATH}{postrow.POST_ICON_IMG}" width="{postrow.POST_ICON_IMG_WIDTH}" height="{postrow.POST_ICON_IMG_HEIGHT}" alt="{postrow.POST_ICON_IMG_ALT}" title="{postrow.POST_ICON_IMG_ALT}" /> {% endif %}<a href="#p{postrow.POST_ID}" title="{postrow.POST_SUBJECT}">{postrow.POST_SUBJECT}</a>{% if topic_mark_icon %}<i class="icon {{ topic_mark_icon }} topic-mark-icon" aria-hidden="true"></i><span class="sr-only">{postrow.POST_ICON_IMG_ALT}</span>{% endif %}</h3>
 
 		<!-- DEFINE $SHOW_POST_BUTTONS = (postrow.U_EDIT or postrow.U_DELETE or postrow.U_REPORT or postrow.U_WARN or postrow.U_INFO or postrow.U_QUOTE) -->
 		<!-- EVENT viewtopic_body_post_buttons_list_before -->
@@ -445,8 +446,8 @@
 
 <!-- IF S_DISPLAY_ONLINE_LIST and U_VIEWONLINE -->
 	<div class="stat-block online-list">
-		<h3><a href="{U_VIEWONLINE}">{L_WHO_IS_ONLINE}</a></h3>
-		<p>{LOGGED_IN_USER_LIST}</p>
+		<h3><a href="{U_VIEWONLINE}">{L_STATISTICS}</a></h3>
+		<p>{{ LOGGED_IN_USER_LIST|replace({'Registered users:': 'Registered users online:', ' :: ': ': '}) }}</p>
 	</div>
 <!-- ENDIF -->
 
