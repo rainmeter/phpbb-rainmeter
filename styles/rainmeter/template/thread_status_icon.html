@@ -1,0 +1,10 @@
+{% if thread_locked or '_locked' in thread_style %}
+	{% set thread_icon = 'fa-lock' %}
+{% elseif thread_pinned or thread_style starts with 'sticky_' %}
+	{% set thread_icon = 'fa-thumb-tack' %}
+{% elseif '_mine' in thread_style %}
+	{% set thread_icon = 'fa-commenting-o' %}
+{% else %}
+	{% set thread_icon = 'fa-comment-o' %}
+{% endif %}
+<i class="icon fa-fw row-status-icon {{ thread_icon }}{% if thread_unread %} unread-icon{% endif %}" aria-hidden="true"></i>

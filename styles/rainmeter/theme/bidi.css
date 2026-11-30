@@ -910,10 +910,6 @@ li.breadcrumbs span:first-child > a {
 	content: '\f060';
 }
 
-.rtl .imageset.icon_post_target:after, .rtl .imageset.icon_post_target_unread:after {
-	text-align: right;
-}
-
 /**
 * plupload.css
 */

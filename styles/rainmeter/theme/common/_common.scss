@@ -2287,6 +2287,11 @@ ul.linklist:after,
 	white-space: normal;
 }
 
+.notification_list div.notifications:first-child,
+.notification_list .notification_text:first-child {
+	margin-inline: 0;
+}
+
 .badge {
 	border-radius: 10px;
 	opacity: 0.8;

@@ -1170,37 +1170,8 @@ dd.profile-contact {
 	z-index: 2;
 }
 
-.no-avatar .avatar-container {
-	position: relative;
-	display: block;
-	box-sizing: border-box;
-	width: 92px;
-	height: 92px;
-	border-radius: $big-button-border-radius;
-	background: $avatar-background;
-
-	&::before,
-	&::after {
-		content: '';
-		position: absolute;
-		background: rgba($muted-color, 0.58);
-	}
-
-	&::before {
-		inset-block-start: 19%;
-		inset-inline-start: 36%;
-		width: 28%;
-		height: 28%;
-		border-radius: 50%;
-	}
-
-	&::after {
-		inset-block-end: 17%;
-		inset-inline-start: 21%;
-		width: 58%;
-		height: 31%;
-		border-radius: 50% 50% 20% 20%;
-	}
+.no-avatar .avatar-container:not(:has(*)) {
+	display: none;
 }
 
 // Profile used on view-profile

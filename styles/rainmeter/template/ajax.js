@@ -22,12 +22,15 @@ phpbb.addAjaxCallback('mark_forums_read', function(res) {
 				$this.removeClass(unreadClass).addClass(readClass);
 			}
 		});
-		$this.children('dt[title="' + unreadTitle + '"]').attr('title', readTitle);
+		var $forum = $this.children('dt');
+		$forum.filter('[title="' + unreadTitle + '"]').attr('title', readTitle);
+		$forum.children('.row-status-icon').removeClass('unread-icon');
+		$forum.children('a.row-item-link').remove();
 	});
 
 	// Mark subforums read
-	$('a.subforum[class*="unread"]').removeClass('unread').addClass('read').children('.icon.icon-red').removeClass('icon-red').addClass('icon-blue');
-	
+	$('a.subforum.unread').removeClass('unread').addClass('read');
+
 	// Mark topics read if we are watching a category and showing active topics
 	if ($('#active_topics').length) {
 		phpbb.ajaxCallbacks.mark_topics_read.call(this, res, false);
@@ -83,11 +86,12 @@ phpbb.addAjaxCallback('mark_topics_read', function(res, updateTopicLinks) {
 				$this.removeClass(unreadClass).addClass(readClass);
 			}
 		});
-		$this.children('dt[title="' + unreadTitle + '"]').attr('title', readTitle);
+		var $topic = $this.children('dt');
+		$topic.filter('[title="' + unreadTitle + '"]').attr('title', readTitle);
+		$topic.children('.row-status-icon').removeClass('unread-icon');
+		$topic.children('a.row-item-link').remove();
+		$topic.children('.list-inner').children('a.unread').remove();
 	});
-
-	// Remove link to first unread post
-	$('a.unread').has('.icon-red').remove();
 
 	// Update mark topics read links
 	if (updateTopicLinks) {

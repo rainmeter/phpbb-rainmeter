@@ -37,6 +37,19 @@
 	}
 }
 
+.imageset.icon_post_target,
+.imageset.icon_post_target_unread {
+	@extend %icon-image-fa;
+	display: inline-block;
+	width: 12px;
+	height: 14px;
+
+	&::after {
+		content: '\f016'; // fa-file-o
+		width: 100%;
+	}
+}
+
 %icon-search-old {
 	@extend %icon-image-fa;
 	&:after {
@@ -87,7 +100,7 @@
 .icon-download {
 	@extend %icon-image-fa;
 	&:after {
-		content: '\f019';	// fa-download
+		content: '\f0ab';	// fa-arrow-circle-down
 	}
 }
 .icon-faq {
