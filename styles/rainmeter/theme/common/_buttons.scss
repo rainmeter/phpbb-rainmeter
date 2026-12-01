@@ -50,10 +50,10 @@ $button-outer-height:	$button-inner-height + $button-border-width * 2;
 	margin-inline-end: -$button-side-padding;
 	padding-block: $button-top-padding;
 	padding-inline: 4px 5px;
-	border-inline-start: 1px solid $button-border;
+	border-inline-start: 1px solid var(--forum-border-color);
 	border-start-end-radius: $big-button-border-radius - $button-border-width;
 	border-end-end-radius: $big-button-border-radius - $button-border-width;
-	background-color: rgba($primary-color, 0.07);
+	background-color: var(--forum-button-tint);
 
 	.fa-fw {
 		width: auto;

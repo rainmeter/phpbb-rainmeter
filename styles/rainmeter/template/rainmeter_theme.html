@@ -1,7 +1,6 @@
-<link id="rainmeter-dark-stylesheet" href="{T_THEME_PATH}/stylesheet-dark.css?assets_version={T_ASSETS_VERSION}" rel="stylesheet" media="screen and (prefers-color-scheme: dark)">
 <script>
 (function () {
-	var stylesheet = document.getElementById('rainmeter-dark-stylesheet');
+	var root = document.documentElement;
 	var system = window.matchMedia('(prefers-color-scheme: dark)');
 	var preference;
 	var toggle;
@@ -18,8 +17,9 @@
 
 	function update() {
 		var dark = isDark();
-		stylesheet.media = preference === 'dark' ? 'screen' :
-			preference === 'light' ? 'not all' : 'screen and (prefers-color-scheme: dark)';
+		if (preference === 'light' || preference === 'dark') {
+			root.setAttribute('data-theme', preference);
+		}
 
 		if (toggle) {
 			toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');

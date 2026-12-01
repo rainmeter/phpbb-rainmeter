@@ -1,8 +1,7 @@
 $breadcrumb-content-gap: 24px;
-$unread-color: if($rainmeter-dark, #df678f, #a83258);
 
 html.rainmeter-style {
-	color-scheme: if($rainmeter-dark, dark, light);
+	color-scheme: var(--forum-color-scheme);
 }
 
 // This style has its own dark palette. Prevent the legacy extension from
@@ -18,7 +17,7 @@ html.rainmeter-style.darkmode :is(img, iframe, video, .adsbygoogle) {
 }
 
 html.rainmeter-style:has(> body#phpbb:not(.simple)) {
-	background-color: rainmeter-color(header);
+	background-color: var(--forum-site-header-background);
 }
 
 
@@ -30,7 +29,7 @@ body#phpbb:not(.simple) {
 	min-height: 100vh;
 	min-height: 100dvh;
 	padding-block-end: 0;
-	background: $page-background;
+	background: var(--forum-page-background);
 
 	#wrap {
 		background: transparent;
@@ -53,7 +52,7 @@ body#phpbb:not(.simple) {
 
 a:focus-visible,
 button:focus-visible {
-	outline: 2px solid $primary-color;
+	outline: 2px solid var(--forum-accent-color);
 	outline-offset: 3px;
 }
 
@@ -74,27 +73,27 @@ button:focus-visible {
 	.nav-tabs {
 		min-width: 0;
 		max-width: 100%;
-		background: $toolbar-background;
-		outline: 1px solid $content-border-color;
+		background: var(--forum-toolbar-background);
+		outline: 1px solid var(--forum-border-color);
 		outline-offset: -1px;
 		box-shadow: none;
 
 		> ul > .tab:is(:hover, :has(> .nav-link:focus-visible)) {
-			background-color: $control-hover-bg;
-			color: $control-hover-color;
-			outline: 1px solid $control-hover-border;
+			background-color: var(--forum-control-hover-background);
+			color: var(--forum-control-hover-color);
+			outline: 1px solid var(--forum-control-hover-border);
 			outline-offset: -1px;
 		}
 
 		> ul > .tab:is(.selected, .dropdown-visible, :has(> .nav-link:active)) {
-			background-color: $primary-nav-selected-bg;
-			color: $primary-nav-selected-color;
-			outline: 1px solid $control-hover-border;
+			background-color: var(--forum-primary-nav-selected-background);
+			color: var(--forum-text-color);
+			outline: 1px solid var(--forum-control-hover-border);
 			outline-offset: -1px;
 		}
 
 		> ul > .tab:has(> .nav-link:focus-visible) {
-			outline: 2px solid $primary-color;
+			outline: 2px solid var(--forum-accent-color);
 			outline-offset: -2px;
 		}
 
@@ -190,21 +189,21 @@ button:focus-visible {
 .forabg,
 .forumbg:not(.forumbg-table) {
 	background-image: none;
-	border-color: $content-border-color;
+	border-color: var(--forum-border-color);
 	box-shadow: none;
 }
 
 .forabg,
 .forumbg:not(.forumbg-table) {
-	background-color: mix($block-background, $page-background, 40%);
+	background-color: var(--forum-forum-list-background);
 }
 
 .post.bg1:not(.reported) {
-	background-color: mix($block-background, $page-background, if($rainmeter-dark, 40%, 80%));
+	background-color: var(--forum-post-background);
 }
 
 .post.bg2:not(.reported) {
-	background-color: mix($block-background, $page-background, if($rainmeter-dark, 25%, 66%));
+	background-color: var(--forum-post-alt-background);
 }
 
 // Extend the heading through the panel padding, stopping at its border.
@@ -224,17 +223,17 @@ button:focus-visible {
 }
 
 .navbar.forum-breadcrumbs {
-	background: rgba($primary-color, 0.045);
+	background: var(--forum-breadcrumb-background);
 	border-color: transparent;
 	box-shadow: none;
 }
 
-@if $rainmeter-dark {
-	.button.button-search,
-	.button.button-search-end {
-		background: $button-bg;
-		border-color: $input-border;
-		color: $primary-color;
+.button.button-search,
+.button.button-search-end {
+	@include dark-theme {
+		background: var(--forum-surface-background);
+		border-color: var(--forum-border-color);
+		color: var(--forum-accent-color);
 
 		.icon {
 			color: inherit;
@@ -242,13 +241,13 @@ button:focus-visible {
 
 		&:hover,
 		&:focus-visible {
-			background: $control-hover-bg;
-			border-color: $control-hover-border;
-			color: $control-hover-color;
+			background: var(--forum-control-hover-background);
+			border-color: var(--forum-control-hover-border);
+			color: var(--forum-control-hover-color);
 		}
 
 		&:focus-visible {
-			outline: 2px solid $primary-color;
+			outline: 2px solid var(--forum-accent-color);
 			outline-offset: 2px;
 		}
 	}
@@ -256,11 +255,11 @@ button:focus-visible {
 
 .search-box .inputbox,
 .search-box :is(.button-search, .button-search-end):where(:not(:hover, :focus-visible)) {
-	background: $toolbar-background;
+	background: var(--forum-toolbar-background);
 }
 
 a.last-post-link {
-	color: $muted-color;
+	color: var(--forum-muted-color);
 	text-decoration: none;
 
 	> .icon {
@@ -281,15 +280,15 @@ a.last-post-link {
 
 .forum-lastpost > span > strong,
 .last-post-label {
-	color: $muted-color;
+	color: var(--forum-muted-color);
 }
 
 .site-header .brand .brand-light {
-	display: if($rainmeter-dark, none, block);
+	display: var(--forum-light-logo-display);
 }
 
 .site-header .brand .brand-dark {
-	display: if($rainmeter-dark, block, none);
+	display: var(--forum-dark-logo-display);
 }
 
 .rainmeter-page {
@@ -299,9 +298,9 @@ a.last-post-link {
 .rainmeter-footer {
 	margin-block-start: 24px;
 	padding-block: 16px calc(16px + env(safe-area-inset-bottom));
-	background: rainmeter-color(header);
-	border-block-start: 1px solid rgba($content-border-color, 0.30);
-	color: $muted-color;
+	background: var(--forum-site-header-background);
+	border-block-start: 1px solid var(--forum-site-header-border);
+	color: var(--forum-muted-color);
 	font-size: 0.8rem;
 	font-weight: 400;
 }
@@ -337,7 +336,7 @@ a.last-post-link {
 		cursor: pointer;
 
 		&:hover {
-			color: $link-hover-color;
+			color: var(--forum-accent-hover-color);
 		}
 	}
 }
@@ -380,8 +379,8 @@ a.last-post-link {
 		box-sizing: border-box;
 		border-start-start-radius: inherit;
 		border-end-start-radius: inherit;
-		background: rgba($primary-color, if($rainmeter-dark, 0.06, 0.05));
-		border-inline-end: 1px solid rgba($primary-color, 0.13);
+		background: var(--forum-profile-background);
+		border-inline-end: 1px solid var(--forum-profile-border);
 		pointer-events: none;
 	}
 
@@ -429,7 +428,7 @@ a.last-post-link {
 
 // The search button owns the border it shares with advanced search.
 .search-box .button-search:has(+ .button-search-end:is(:hover, :focus-visible)) {
-	border-inline-end-color: $control-hover-border;
+	border-inline-end-color: var(--forum-control-hover-border);
 }
 
 h2:is(.topic-title, .forum-title, .posting-title) {
@@ -437,7 +436,7 @@ h2:is(.topic-title, .forum-title, .posting-title) {
 
 	&,
 	> a {
-		color: $bold-text-color;
+		color: var(--forum-bold-text-color);
 		font-weight: 650;
 	}
 }
@@ -465,8 +464,8 @@ h2:is(.topic-title, .forum-title, .posting-title) {
 	> .inner > ul.topiclist.topics > li.row {
 		padding-block: 4px;
 
-		@if $rainmeter-dark {
-			&.reported {
+		&.reported {
+			@include dark-theme {
 				background: #392d24;
 			}
 		}
@@ -477,15 +476,14 @@ h2:is(.topic-title, .forum-title, .posting-title) {
 		border: 0;
 
 		&:is(.announce, .global-announce, .sticky):not(.reported) {
-			@if $rainmeter-dark {
-				background: mix($rules-color, $block-background, 5%);
-			} @else {
-				background-color: mix(#df9b55, $block-background, 13%);
+			background-color: var(--forum-pinned-topic-background);
+			@include dark-theme {
+				background: var(--forum-pinned-topic-background);
 			}
 		}
 
 		& + li.row {
-			border-top: 1px solid mix($primary-color, $content-border-color, 22%);
+			border-top: 1px solid var(--forum-topic-row-divider);
 		}
 
 		&:last-child {
@@ -518,7 +516,7 @@ ul.topiclist:is(.forums, .topics) > li.row,
 ul.topiclist.forums .forum-moderators > strong,
 ul.topiclist.forums .responsive-show > strong,
 .stat-block > :is(h3, p) {
-	color: $muted-color;
+	color: var(--forum-muted-color);
 }
 
 .newest-member :is(strong, .username-coloured) {
@@ -526,13 +524,13 @@ ul.topiclist.forums .responsive-show > strong,
 }
 
 .post .postbody .content {
-	@if $rainmeter-dark {
-		color: $muted-color;
+	@include dark-theme {
+		color: var(--forum-muted-color);
 	}
 
 	b,
 	strong {
-		color: $bold-text-color;
+		color: var(--forum-bold-text-color);
 	}
 }
 
@@ -664,7 +662,7 @@ ul.topiclist.forums .responsive-show > strong,
 
 .post-edit-notice {
 	margin-block-start: 2em;
-	color: $muted-color;
+	color: var(--forum-muted-color);
 	font-size: $post-content-font-size - 1px;
 
 	a:not(.username-coloured, :hover, :focus-visible) {
@@ -673,14 +671,14 @@ ul.topiclist.forums .responsive-show > strong,
 }
 
 .post-timestamp {
-	color: $muted-color;
+	color: var(--forum-muted-color);
 	font-size: $font-size;
 }
 
-@if $rainmeter-dark {
-	.section-posting .posting-editor-field label,
-	.section-posting #smiley-box > strong {
-		color: mix($text-color, $muted-color, 35%);
+.section-posting .posting-editor-field label,
+.section-posting #smiley-box > strong {
+	@include dark-theme {
+		color: var(--forum-posting-label-color);
 	}
 }
 
@@ -751,31 +749,31 @@ ul.topiclist.forums .responsive-show > strong,
 	min-height: $button-outer-height;
 	padding: $button-top-padding $button-side-padding;
 	line-height: $button-line-height;
-	border-color: $button-border;
+	border-color: var(--forum-border-color);
 	border-radius: $big-button-border-radius;
-	background: $button-bg;
-	color: $primary-color;
+	background: var(--forum-surface-background);
+	color: var(--forum-accent-color);
 
 	&.default-submit-action {
-		border-color: $primary-color;
-		background: $control-hover-bg;
+		border-color: var(--forum-accent-color);
+		background: var(--forum-control-hover-background);
 	}
 
 	&:hover,
 	&:focus-visible {
-		border-color: $control-hover-border;
-		background: $control-hover-bg;
-		color: $control-hover-color;
+		border-color: var(--forum-control-hover-border);
+		background: var(--forum-control-hover-background);
+		color: var(--forum-control-hover-color);
 	}
 
 	&.default-submit-action:is(:hover, :focus-visible) {
-		background: $primary-color;
-		border-color: $primary-color;
-		color: $overlay-color;
+		background: var(--forum-accent-color);
+		border-color: var(--forum-accent-color);
+		color: var(--forum-overlay-color);
 	}
 
 	&:focus-visible {
-		outline: 2px solid $primary-color;
+		outline: 2px solid var(--forum-accent-color);
 		outline-offset: 2px;
 	}
 }
@@ -830,7 +828,7 @@ ul.topiclist.forums .responsive-show > strong,
 }
 
 ul.topiclist.topics > :where(li.row:is(.announce, .global-announce, .sticky):not(.reported)) .topictitle {
-	color: if($rainmeter-dark, $rules-color, #77502d);
+	color: var(--forum-pinned-topic-color);
 }
 
 dl.row-item:has(> dt > .row-status-icon) {
@@ -848,11 +846,11 @@ dl.row-item:has(> dt > .row-status-icon) {
 }
 
 .topic-mark-icon.fa-check-square-o {
-	color: if($rainmeter-dark, #7fcf92, #28743d);
+	color: var(--forum-answered-topic-color);
 }
 
 .topic-mark-icon.fa-star {
-	color: if($rainmeter-dark, #efc773, #986512);
+	color: var(--forum-favorite-topic-color);
 }
 
 .topic-mark-icon {
@@ -894,7 +892,7 @@ dl.row-item:has(> dt > .row-status-icon) {
 	}
 
 	&:not(.unread-icon) {
-		color: mix($muted-color, $block-background, 75%);
+		color: var(--forum-topic-status-color);
 	}
 }
 
@@ -903,21 +901,21 @@ dl.row-item:has(> dt > .row-status-icon) {
 ul.topiclist.forums a.subforum.unread,
 .icon.unread-icon,
 .imageset.icon_post_target_unread::after {
-	color: $unread-color;
+	color: var(--forum-unread-color);
 }
 
 .post.unreadpost .rainmeter-post-heading > h3 > a {
-	color: $unread-color;
+	color: var(--forum-unread-color);
 }
 
 .avatar img,
 .profile-avatar img {
-	background-color: $avatar-background;
+	background-color: var(--forum-avatar-background);
 	border-radius: $big-button-border-radius;
 }
 
 .section-viewtopic .postprofile > dd:not(.profile-rank, .profile-warnings) {
-	color: $muted-color;
+	color: var(--forum-muted-color);
 	font-size: $post-profile-font-size - 1px;
 
 	> strong,
@@ -928,7 +926,7 @@ ul.topiclist.forums a.subforum.unread,
 
 	> a:hover,
 	> .dropdown-container > .dropdown-trigger:hover {
-		color: $link-hover-color;
+		color: var(--forum-accent-hover-color);
 	}
 }
 
@@ -959,13 +957,13 @@ ul.topiclist.forums a.subforum.unread,
 				color: inherit;
 
 				&:hover {
-					color: $link-hover-color;
+					color: var(--forum-accent-hover-color);
 				}
 			}
 
 			> :is(.profile-posts, .profile-joined) > .icon {
 				font-size: 12px;
-				text-shadow: 0 1px 0 if($rainmeter-dark, rgba(#fff, 0.15), rgba(#fff, 0.9));
+				text-shadow: 0 1px 0 var(--forum-profile-icon-shadow-color);
 			}
 		}
 

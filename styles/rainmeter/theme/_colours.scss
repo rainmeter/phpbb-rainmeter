@@ -4,49 +4,49 @@
 // --------------------------------------------------------------
 
 html, body {
-	color: $text-color;
+	color: var(--forum-text-color);
 	@if $use-wrapper {
-		background-color: $page-background;
+		background-color: var(--forum-page-background);
 		&.simple {
-			background-color: $content-background;
+			background-color: var(--forum-page-background);
 		}
 	}
 	@else {
-		background-color: $content-background;
+		background-color: var(--forum-page-background);
 	}
 }
 
 h1, p.sitename {
-	color: $header-text;
+	color: var(--forum-text-color);
 }
 
 h2 {
-	color: $page-title-color;
+	color: var(--forum-accent-color);
 }
 
 h3 {
-	color: $stats-title-color;
+	color: var(--forum-panel-title-color);
 	.post & {
-		color: $block-title-color;
+		color: var(--forum-block-title-color);
 	}
 	a {
 		color: inherit;
 		&:hover {
-			color: $link-hover-color;
+			color: var(--forum-accent-hover-color);
 		}
 	}
 }
 
 hr {
-	border-color: $content-top-border;
-	border-top-color: $content-bottom-border;
+	border-color: var(--forum-content-top-border);
+	border-top-color: var(--forum-content-bottom-border);
 }
 
 /* Post body links */
 .postlink,
 .postlink:hover {
-	border-bottom-color: $link-color;
-	color: $primary-color;
+	border-bottom-color: var(--forum-accent-color);
+	color: var(--forum-accent-color);
 }
 
 .signature a, .signature a:hover {
@@ -60,7 +60,7 @@ hr {
 .search-box .inputbox:hover,
 .search-box .inputbox:focus,
 .search-box .button:hover {
-	border-color: $search-box-border;
+	border-color: var(--forum-border-color);
 }
 
 .search-header {
@@ -75,13 +75,13 @@ hr {
 // ----------------------------------------
 #wrap {
 	@if $use-wrapper {
-		background-color: $content-background;
-		border-color: $content-border-color;
+		background-color: var(--forum-page-background);
+		border-color: var(--forum-border-color);
 	}
 }
 
 .headerbar {
-	color: $header-text;
+	color: var(--forum-text-color);
 }
 
 .curr_time {
@@ -92,7 +92,7 @@ hr {
 
 // Navigation
 .breadcrumbs .crumb:before {
-	color: $link-color;
+	color: var(--forum-accent-color);
 }
 
 .navbar {
@@ -100,46 +100,46 @@ hr {
 	background-image: none;
 	filter: progid:DXImageTransform.Microsoft.gradient(enabled = false);
 	&.secondary {
-		color: $link-color;
+		color: var(--forum-accent-color);
 		> ul > li:hover,
 		> ul > li.dropdown-visible {
 			&, &:after, &:before {
-				color: $secondary-nav-hover-link;
+				color: var(--forum-control-hover-color);
 			}
-			background-color: $secondary-nav-hover-bg;
+			background-color: var(--forum-control-hover-background);
 			box-shadow: $secondary-nav-hover-shadow;
 		}
 		.dropdown {
-			color: $text-color;
+			color: var(--forum-text-color);
 		}
 	}
 
 	.nav-tabs {
-		background-color: $primary-nav-bg;
+		background-color: var(--forum-primary-nav-background);
 		box-shadow: $primary-nav-shadow;
 
 		.tab {
-			color: $primary-nav-color;
+			color: var(--forum-accent-color);
 			&:hover {
-				color: $primary-nav-hover-color;
-				background-color: $primary-nav-hover-bg;
+				color: var(--forum-control-hover-color);
+				background-color: var(--forum-primary-nav-hover-background);
 			}
 			&.selected,
 			&.dropdown-visible,
 			&:has(> .nav-link:active) {
-				color: $primary-nav-selected-color;
-				background-color: $primary-nav-selected-bg;
+				color: var(--forum-text-color);
+				background-color: var(--forum-primary-nav-selected-background);
 			}
 			& > strong {
-				color: $primary-nav-alert-color;
-				background-color: $primary-nav-alert-bg;
+				color: var(--forum-overlay-color);
+				background-color: var(--forum-accent-hover-color);
 				box-shadow: $primary-nav-alert-shadow;
 				.arrow {
-					border-top-color: $primary-nav-alert-bg;
+					border-top-color: var(--forum-accent-hover-color);
 				}
 			}
 			.dropdown {
-				color: $text-color;
+				color: var(--forum-text-color);
 			}
 		}
 	}
@@ -150,9 +150,9 @@ hr {
 			.nav-tabs {
 				li.tab {
 					// Tabs layout
-					color: $link-color;
-					border-color: $block-inner-border;
-					background-color: $block-background;
+					color: var(--forum-accent-color);
+					border-color: var(--forum-border-color);
+					background-color: var(--forum-surface-background);
 
 					@include tabbed-nav-layout-alt {
 						box-shadow: none;
@@ -164,35 +164,35 @@ hr {
 
 					&.selected {
 						@include tabbed-nav-layout-all {
-							background-color: $block-background;
-							color: $link-color;
-							border-color: $block-inner-border;
+							background-color: var(--forum-surface-background);
+							color: var(--forum-accent-color);
+							border-color: var(--forum-border-color);
 						}
 
 						&:after {
 							@include tabbed-nav-layout-alt {
-								background-color: darken($block-background, 2.5%);
+								background-color: var(--forum-selected-tab-line);
 							}
 
 							@include tabbed-nav-layout-default {
-								background-color: darken($block-background, 1%);
+								background-color: var(--forum-selected-tab-line-wrapper);
 							}
 						}
 					}
 
 					&:hover {
 						@include tabbed-nav-layout-all {
-							background-color: $block-background;
-							color: $link-hover-color;
-							border-color: $block-inner-border;
+							background-color: var(--forum-surface-background);
+							color: var(--forum-accent-hover-color);
+							border-color: var(--forum-border-color);
 						}
 					}
 
 					&.dropdown-visible {
 						@include tabbed-nav-layout-all {
-							background-color: $heading-bg;
-							color: $heading-color;
-							border-color: $heading-bg;
+							background-color: var(--forum-heading-background);
+							color: var(--forum-heading-color);
+							border-color: var(--forum-heading-background);
 							box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
 						}
 					}
@@ -201,10 +201,10 @@ hr {
 
 			// Second row
 			+ .navbar.secondary {
-				background: $block-background;
-				border-color: $block-border;
-				color: $link-color;
-				background-color: $block-background;
+				background: var(--forum-surface-background);
+				border-color: var(--forum-surface-border);
+				color: var(--forum-accent-color);
+				background-color: var(--forum-surface-background);
 				box-shadow: 0 0 1px 1px rgba(255, 255, 255, 0.5) inset, 0 0 3px 1px rgba(128, 128, 128, 0.1) inset, 1px 1px 3px rgba(0, 0, 0, 0.1), 0 5px 5px -5px rgba(0, 0, 0, 0.1);
 
 				@include tabbed-nav-layout-default {
@@ -214,7 +214,7 @@ hr {
 				> ul > li:hover,
 				> ul > li.dropdown-visible {
 					&, &:after, &:before {
-						color: $link-hover-color;
+						color: var(--forum-accent-hover-color);
 					}
 					background: none;
 					box-shadow: none;
@@ -226,49 +226,49 @@ hr {
 }
 
 .panel {
-	background-color: $block-background;
-	color: $text-color;
+	background-color: var(--forum-surface-background);
+	color: var(--forum-text-color);
 }
 
 .post:target .content {
-	color: $bold-text-color;
+	color: var(--forum-bold-text-color);
 }
 
 .post:target h3 a {
-	color: $bold-text-color;
+	color: var(--forum-bold-text-color);
 }
 
 .bg1 {
-	background-color: $block-background;
+	background-color: var(--forum-surface-background);
 }
 
 table.zebra-list tr:nth-child(odd) td, ul.zebra-list li:nth-child(odd) {
-	background-color: $block-background;
+	background-color: var(--forum-surface-background);
 }
 
 .bg2 {
-	background-color: $block-background2;
+	background-color: var(--forum-surface-alt-background);
 }
 
 table.zebra-list tr:nth-child(even) td, ul.zebra-list li:nth-child(even) {
-	background-color: $block-background2;
+	background-color: var(--forum-surface-alt-background);
 }
 
-@if $rainmeter-dark {
-	table.markdown tbody tr:nth-child(even) {
-		background-color: $block-background;
+table.markdown tbody tr:nth-child(even) {
+	@include dark-theme {
+		background-color: var(--forum-surface-background);
 	}
 }
 
 .bg3 { 
-	background-color: $block-background3;
+	background-color: var(--forum-surface-background);
 	&.panel {
 		background: transparent none;
-		background-color: rgba($content-background, .3);
-		border-top-color: $tab-selected-background;
+		background-color: var(--forum-panel-translucent-background);
+		border-top-color: var(--forum-surface-background);
 	}
 	.section-posting &.panel {
-		background-color: $block-background;
+		background-color: var(--forum-surface-background);
 		&:before, &:after {
 			background: transparent;
 		}
@@ -279,7 +279,7 @@ table.zebra-list tr:nth-child(even) td, ul.zebra-list li:nth-child(even) {
 // ----------------------------------------
 
 ul.navlinks {
-	border-top-color: $block-inner-border;
+	border-top-color: var(--forum-border-color);
 }
 
 // Forums list layout
@@ -288,7 +288,7 @@ ul.navlinks {
 	.forum_unread &,
 	.forum_unread_subforum &,
 	.forum_unread_locked & {
-		color: $secondary-color;
+		color: var(--forum-accent-hover-color);
 	}
 }
 
@@ -312,77 +312,77 @@ ul.navlinks {
 	.topic_unread_hot &,
 	.topic_unread_hot_mine &
 	{
-		color: $link-hover-color;
+		color: var(--forum-accent-hover-color);
 	}
 }
 
 .forum-lastpost {
-	color: $muted-color;
+	color: var(--forum-muted-color);
 	span:before {
 		opacity: .5;
 	}
 }
 
 .forum-description.toggle {
-	color: $forum-description-color;
-	background-color: fade-out($forum-description-bg, .2);
+	color: var(--forum-overlay-color);
+	background-color: var(--forum-forum-description-background);
 	a {
 		color: inherit !important;
 	}
 	span.arrow {
-		border-right-color: fade-out(mix($forum-description-bg, $block-background, 85%), .2);
+		border-right-color: var(--forum-forum-description-arrow);
 	}
 	.rtl & span.arrow {
 		border-right-color: transparent;
-		border-left-color: fade-out(mix($forum-description-bg, $block-background, 85%), .2);
+		border-left-color: var(--forum-forum-description-arrow);
 	}
 }
 
 // Table styles
 // ----------------------------------------
 table.table1 thead th {
-	color: $heading-color;
+	color: var(--forum-heading-color);
 }
 
 table.table1 tbody tr {
-	border-color: $block-inner-border;
+	border-color: var(--forum-border-color);
 }
 
 table.table1 tbody tr:hover, table.table1 tbody tr.hover {
-	background-color: $block-background3;
-	color: $bold-text-color;
+	background-color: var(--forum-surface-background);
+	color: var(--forum-bold-text-color);
 }
 
 table.table1 td {
-	color: $text-color;
+	color: var(--forum-text-color);
 }
 
 table.table1 tbody td {
-	border-top-color: $block-inner-border;
+	border-top-color: var(--forum-border-color);
 }
 
 table.table1 tbody th {
-	border-bottom-color: $block-bottom-border;
-	color: $bold-text-color;
-	background-color: $content-background;
+	border-bottom-color: var(--forum-border-color);
+	color: var(--forum-bold-text-color);
+	background-color: var(--forum-page-background);
 }
 
 table.info tbody th {
-	color: $bold-text-color;
+	color: var(--forum-bold-text-color);
 }
 
 // Misc layout styles
 // ----------------------------------------
 dl.details dt {
-	color: $bold-text-color;
+	color: var(--forum-bold-text-color);
 }
 
 dl.details dd {
-	color: $tab-color;
+	color: var(--forum-tab-color);
 }
 
 .sep {
-	color: $primary-color;
+	color: var(--forum-accent-color);
 }
 
 /* Icon styles
@@ -425,38 +425,38 @@ dl.details dd {
 
 /* Jumpbox */
 .jumpbox .dropdown li {
-	border-top-color: $dropdown-heading-top;
+	border-top-color: var(--forum-accent-color);
 }
 
 .jumpbox-cat-link {
-	background-color: $dropdown-heading-top;
-	color: $dropdown-heading-color;
+	background-color: var(--forum-accent-color);
+	color: var(--forum-overlay-color);
 }
 
 .jumpbox-cat-link:hover {
-	background-color: $secondary-color;
-	border-top-color: $secondary-color;
-	color: $dropdown-heading-link-hover-color;
+	background-color: var(--forum-accent-hover-color);
+	border-top-color: var(--forum-accent-hover-color);
+	color: var(--forum-overlay-color);
 }
 
 .jumpbox-forum-link {
-	background-color: $dropdown-bg;
+	background-color: var(--forum-surface-background);
 }
 
 .jumpbox-forum-link:hover {
-	background-color: $content-background;
+	background-color: var(--forum-page-background);
 }
 
 .jumpbox .dropdown .pointer-inner {
-	border-color: $dropdown-bg transparent;
+	border-color: var(--forum-surface-background) transparent;
 }
 
 .jumpbox-sub-link {
-	background-color: $dropdown-bg;
+	background-color: var(--forum-surface-background);
 }
 
 .jumpbox-sub-link:hover {
-	background-color: $content-background;
+	background-color: var(--forum-page-background);
 }
 
 
@@ -465,26 +465,26 @@ dl.details dd {
 // ----------------------------------------
 
 .pagination li a {
-	color: $link-color;
-	background-color: $block-background;
-	border-color: $block-inner-border;
+	color: var(--forum-accent-color);
+	background-color: var(--forum-surface-background);
+	border-color: var(--forum-border-color);
 }
 
 .pagination li.ellipsis span {
 	background-color: transparent;
-	color: $muted-color;
+	color: var(--forum-muted-color);
 }
 
 .pagination li.active span {
-	color: $overlay-color;
-	background-color: $primary-color;
-	border-color: $primary-color;
+	color: var(--forum-overlay-color);
+	background-color: var(--forum-accent-color);
+	border-color: var(--forum-accent-color);
 }
 
 .pagination li.page-jump > a {
 	background: transparent;
 	border-color: transparent;
-	color: $link-color;
+	color: var(--forum-accent-color);
 
 	> .icon {
 		color: inherit;
@@ -494,45 +494,45 @@ dl.details dd {
 .pagination li a:is(:hover, :focus-visible),
 .pagination .dropdown-visible a.dropdown-trigger,
 .nojs .pagination .dropdown-container:hover a.dropdown-trigger {
-	border-color: $control-hover-border;
-	background: $control-hover-bg;
-	color: $control-hover-color;
+	border-color: var(--forum-control-hover-border);
+	background: var(--forum-control-hover-background);
+	color: var(--forum-control-hover-color);
 }
 
 // Miscellaneous styles
 // ----------------------------------------
 
 .copyright {
-	color: $muted-color;
+	color: var(--forum-muted-color);
 }
 
 .error {
-	color: $secondary-color;
+	color: var(--forum-accent-hover-color);
 }
 
 .reported {
-	background-color: $block-background-reported;
+	background-color: var(--forum-reported-background);
 	.postprofile, .signature {
-		border-color: darken($block-background-reported, 3%);
+		border-color: var(--forum-reported-post-border);
 	}
 }
 
 li.reported:hover {
-	background-color: $block-background-reported;
+	background-color: var(--forum-reported-background);
 }
 
 .sticky, .announce {
-	background-color: $block-background-sticky;
+	background-color: var(--forum-sticky-background);
 }
 
 div.rules {
-	background-color: mix($content-background, $rules-color, 85%);
-	color: $rules-color;
+	background-color: var(--forum-rules-background);
+	color: var(--forum-rules-color);
 }
 
 p.post-notice {
-	background-color: mix($block-background, $rules-color, 85%);
-	color: $rules-color;
+	background-color: var(--forum-post-notice-background);
+	color: var(--forum-rules-color);
 	background-image: none;
 }
 
@@ -544,24 +544,24 @@ p.post-notice {
 p.post-notice.deleted:before {
 	@extend %post-notice;
 	content: '\f057';	// fa-times-circle
-	color: $secondary-color;
+	color: var(--forum-accent-hover-color);
 }
 
 p.post-notice.unapproved:before {
 	@extend %post-notice;
 	content: '\f059';	// fa-question-circle
-	color: $secondary-color;
+	color: var(--forum-accent-hover-color);
 }
 
 p.post-notice.reported:before, p.post-notice.error:before {
 	@extend %post-notice;
 	content: '\f071';	// fa-warning
-	color: $secondary-color;
+	color: var(--forum-accent-hover-color);
 }
 
 // Topic status
 .topic-status.sticky {
-	color: $muted-color;
+	color: var(--forum-muted-color);
 }
 
 //
@@ -569,35 +569,35 @@ p.post-notice.reported:before, p.post-notice.error:before {
 // Colours and backgrounds for links.css
 // --------------------------------------------------------------
 
-a { color: $link-color; }
-a:hover	{ color: $link-hover-color; }
+a { color: var(--forum-accent-color); }
+a:hover	{ color: var(--forum-accent-hover-color); }
 
 a.time { 
-	color: $faint-color; 
+	color: var(--forum-faint-color);
 	&:hover {
-		color: $link-hover-color;
+		color: var(--forum-accent-hover-color);
 	}
 }
 
 // Links in forum and table headings
 .forumbg .header a, .forabg .header a, table.table1 thead th a {
-	color: $heading-link;
+	color: var(--forum-heading-color);
 
 	&:is(:hover, :focus-visible) {
-		color: $heading-link-hover;
+		color: var(--forum-heading-color);
 	}
 }
 
 // Notification mark read link
 .dropdown-extended a.mark_read {
-	background-color: $dropdown-bg;
+	background-color: var(--forum-surface-background);
 }
 
 // Back to top of page
 a.top, a.top2 {
-	color: $muted-color;
+	color: var(--forum-muted-color);
 	&:hover {
-		color: $link-hover-color;
+		color: var(--forum-accent-hover-color);
 	}
 }
 
@@ -609,11 +609,11 @@ a.arrow-right:hover {
 }
 
 a.feed-icon-forum:after {
-	color: mix($muted-color, $block-background, 50%);
+	color: var(--forum-feed-icon-color);
 }
 
 a.feed-icon-forum:hover:after {
-	color: $link-hover-color;
+	color: var(--forum-accent-hover-color);
 }
 
 //
@@ -625,7 +625,7 @@ ul.forums {
 }
 
 ul.topiclist li {
-	color: $text-color;
+	color: var(--forum-text-color);
 	@if $split-forums == false {
 		.forabg &, .forumbg & {
 			//background: transparent;
@@ -646,16 +646,16 @@ ul.topiclist li.row dt a.subforum.unread {
 }
 
 li.row {
-	border-top-color: $block-top-border;
-	border-bottom-color: $block-bottom-border;
+	border-top-color: var(--forum-border-color);
+	border-bottom-color: var(--forum-border-color);
 	.forum-lastpost strong,
 	.subforums-list strong {
-		color: $muted-color;
+		color: var(--forum-muted-color);
 	}
 }
 
 li.row strong {
-	color: $bold-text-color;
+	color: var(--forum-bold-text-color);
 }
 
 li.row:hover {
@@ -668,38 +668,38 @@ li.row:hover dd {
 .icon-link + .list-inner > a.forumtitle,
 .pm_unread .topictitle,
 a.subforum.unread {
-	color: $secondary-color;
+	color: var(--forum-accent-hover-color);
 }
 
 // Post body styles
 // ----------------------------------------
 .postbody {
-	color: $post-text-color;
+	color: var(--forum-text-color);
 }
 
 .postbody .content {
 border-top: 1px solid;
-border-top-color: $block-inner-border;
+border-top-color: var(--forum-border-color);
 }
 
 // Content container styles
 // ----------------------------------------
 .content {
-	color: $post-text-color;
+	color: var(--forum-text-color);
 }
 
 .content h2, .panel h2 {
-	color: $panel-title-color;
-	border-bottom-color:  $panel-title-border;
+	color: var(--forum-panel-title-color);
+	border-bottom-color:  var(--forum-border-color);
 }
 
 dl.faq dt {
-	color: $post-text-color;
+	color: var(--forum-text-color);
 }
 
 .posthilit {
-	background-color: $block-background-reported;
-	color: if($light, darken($secondary-color, 10%), lighten($secondary-color, 10%));
+	background-color: var(--forum-reported-background);
+	color: var(--forum-search-highlight-color);
 }
 
 .announce, .unreadpost {
@@ -708,48 +708,43 @@ dl.faq dt {
 
 // Post signature
 .signature {
-	border-top-color: $block-inner-border;
+	border-top-color: var(--forum-border-color);
 }
 
 // Post noticies
 .notice {
-	border-top-color:  $block-inner-border;
+	border-top-color:  var(--forum-border-color);
 }
 
 // BB Code styles
 // ----------------------------------------
 // Quote block
 blockquote {
-	background-color: $bbcode-background;
-	border-color: $bbcode-outer-border;
+	background-color: var(--forum-bbcode-background);
+	border-color: var(--forum-bbcode-outer-border);
 }
 
 blockquote blockquote,
 blockquote .attachbox {
 	// Nested quotes
-	background-color: $bbcode-background2;
+	background-color: var(--forum-surface-alt-background);
 }
 
 blockquote blockquote blockquote,
 blockquote blockquote .attachbox {
 	// Nested quotes
-	background-color: mix($bbcode-background, $bbcode-background2);
+	background-color: var(--forum-nested-quote-background);
 }
 
 /*blockquote:before {
-	color: $muted-color;
+	color: var(--forum-muted-color);
 }*/
-
-// Code surfaces from the Rainmeter docs theme.
-$code-panel-bg: if($rainmeter-dark, rgba(#fff, 0.025), $block-background);
-$code-panel-border: if($rainmeter-dark, #182a40, #dce6ef);
-$code-panel-text: if($rainmeter-dark, $bbcode-code-color, #4f5c72);
 
 .codebox,
 .content pre:not(.codebox pre),
 pre.markdown-code {
-	background-color: $code-panel-bg;
-	border: 1px solid $code-panel-border;
+	background-color: var(--forum-code-panel-background);
+	border: 1px solid var(--forum-code-panel-border);
 	border-radius: 4px;
 }
 
@@ -757,24 +752,24 @@ pre.markdown-code {
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	color: $muted-color;
-	border-bottom-color: $code-panel-border;
+	color: var(--forum-muted-color);
+	border-bottom-color: var(--forum-code-panel-border);
 	padding: 6px 12px;
 	margin: 0;
 
 	> a {
 		margin-inline-start: auto;
 		padding: 2px 8px;
-		border: 1px solid $button-border;
+		border: 1px solid var(--forum-border-color);
 		border-radius: $button-border-radius;
-		background-color: $button-bg;
-		color: $link-color;
+		background-color: var(--forum-surface-background);
+		color: var(--forum-accent-color);
 		font-weight: 500;
 
 		&:is(:hover, :focus-visible) {
-			background-color: $control-hover-bg;
-			border-color: $control-hover-border;
-			color: $control-hover-color;
+			background-color: var(--forum-control-hover-background);
+			border-color: var(--forum-control-hover-border);
+			color: var(--forum-control-hover-color);
 		}
 	}
 }
@@ -782,7 +777,7 @@ pre.markdown-code {
 .codebox code,
 .content pre:not(.codebox pre),
 pre.markdown-code {
-	color: $code-panel-text;
+	color: var(--forum-code-panel-text);
 	padding: 0.8rem;
 	max-height: 22rem;
 	overflow: auto;
@@ -798,8 +793,8 @@ pre.markdown-code {
 		flex-wrap: wrap;
 		justify-content: flex-end;
 		gap: 4px;
-		background-color: $code-panel-bg;
-		border: 1px solid $code-panel-border !important;
+		background-color: var(--forum-code-panel-background);
+		border: 1px solid var(--forum-code-panel-border) !important;
 		border-radius: $input-border-radius;
 
 		> pre {
@@ -831,8 +826,8 @@ pre.markdown-code {
 }
 
 .content code:not(pre code, .codebox code) {
-	color: $text-color;
-	background-color: if($rainmeter-dark, $bbcode-background, #dceaf6);
+	color: var(--forum-text-color);
+	background-color: var(--forum-inline-code-background);
 	border-radius: 2px;
 	padding: 0.1em 0.3em;
 }
@@ -844,52 +839,52 @@ pre.markdown-code {
 // Attachments
 // ----------------------------------------
 .attachbox {
-	background-color: $bbcode-background;
-	border-color:  $bbcode-outer-border;
+	background-color: var(--forum-bbcode-background);
+	border-color:  var(--forum-bbcode-outer-border);
 }
 
 .attachbox dd {
-	border-top-color: $bbcode-inner-border;
+	border-top-color: var(--forum-bbcode-inner-border);
 }
 
 .attachbox p {
-	color: $bbcode-heading-text;
+	color: var(--forum-muted-color);
 }
 
 .attachbox p.stats {
-	color: $bbcode-heading-text;
+	color: var(--forum-muted-color);
 }
 
 // Inline image thumbnails
 
 dl.file dd {
-	color: $bbcode-heading-text;
+	color: var(--forum-muted-color);
 }
 
 dl.thumbnail img {
-	border-color: $bbcode-inner-border;
-	background-color: $block-background;
+	border-color: var(--forum-bbcode-inner-border);
+	background-color: var(--forum-surface-background);
 }
 
 dl.thumbnail dd {
-	color: $bbcode-heading-text;
+	color: var(--forum-muted-color);
 }
 
 // Post poll styles
 // ----------------------------------------
 
 fieldset.polls dl {
-	border-top-color: $block-top-border;
-	border-bottom-color: $block-bottom-border;
-	color: $text-color;
+	border-top-color: var(--forum-border-color);
+	border-bottom-color: var(--forum-border-color);
+	color: var(--forum-text-color);
 }
 
 fieldset.polls dl.voted {
-	color: $bold-text-color;
+	color: var(--forum-bold-text-color);
 }
 
 fieldset.polls dd div {
-	color: $overlay-color;
+	color: var(--forum-overlay-color);
 }
 
 %pollbar {
@@ -898,48 +893,48 @@ fieldset.polls dd div {
 
 .pollbar1 {
 	@extend %pollbar;
-	background-color: desaturate($secondary-color, 30%);
+	background-color: var(--forum-poll-bar-1);
 }
 
 .pollbar2 {
 	@extend %pollbar;
-	background-color: desaturate($secondary-color, 25%);
+	background-color: var(--forum-poll-bar-2);
 }
 
 .pollbar3 {
 	@extend %pollbar;
-	background-color: desaturate($secondary-color, 20%);
+	background-color: var(--forum-poll-bar-3);
 }
 
 .pollbar4 {
 	@extend %pollbar;
-	background-color: desaturate($secondary-color, 10%);
+	background-color: var(--forum-poll-bar-4);
 }
 
 .pollbar5 {
 	@extend %pollbar;
-	background-color: $secondary-color;
+	background-color: var(--forum-accent-hover-color);
 }
 
 // Poster profile block
 // ----------------------------------------
 .postprofile {
-	color: $text-color;
-	border-color: $block-inner-border;
+	color: var(--forum-text-color);
+	border-color: var(--forum-border-color);
 }
 
 .postprofile strong {
-	color: $bold-text-color;
+	color: var(--forum-bold-text-color);
 }
 
 .online-ribbon span {
-	background-color: $content-background;
-	color: $secondary-color;
+	background-color: var(--forum-page-background);
+	color: var(--forum-accent-hover-color);
 	& + span {
 		// box-shadow: 0 0 1px rgba(0, 0, 0, .2);
 	}
 	.reported & {
-		color: mix($block-background-reported, $link-hover-color, 50%);
+		color: var(--forum-reported-online-color);
 	}
 }
 
@@ -961,9 +956,9 @@ dd.profile-warnings {
 // --------------------------------------------------------------
 .button {
 	&, .buttons > &.locked-icon {
-		border-color: $button-border;
-		background-color: $button-bg;
-		color: $primary-color;
+		border-color: var(--forum-border-color);
+		background-color: var(--forum-surface-background);
+		color: var(--forum-accent-color);
 		box-shadow: none;
 	}
 
@@ -971,10 +966,10 @@ dd.profile-warnings {
 	&:after, &:before {
 	}
 	.buttons > &.locked-icon {
-		color: $button-icon;
-		box-shadow: 0 0 0 1px $button-border inset;
+		color: var(--forum-muted-color);
+		box-shadow: 0 0 0 1px var(--forum-border-color) inset;
 		&:after, &:before {
-			color: $button-icon !important;
+			color: var(--forum-muted-color) !important;
 		}
 		&:hover {
 			box-shadow: none;
@@ -985,40 +980,40 @@ dd.profile-warnings {
 	}
 
 	.buttons > &, &.report-icon, &.delete-icon {
-		border-color: $primary-color;
-		background-color: $primary-color;
+		border-color: var(--forum-accent-color);
+		background-color: var(--forum-accent-color);
 		box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.15), 1px 1px 1px rgba(255, 255, 255, 0.1) inset;
-		color: $overlay-color;
+		color: var(--forum-overlay-color);
 
 		&:after, &:before {
-			color: mix($overlay-color, $primary-color, 85%) !important;
+			color: var(--forum-primary-button-icon-color) !important;
 		}
 
 		& > strong {
 		}
 	}
 	&.report-icon, &.delete-icon {
-		border-color: $secondary-color;
-		background-color: $secondary-color;
+		border-color: var(--forum-accent-hover-color);
+		background-color: var(--forum-accent-hover-color);
 		box-shadow: none;
 
 		&:after, &:before {
-			color: mix($overlay-color, $secondary-color, 85%) !important;
+			color: var(--forum-moderation-button-icon-color) !important;
 		}
 	}
 }
 
 .dropdown-select {
 	.buttons > & {
-		color: $muted-color;
+		color: var(--forum-muted-color);
 	}
 }
 
 .dropdown-select:after { 
-	border-color: $button-border; 
+	border-color: var(--forum-border-color);
 }
 .dropdown-select:hover	{ 
-	border-color: $button-border; 
+	border-color: var(--forum-border-color);
 }
 
 .dropdown-select:hover:after, .dropdown-visible .dropdown-select:after, .nojs .dropdown-container:hover .dropdown-select:after	{ 
@@ -1028,29 +1023,29 @@ dd.profile-warnings {
 .dropdown-visible .dropdown-select, .dropdown-visible .dropdown-select:hover, .nojs .dropdown-container:hover .dropdown-select,
 .buttons > .button:hover,
 .button:hover, .dropdown-visible .dropdown-select, .nojs .dropdown-container:hover .dropdown-select {
-	border-color: $control-hover-border !important;
-	background-color: $control-hover-bg;
-	color: $control-hover-color;
+	border-color: var(--forum-control-hover-border) !important;
+	background-color: var(--forum-control-hover-background);
+	color: var(--forum-control-hover-color);
 
 	&:after, &:before {
-		color: $control-hover-color !important;
+		color: var(--forum-control-hover-color) !important;
 	}
 }
 
-.contact-icons a		{ border-color: $block-inner-border; }
+.contact-icons a		{ border-color: var(--forum-border-color); }
 
 // Small icons
 %icon-button {
-	color: $button-icon;
+	color: var(--forum-muted-color);
 	&:hover {
-		color: $button-icon-hover;
+		color: var(--forum-accent-color);
 	}
 }
 
 %icon-button-visible {
 	.dropdown-visible &,
 	.nojs .dropdown-container:hover & {
-		color: $button-icon-hover;
+		color: var(--forum-accent-color);
 	}
 }
 
@@ -1080,40 +1075,40 @@ dd.profile-warnings {
 // ----------------------------------------
 %icon-image {
 	&:after {
-		color: $link-color;
+		color: var(--forum-accent-color);
 	}
 	&:hover:after {
-		color: $link-hover-color;
+		color: var(--forum-accent-hover-color);
 	}
 }
 
 %icon-search-new {
 	&:after {
-		color: $secondary-color;
+		color: var(--forum-accent-hover-color);
 	}
 }
 
 %icon-search-misc {
 	&:after {
-		color: $faint-color;
+		color: var(--forum-faint-color);
 	}
 }
 
 .icon-home {
 	&.breadcrumbs:after {
-		color: $link-color;
+		color: var(--forum-accent-color);
 	}
 }
 
 .icon-notification, .icon-pm {
 	&.non-zero:after {
-		color: $secondary-color;
+		color: var(--forum-accent-hover-color);
 	}
 }
 
 .icon-time {
 	&:after {
-		color: $faint-color;
+		color: var(--forum-faint-color);
 	}
 }
 
@@ -1150,45 +1145,45 @@ ul.cplist {
 }
 
 .panel-container .panel li.header dd, .panel-container .panel li.header dt {
-	color: $bold-text-color;
+	color: var(--forum-bold-text-color);
 }
 
 .panel-container table.table1 thead th {
-	color: $post-text-color;
-	border-bottom-color: $block-inner-border;
+	color: var(--forum-text-color);
+	border-bottom-color: var(--forum-border-color);
 
 	a {
-		color: $link-color;
+		color: var(--forum-accent-color);
 
 		&:is(:hover, :focus-visible) {
-			color: $link-hover-color;
+			color: var(--forum-accent-hover-color);
 		}
 	}
 }
 
 #cp-main .pm-message {
-	border-color: $block-border;
-	background-color: $block-background;
+	border-color: var(--forum-surface-border);
+	background-color: var(--forum-surface-background);
 }
 
 // CP tabbed menu
 // ----------------------------------------
 #tabs .tab > a {
-	background: $tab-background;
-	color: $tab-color;
+	background: var(--forum-surface-background);
+	color: var(--forum-tab-color);
 }
 
 #tabs .tab > a:hover {
-	background: $tab-hover-background;
-	color: $tab-hover-color;
+	background: var(--forum-surface-background);
+	color: var(--forum-accent-hover-color);
 }
 
 #tabs .activetab > a,
 #tabs .activetab > a:hover {
-	background: $tab-selected-background;
-	box-shadow: 0 10px 10px -10px $tab-selected-background;
-	border-color: $tab-selected-background;
-	color: $tab-selected-color;
+	background: var(--forum-surface-background);
+	box-shadow: 0 10px 10px -10px var(--forum-surface-background);
+	border-color: var(--forum-surface-background);
+	color: var(--forum-tab-selected-color);
 }
 
 #tabs .activetab > a:hover {
@@ -1197,7 +1192,7 @@ ul.cplist {
 // Mini tabbed menu used in MCP
 // ----------------------------------------
 #minitabs .tab > a {
-	background-color: $block-background2;
+	background-color: var(--forum-surface-alt-background);
 }
 
 #minitabs .activetab > a,
@@ -1209,7 +1204,7 @@ ul.cplist {
 // Responsive tabs
 // ----------------------------------------
 .responsive-tab .responsive-tab-link:before {
-	color: $tab-color;
+	color: var(--forum-tab-color);
 }
 
 // UCP navigation menu
@@ -1217,37 +1212,37 @@ ul.cplist {
 
 // Link styles for the sub-section links
 #navigation a {
-	color: $text-color;
-	background: $block-background;
+	color: var(--forum-text-color);
+	background: var(--forum-surface-background);
 	box-shadow: 0 2px 2px -2px rgba(0, 0, 0, .1);
 }
 
 #navigation a:is(:hover, :focus-visible) {
-	background: $control-hover-bg;
-	color: $control-hover-color;
+	background: var(--forum-control-hover-background);
+	color: var(--forum-control-hover-color);
 }
 
 #navigation #active-subsection a {
-	background: mix($primary-color, $block-background, 20%);
-	color: $control-hover-color;
+	background: var(--forum-active-subsection-background);
+	color: var(--forum-control-hover-color);
 }
 
 #navigation #active-subsection a:is(:hover, :focus-visible) {
-	background: mix($primary-color, $block-background, 26%);
+	background: var(--forum-active-subsection-hover-background);
 }
 
 #navigation > hr {
-	border-top-color: $block-background2;
+	border-top-color: var(--forum-surface-alt-background);
 }
 
 // Preferences pane layout
 // ----------------------------------------
 .panel-container h2 {
-	color: $post-text-color;
+	color: var(--forum-text-color);
 }
 
 .panel-container .panel {
-	background: mix($content-background, $block-background3, 60%);
+	background: var(--forum-preferences-panel-background);
 	box-shadow: none;
 	border-width: 0;
 	filter: progid:DXImageTransform.Microsoft.gradient(enabled=false);
@@ -1260,12 +1255,12 @@ ul.cplist {
 }
 
 #cp-main .pm {
-	background-color: $block-background;
+	background-color: var(--forum-surface-background);
 }
 
 // Friends list
 .cp-mini {
-	background-color: $block-background2;
+	background-color: var(--forum-surface-alt-background);
 }
 
 dl.mini dt {
@@ -1275,7 +1270,7 @@ dl.mini dt {
 // ----------------------------------------
 // PM Message history
 .current {
-	color: $bold-text-color !important;
+	color: var(--forum-bold-text-color) !important;
 }
 
 // PM marking colours
@@ -1302,12 +1297,12 @@ dl.mini dt {
 
 // Avatar gallery
 #gallery label {
-	background: $block-background2;
-	border-color: $block-inner-border;
+	background: var(--forum-surface-alt-background);
+	border-color: var(--forum-border-color);
 }
 
 #gallery label:hover {
-	background-color: $block-background3;
+	background-color: var(--forum-surface-background);
 }
 
 //
@@ -1318,23 +1313,23 @@ dl.mini dt {
 // General form styles
 // ----------------------------------------
 select {
-	border-color: $input-border;
-	background-color: $input-bg;
-	color: $input-text;
+	border-color: var(--forum-border-color);
+	background-color: var(--forum-surface-background);
+	color: var(--forum-text-color);
 }
 
 label {
-	color: $text-color;
+	color: var(--forum-text-color);
 }
 
 option.disabled-option {
-	color: $muted-color;
+	color: var(--forum-muted-color);
 }
 
 // Definition list layout for forms
 // ----------------------------------------
 dd label {
-	color: $post-text-color;
+	color: var(--forum-text-color);
 }
 
 fieldset.fields1 {
@@ -1343,7 +1338,7 @@ fieldset.fields1 {
 
 // Hover effects
 fieldset dl:hover dt label {
-	color: $bold-text-color;
+	color: var(--forum-bold-text-color);
 }
 
 fieldset.fields2 dl:hover dt label {
@@ -1358,46 +1353,46 @@ fieldset.quick-login input.inputbox {
 // ----------------------------------------
 
 #message-box textarea {
-	color: $input-text;
+	color: var(--forum-text-color);
 }
 
 #message-box textarea.drag-n-drop {
-	outline-color: rgba($faint-color, 0.5);
+	outline-color: var(--forum-drop-target-outline);
 }
 
 #message-box textarea.drag-n-drop-highlight {
-	outline-color: rgba($muted-color, 0.5);
+	outline-color: var(--forum-drop-target-highlight-outline);
 }
 
 // Input field styles
 // ----------------------------------------
 .inputbox, select {
-	background-color: $input-bg;
-	border-color: $input-border;
-	color: $input-text;
+	background-color: var(--forum-surface-background);
+	border-color: var(--forum-border-color);
+	color: var(--forum-text-color);
 }
 
 .inputbox {
 	@include placeholder {
-		color: mix($input-text, $input-bg, 70%);
+		color: var(--forum-placeholder-color);
 	}
 }
 
 .inputbox:hover, select:hover {
-	background-color: $input-hover-bg;
-	border-color: $input-hover-border;
-	color: $input-hover-text;
+	background-color: var(--forum-surface-background);
+	border-color: var(--forum-accent-hover-color);
+	color: var(--forum-text-color);
 }
 
 .inputbox:focus, select:focus {
-	background-color: $input-focus-bg;
-	border-color: $input-focus-border;
-	color: $input-focus-text;
+	background-color: var(--forum-surface-background);
+	border-color: var(--forum-accent-color);
+	color: var(--forum-text-color);
 }
 
 .inputbox:hover {
 	@include placeholder {
-		color: $input-hover-text;
+		color: var(--forum-text-color);
 	}
 }
 
@@ -1412,47 +1407,47 @@ fieldset.quick-login input.inputbox {
 // ----------------------------------------
 
 a.button1, input.button1, input.button3, a.button2, input.button2 {
-	color: $button-text;
-	border-color: $button-border;
-	background-color: $button-bg;
+	color: var(--forum-text-color);
+	border-color: var(--forum-border-color);
+	background-color: var(--forum-surface-background);
 }
 
 a.button1, input.button1 {
-	border-color: $button-main-border;
-	background-color: mix($button-bg, $white-color, 40%);
+	border-color: var(--forum-border-color);
+	background-color: var(--forum-primary-form-button-background);
 }
 
 // Hover states
 a.button1:hover, input.button1:hover, a.button2:hover, input.button2:hover, input.button3:hover {
-	border-color: $control-hover-border;
-	background-color: $control-hover-bg;
-	color: $control-hover-color;
+	border-color: var(--forum-control-hover-border);
+	background-color: var(--forum-control-hover-background);
+	color: var(--forum-control-hover-color);
 }
 
 // Focus states
 input.button1:focus, input.button2:focus, input.button3:focus {
-	border-color: mix($block-background, $primary-color, 20%);
-	color: $primary-color;
+	border-color: var(--forum-form-button-focus-border);
+	color: var(--forum-accent-color);
 }
 
 input.disabled {
-	color: $muted-color;
+	color: var(--forum-muted-color);
 }
 
 // jQuery popups
 // ----------------------------------------
 .phpbb_alert {
-	background-color: $content-background;
-	border-color: $block-inner-border;
+	background-color: var(--forum-page-background);
+	border-color: var(--forum-border-color);
 }
 .phpbb_alert .alert_close:before {
-	color: $link-color;
+	color: var(--forum-accent-color);
 }
 .phpbb_alert .alert_close:hover:before {
-	color: $link-hover-color;
+	color: var(--forum-accent-hover-color);
 }
 .phpbb_alert .alert_close:after {
-	color: $content-background;
+	color: var(--forum-page-background);
 }
 .darken {
 	background-color: #000;
@@ -1464,17 +1459,17 @@ input.disabled {
 }
 
 .dropdown-extended ul li {
-	border-top-color: $block-inner-border;
+	border-top-color: var(--forum-border-color);
 }
 
 .dropdown-extended ul li:hover {
-	background-color: $block-background2;
-	color: $bold-text-color;
+	background-color: var(--forum-surface-alt-background);
+	color: var(--forum-bold-text-color);
 }
 
 .dropdown-extended .header, .dropdown-extended .footer {
-	border-color: $block-inner-border;
-	color: $bold-text-color;
+	border-color: var(--forum-border-color);
+	color: var(--forum-bold-text-color);
 }
 
 .dropdown-extended .footer {
@@ -1483,75 +1478,75 @@ input.disabled {
 }
 
 .dropdown-extended .header {
-	background: $dropdown-heading-top;
-	color: $dropdown-heading-color;
+	background: var(--forum-accent-color);
+	color: var(--forum-overlay-color);
 	a {
-		color: $dropdown-heading-link-color;
+		color: var(--forum-overlay-color);
 		&:hover {
-			color: $dropdown-heading-link-hover-color;
+			color: var(--forum-overlay-color);
 		}
 	}
 }
 
 ul.linklist li.responsive-menu a.responsive-menu-link:before {
-	color: $link-color;
+	color: var(--forum-accent-color);
 }
 
 ul.linklist li.responsive-menu a.responsive-menu-link:hover:before, ul.linklist li.responsive-menu.visible a.responsive-menu-link:before {
-	color: $link-hover-color;
+	color: var(--forum-accent-hover-color);
 }
 
 .dropdown .dropdown-contents {
-	background: $dropdown-bg;
-	border-color: $dropdown-border;
-	box-shadow: $dropdown-shadow;
+	background: var(--forum-surface-background);
+	border-color: var(--forum-border-color);
+	box-shadow: var(--forum-dropdown-shadow);
 
 	hr.dashed {
-		border-top: 1px solid $dropdown-border;
+		border-top: 1px solid var(--forum-border-color);
 	}
 }
 
 .dropdown-up .dropdown-contents {
-	box-shadow: $dropdown-shadow-up;
+	box-shadow: var(--forum-dropdown-shadow-up);
 }
 
 .dropdown li, .dropdown li li {
-	border-color: $dropdown-inner-border;
+	border-color: var(--forum-dropdown-inner-border);
 }
 
 .dropdown li.separator {
-	border-color: $dropdown-inner-border;
+	border-color: var(--forum-dropdown-inner-border);
 }
 
 // Notifications
 // ----------------------------------------
 .notification_list li {
 	&.notification-reported strong, &.notification-disapproved strong {
-		color: $secondary-color;
+		color: var(--forum-accent-hover-color);
 	}
 
 	&.dropdown-notification {
-		background-color: $dropdown-notification-bg;
-		color: $dropdown-notification-color;
+		background-color: var(--forum-surface-background);
+		color: var(--forum-accent-color);
 		&, .panel-container & {
-			border-top-color: lighten($dropdown-notification-bg, 10%);
-			border-bottom-color: darken($dropdown-notification-bg, 10%);
+			border-top-color: var(--forum-notification-top-border);
+			border-bottom-color: var(--forum-notification-bottom-border);
 		}
 		strong {
-			color: $dropdown-notification-strong-color;
+			color: var(--forum-notification-strong-color);
 		}
 		a {
 			color: inherit;
 		}
 		p.notification-time, p.notifications_time {
-			color: desaturate(mix($dropdown-notification-bg, $dropdown-notification-color, 30%), 25%);
+			color: var(--forum-notification-time-color);
 		}
 		a.mark_read {
-			background-color: desaturate(if(lightness($dropdown-notification-bg) < 50%, darken($dropdown-notification-bg, 30%), lighten($dropdown-notification-bg, 30%)), 100%);
+			background-color: var(--forum-notification-mark-read-background);
 			&, &:after {
-				color: $dropdown-notification-strong-color;
+				color: var(--forum-notification-strong-color);
 				&:hover {
-					color: $dropdown-notification-color;
+					color: var(--forum-accent-color);
 				}
 			}
 		}
@@ -1559,54 +1554,54 @@ ul.linklist li.responsive-menu a.responsive-menu-link:hover:before, ul.linklist 
 
 	&.bg3 {
 		// Unread
-		background-color: $notification-unread-bg;
-		color: $notification-unread-color;
+		background-color: var(--forum-unread-notification-background);
+		color: var(--forum-rules-color);
 		&, .panel-container & {
-			border-top-color: lighten($notification-unread-bg, 10%);
-			border-bottom-color: darken($notification-unread-bg, 10%);
+			border-top-color: var(--forum-unread-notification-top-border);
+			border-bottom-color: var(--forum-unread-notification-bottom-border);
 		}
 		strong {
-			color: $notification-unread-strong-color;
+			color: var(--forum-unread-notification-strong-color);
 		}
 		a {
 			color: inherit;
 		}
 		p.notification-time, p.notifications_time {
-			color: desaturate(mix($notification-unread-bg, $notification-unread-color, 30%), 25%);
+			color: var(--forum-unread-notification-time-color);
 		}
 		a.mark_read {
-			background-color: desaturate(if(lightness($notification-unread-bg) < 50%, darken($notification-unread-bg, 30%), lighten($notification-unread-bg, 30%)), 100%);
+			background-color: var(--forum-unread-notification-mark-read-background);
 			&, &:after {
-				color: $notification-unread-strong-color;
+				color: var(--forum-unread-notification-strong-color);
 				&:hover {
-					color: $notification-unread-color;
+					color: var(--forum-rules-color);
 				}
 			}
 		}
 	}
 
 	&.dropdown-notification:hover {
-		background-color: $dropdown-notification-hover-bg;
-		color: $dropdown-notification-color;
+		background-color: var(--forum-surface-alt-background);
+		color: var(--forum-accent-color);
 		&, .panel-container & {
-			border-top-color: lighten($dropdown-notification-hover-bg, 10%);
-			border-bottom-color: darken($dropdown-notification-hover-bg, 10%);
+			border-top-color: var(--forum-notification-hover-top-border);
+			border-bottom-color: var(--forum-notification-hover-bottom-border);
 		}
 		strong {
-			color: $dropdown-notification-strong-color;
+			color: var(--forum-notification-strong-color);
 		}
 		a {
 			color: inherit;
 		}
 		p.notification-time, p.notifications_time {
-			color: desaturate(mix($dropdown-notification-hover-bg, $dropdown-notification-color, 30%), 25%);
+			color: var(--forum-notification-hover-time-color);
 		}
 		a.mark_read {
-			background-color: desaturate(if(lightness($dropdown-notification-hover-bg) < 50%, darken($dropdown-notification-hover-bg, 30%), lighten($dropdown-notification-hover-bg, 30%)), 100%);
+			background-color: var(--forum-notification-hover-mark-read-background);
 			&, &:after {
-				color: $dropdown-notification-strong-color;
+				color: var(--forum-notification-strong-color);
 				&:hover {
-					color: $dropdown-notification-color;
+					color: var(--forum-accent-color);
 				}
 			}
 		}
@@ -1619,23 +1614,23 @@ ul.linklist li.responsive-menu a.responsive-menu-link:hover:before, ul.linklist 
 // Colours and backgrounds for imageset.css
 // --------------------------------------------------------------
 .imageset.icon_post_target::after {
-	color: $muted-color;
+	color: var(--forum-muted-color);
 }
 
 .imageset.icon_topic_attach {
 	&:after {
-		color: $muted-color;
+		color: var(--forum-muted-color);
 	}
 }
 
 %imageset-secondary-color {
 	&:after {
-		color: $secondary-color;
+		color: var(--forum-accent-hover-color);
 	}
 }
 
 .imageset.icon_topic_poll {
 	&:after {
-		color: desaturate(mix($primary-color, $block-background, 80%), 30%);
+		color: var(--forum-poll-icon-color);
 	}
 }

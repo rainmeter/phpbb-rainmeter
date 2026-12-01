@@ -1,0 +1,217 @@
+// Website colors and the component colors derived from them.
+@use "sass:map";
+
+// Palette from rainmeter-www's _base.scss.
+$light-palette: (
+	page: #eaf4fd,
+	surface: #fff,
+	line: #cad9e6,
+	text: #102334,
+	muted: #30485e,
+	accent: #0871ae,
+	hover: #004099,
+	header: mix(#004099, #eaf4fd, 6%),
+	panel-border: #c3d9e9,
+	shadow: rgb(0 64 80 / 8%),
+	warning: #795015,
+	code: #e2edf6,
+	code-text: #154969
+);
+
+// Accent and tint colors come from the dark wordmark SVG gradient stops.
+$dark-palette: (
+	page: #071222,
+	surface: #0d1d33,
+	line: #20344e,
+	text: #eaf2fc,
+	muted: #9eafc6,
+	accent: #1da5df,
+	hover: #45c3ed,
+	header: mix(#2d83dc, #071222, 4%),
+	panel-border: rgb(154 229 254 / 14%),
+	shadow: rgb(0 0 0 / 14%),
+	warning: #dfc49a,
+	code: #14283f,
+	code-text: #bfdfff
+);
+
+@function forum-palette($dark) {
+	$palette: if($dark, $dark-palette, $light-palette);
+	$page-background: map.get($palette, page);
+	$surface-background: map.get($palette, surface);
+	$border-color: map.get($palette, line);
+	$text-color: map.get($palette, text);
+	$muted-color: map.get($palette, muted);
+	$accent-color: map.get($palette, accent);
+	$accent-hover-color: map.get($palette, hover);
+	$rules-color: map.get($palette, warning);
+	$overlay-color: if($dark, #0a203a, #fff);
+	$surface-alt-background: mix($surface-background, $page-background, 65%);
+	$reported-background: mix($surface-background, map.get($palette, warning), 90%);
+	$black-color: if($dark, #fff, #000);
+	$light: not $dark;
+	$faint-color: mix($black-color, $page-background, 30%);
+	$bbcode-background: map.get($palette, code);
+	$bbcode-code-color: map.get($palette, code-text);
+	$unread-notification-background: mix($page-background, $rules-color, 90%);
+	$inverse-color: if($dark, #000, #fff);
+
+	@return (
+		// Base palette
+		page-background: $page-background,
+		surface-background: $surface-background,
+		border-color: $border-color,
+		text-color: $text-color,
+		muted-color: $muted-color,
+		accent-color: $accent-color,
+		accent-hover-color: $accent-hover-color,
+		surface-border: map.get($palette, panel-border),
+		rules-color: $rules-color,
+		overlay-color: $overlay-color,
+		bold-text-color: mix($text-color, $muted-color, 75%),
+		surface-alt-background: $surface-alt-background,
+		reported-background: $reported-background,
+		sticky-background: mix($surface-background, $accent-color, 90%),
+		panel-title-color: desaturate(if($light, darken($accent-color, 10%), lighten($accent-color, 10%)), 25%),
+		faint-color: $faint-color,
+		content-top-border: lighten($page-background, 10%),
+		content-bottom-border: darken($page-background, 10%),
+
+		// Navigation and headings
+		active-subsection-background: mix($accent-color, $surface-background, 20%),
+		active-subsection-hover-background: mix($accent-color, $surface-background, 26%),
+		block-title-color: desaturate($accent-color, 5%),
+		breadcrumb-background: rgba($accent-color, 0.045),
+		color-scheme: if($dark, dark, light),
+		control-hover-background: mix($accent-color, $surface-background, 14%),
+		control-hover-border: mix($accent-color, $border-color, 40%),
+		control-hover-color: if($dark, $accent-color, $accent-hover-color),
+		dark-logo-display: if($dark, block, none),
+		dropdown-inner-border: if($light, darken($surface-background, 10%), lighten($surface-background, 10%)),
+		dropdown-shadow: 0 6px 20px map.get($palette, shadow),
+		dropdown-shadow-up: 0 -6px 20px map.get($palette, shadow),
+		forum-description-arrow: fade-out(mix($accent-color, $surface-background, 85%), .2),
+		forum-description-background: fade-out($accent-color, .2),
+		heading-background: if($dark, #064166, #075787),
+		heading-color: if($dark, #d1dfed, #fff),
+		light-logo-display: if($dark, none, block),
+		primary-nav-background: if($dark, mix($accent-color, $surface-background, 6%), mix($surface-background, $page-background, 65%)),
+		primary-nav-hover-background: mix($accent-color, $surface-background, if($dark, 13%, 9%)),
+		primary-nav-selected-background: mix($accent-color, $surface-background, if($dark, 23%, 18%)),
+		selected-tab-line: darken($surface-background, 2.5%),
+		selected-tab-line-wrapper: darken($surface-background, 1%),
+		site-header-background: map.get($palette, header),
+		site-header-border: rgba($border-color, 0.30),
+		tab-color: desaturate($accent-color, 20%),
+		tab-selected-color: mix($text-color, $surface-background, 90%),
+
+		// Posts and topic lists
+		answered-topic-color: if($dark, #7fcf92, #28743d),
+		avatar-background: rgba($accent-color, 0.09),
+		bbcode-background: $bbcode-background,
+		bbcode-inner-border: if($light, darken($bbcode-background, 5%), lighten($bbcode-background, 5%)),
+		bbcode-outer-border: if($light, darken($bbcode-background, 7%), lighten($bbcode-background, 7%)),
+		code-panel-background: if($dark, rgba(#fff, 0.025), $surface-background),
+		code-panel-border: if($dark, #182a40, #dce6ef),
+		code-panel-text: if($dark, $bbcode-code-color, #4f5c72),
+		favorite-topic-color: if($dark, #efc773, #986512),
+		feed-icon-color: mix($muted-color, $surface-background, 50%),
+		forum-list-background: mix($surface-background, $page-background, 40%),
+		inline-code-background: if($dark, $bbcode-background, #dceaf6),
+		nested-quote-background: mix($bbcode-background, $surface-alt-background),
+		pinned-topic-background: if($dark, mix($rules-color, $surface-background, 5%), mix(#df9b55, $surface-background, 13%)),
+		pinned-topic-color: if($dark, $rules-color, #77502d),
+		poll-bar-1: desaturate($accent-hover-color, 30%),
+		poll-bar-2: desaturate($accent-hover-color, 25%),
+		poll-bar-3: desaturate($accent-hover-color, 20%),
+		poll-bar-4: desaturate($accent-hover-color, 10%),
+		poll-icon-color: desaturate(mix($accent-color, $surface-background, 80%), 30%),
+		post-alt-background: mix($surface-background, $page-background, if($dark, 25%, 66%)),
+		post-background: mix($surface-background, $page-background, if($dark, 40%, 80%)),
+		post-notice-background: mix($surface-background, $rules-color, 85%),
+		profile-background: rgba($accent-color, if($dark, 0.06, 0.05)),
+		profile-border: rgba($accent-color, 0.13),
+		profile-icon-shadow-color: if($dark, rgba(#fff, 0.15), rgba(#fff, 0.9)),
+		reported-online-color: mix($reported-background, $accent-hover-color, 50%),
+		reported-post-border: darken($reported-background, 3%),
+		rules-background: mix($page-background, $rules-color, 85%),
+		search-highlight-color: if($light, darken($accent-hover-color, 10%), lighten($accent-hover-color, 10%)),
+		surface-shadow-color: map.get($palette, shadow),
+		topic-row-divider: mix($accent-color, $border-color, 22%),
+		topic-status-color: mix($muted-color, $surface-background, 75%),
+		unread-color: if($dark, #df678f, #a83258),
+
+		// Notifications
+		notification-bottom-border: darken($surface-background, 10%),
+		notification-hover-bottom-border: darken($surface-alt-background, 10%),
+		notification-hover-mark-read-background: desaturate(if(lightness($surface-alt-background) < 50%, darken($surface-alt-background, 30%), lighten($surface-alt-background, 30%)), 100%),
+		notification-hover-time-color: desaturate(mix($surface-alt-background, $accent-color, 30%), 25%),
+		notification-hover-top-border: lighten($surface-alt-background, 10%),
+		notification-mark-read-background: desaturate(if(lightness($surface-background) < 50%, darken($surface-background, 30%), lighten($surface-background, 30%)), 100%),
+		notification-strong-color: desaturate(if(lightness($accent-color) < 50%, darken($accent-color, 30%), lighten($accent-color, 30%)), 100%),
+		notification-time-color: desaturate(mix($surface-background, $accent-color, 30%), 25%),
+		notification-top-border: lighten($surface-background, 10%),
+		unread-notification-background: $unread-notification-background,
+		unread-notification-bottom-border: darken($unread-notification-background, 10%),
+		unread-notification-mark-read-background: desaturate(if(lightness($unread-notification-background) < 50%, darken($unread-notification-background, 30%), lighten($unread-notification-background, 30%)), 100%),
+		unread-notification-strong-color: desaturate(if(lightness($rules-color) < 50%, darken($rules-color, 30%), lighten($rules-color, 30%)), 100%),
+		unread-notification-time-color: desaturate(mix($unread-notification-background, $rules-color, 30%), 25%),
+		unread-notification-top-border: lighten($unread-notification-background, 10%),
+
+		// Forms and controls
+		button-tint: rgba($accent-color, 0.07),
+		drop-target-highlight-outline: rgba($muted-color, 0.5),
+		drop-target-outline: rgba($faint-color, 0.5),
+		form-button-focus-border: mix($surface-background, $accent-color, 20%),
+		moderation-button-icon-color: mix($overlay-color, $accent-hover-color, 85%),
+		panel-translucent-background: rgba($page-background, .3),
+		placeholder-color: mix($text-color, $surface-background, 70%),
+		posting-label-color: mix($text-color, $muted-color, 35%),
+		preferences-panel-background: mix($page-background, $surface-background, 60%),
+		primary-button-icon-color: mix($overlay-color, $accent-color, 85%),
+		primary-form-button-background: mix($surface-background, $inverse-color, 40%),
+		scrollbar-thumb-color: rgba($muted-color, 0.58),
+		toolbar-background: if($dark, rgba($accent-color, 0.1), rgba(#fff, 0.28))
+	);
+}
+
+@mixin theme-properties($palette) {
+	@each $name, $value in $palette {
+		--forum-#{$name}: #{$value};
+	}
+}
+
+$forum-light-palette: forum-palette(false);
+$forum-dark-palette: forum-palette(true);
+
+:root {
+	@include theme-properties($forum-light-palette);
+}
+
+// Keep print on the light palette. An explicit choice overrides the system.
+@media screen {
+	:root[data-theme="dark"] {
+		@include theme-properties($forum-dark-palette);
+	}
+}
+
+@media screen and (prefers-color-scheme: dark) {
+	:root:not([data-theme]) {
+		@include theme-properties($forum-dark-palette);
+	}
+}
+
+// Preserve the specificity and position of dark-only rules in the cascade.
+@mixin dark-theme {
+	@media screen {
+		:where(:root[data-theme="dark"]) & {
+			@content;
+		}
+	}
+
+	@media screen and (prefers-color-scheme: dark) {
+		:where(:root:not([data-theme])) & {
+			@content;
+		}
+	}
+}

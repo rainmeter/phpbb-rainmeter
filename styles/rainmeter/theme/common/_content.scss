@@ -145,7 +145,7 @@ li.row {
 				margin: 5px 0;
 				padding: 0;
 				&.reported {
-					background-color: $block-background-reported;
+					background-color: var(--forum-reported-background);
 				}
 			}
 		}
@@ -1172,13 +1172,13 @@ dd.profile-contact {
 	width: 92px;
 	height: 92px;
 	border-radius: $big-button-border-radius;
-	background: $avatar-background;
+	background: var(--forum-avatar-background);
 
 	&::before,
 	&::after {
 		content: '';
 		position: absolute;
-		background: rgba($muted-color, 0.58);
+		background: var(--forum-scrollbar-thumb-color);
 	}
 
 	&::before {

@@ -1,8 +1,8 @@
 // Adapted from rainmeter-www's navigation and responsive styles.
 .site-header-band {
 	padding-block-start: env(safe-area-inset-top);
-	background: rainmeter-color(header);
-	border-block-end: 1px solid rgba($content-border-color, 0.30);
+	background: var(--forum-site-header-background);
+	border-block-end: 1px solid var(--forum-site-header-border);
 }
 
 .site-header {
@@ -32,7 +32,7 @@
 
 		a {
 			font-size: 16px;
-			color: $muted-color;
+			color: var(--forum-muted-color);
 			text-decoration: none;
 
 			&::after {
@@ -45,12 +45,12 @@
 			}
 
 			&[aria-current] {
-				color: $primary-color;
+				color: var(--forum-accent-color);
 				font-weight: 600;
 			}
 
 			&:hover {
-				color: $secondary-color;
+				color: var(--forum-accent-hover-color);
 			}
 		}
 	}
@@ -86,7 +86,7 @@
 	inset-inline-start: 16px;
 	top: -80px;
 	z-index: 10;
-	background: $block-background;
+	background: var(--forum-surface-background);
 	padding: 12px;
 
 	&:focus {
