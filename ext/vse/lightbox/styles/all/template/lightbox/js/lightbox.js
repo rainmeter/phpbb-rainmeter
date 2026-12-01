@@ -74,10 +74,9 @@
 
   Lightbox.prototype.init = function() {
     var self = this;
-    // Both enable and build methods require the body tag to be in the DOM.
+    // The delegated click handler requires the body tag to be in the DOM.
     $(document).ready(function() {
       self.enable();
-      self.build();
     });
   };
 
@@ -207,6 +206,8 @@
 
   // Show overlay and lightbox. If the image is part of a set, add siblings to album array.
   Lightbox.prototype.start = function($link) {
+    this.build();
+
     var self    = this;
     var $window = $(window);
 
