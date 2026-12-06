@@ -676,7 +676,7 @@ ul.topiclist.forums .responsive-show > strong,
 }
 
 .section-posting .posting-editor-field label,
-.section-posting #smiley-box > strong {
+:is(.section-posting, .section-ucp) #smiley-box > #posting-smilies-heading {
 	@include dark-theme {
 		color: var(--forum-posting-label-color);
 	}
@@ -728,6 +728,25 @@ ul.topiclist.forums .responsive-show > strong,
 }
 
 @media (max-width: 700px) {
+	#pmheader-postingbox {
+		:is(#group_list, #username_list) {
+			box-sizing: border-box;
+			inline-size: 100%;
+		}
+
+		#username_list {
+			display: block;
+		}
+
+		dl.pmlist dd.recipients {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 4px;
+			padding-inline: 0;
+		}
+	}
+
 	.posting-editor-body:has(> .smiley-box > .posting-smilies) {
 		display: flex;
 		flex-direction: column;
@@ -758,7 +777,8 @@ ul.topiclist.forums .responsive-show > strong,
 		}
 	}
 
-	.section-posting .posting-editor-body {
+	.section-posting .posting-editor-body,
+	.posting-editor-body:has(> .smiley-box > .posting-smilies) {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 18%;
 		column-gap: 8px;

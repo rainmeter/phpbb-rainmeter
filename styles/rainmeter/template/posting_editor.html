@@ -61,7 +61,7 @@
 
 	<div class="posting-editor-body">
 		<div id="smiley-box" class="smiley-box">
-			{% set inline_smiley_picker = S_POST_ACTION and not (S_PRIVMSGS or S_UCP_ACTION or S_EDIT_DRAFT) %}
+			{% set inline_smiley_picker = S_POST_ACTION and (S_PRIVMSGS or not S_UCP_ACTION) and not S_EDIT_DRAFT %}
 			<!-- EVENT posting_editor_smilies_before -->
 			<!-- IF S_SMILIES_ALLOWED and .smiley -->
 				<strong id="posting-smilies-heading">{L_SMILIES}</strong>
