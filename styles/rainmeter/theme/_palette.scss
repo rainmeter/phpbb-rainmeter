@@ -139,7 +139,7 @@ $dark-palette: (
 		surface-shadow-color: map.get($palette, shadow),
 		topic-row-divider: mix($accent-color, $border-color, 22%),
 		topic-status-color: mix($muted-color, $surface-background, 75%),
-		unread-color: if($dark, #df678f, #a83258),
+		unread-color: if($dark, #ff9142, #c95400),
 
 		// Notifications
 		notification-bottom-border: darken($surface-background, 10%),
