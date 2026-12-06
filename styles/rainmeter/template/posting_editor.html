@@ -61,16 +61,25 @@
 
 	<div class="posting-editor-body">
 		<div id="smiley-box" class="smiley-box">
+			{% set inline_smiley_picker = S_POST_ACTION and not (S_PRIVMSGS or S_UCP_ACTION or S_EDIT_DRAFT) %}
 			<!-- EVENT posting_editor_smilies_before -->
 			<!-- IF S_SMILIES_ALLOWED and .smiley -->
-				<strong>{L_SMILIES}</strong><br />
+				<strong id="posting-smilies-heading">{L_SMILIES}</strong>
+				{% if inline_smiley_picker %}
+					<div class="posting-smilies" role="region" tabindex="0" aria-labelledby="posting-smilies-heading">
+				{% else %}
+					<br />
+				{% endif %}
 				<!-- BEGIN smiley -->
 					<a href="#" onclick="insert_text('{smiley.A_SMILEY_CODE}', true); return false;"><img src="{smiley.SMILEY_IMG}" width="{smiley.SMILEY_WIDTH}" height="{smiley.SMILEY_HEIGHT}" alt="{smiley.SMILEY_CODE}" title="{smiley.SMILEY_DESC}" /></a>
 				<!-- END smiley -->
+				{% if inline_smiley_picker %}
+					</div>
+				{% endif %}
 			<!-- ENDIF -->
-			<!-- IF S_SHOW_SMILEY_LINK and S_SMILIES_ALLOWED -->
+			{% if S_SHOW_SMILEY_LINK and S_SMILIES_ALLOWED and not inline_smiley_picker %}
 				<br /><a href="{U_MORE_SMILIES}" onclick="popup(this.href, 750, 350, '_phpbbsmilies'); return false;">{L_MORE_SMILIES}</a>
-			<!-- ENDIF -->
+			{% endif %}
 			<!-- EVENT posting_editor_smilies_after -->
 			<!-- IF BBCODE_STATUS -->
 			<div class="bbcode-status">

@@ -686,6 +686,60 @@ ul.topiclist.forums .responsive-show > strong,
 	display: none;
 }
 
+.posting-smilies {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+	align-content: start;
+	gap: 3px;
+	max-block-size: 310px;
+	padding: 3px;
+	overflow-y: auto;
+	overscroll-behavior-y: contain;
+	scrollbar-gutter: stable;
+
+	> a {
+		display: grid;
+		place-items: center;
+		min-inline-size: 0;
+		block-size: 35px;
+		border: 1px solid transparent;
+		border-radius: 3px;
+
+		&:is(:hover, :focus-visible) {
+			border-color: var(--forum-control-hover-border);
+			background: var(--forum-control-hover-background);
+		}
+	}
+
+	&:focus-visible,
+	> a:focus-visible {
+		outline: 2px solid var(--forum-accent-color);
+		outline-offset: -2px;
+	}
+
+	img {
+		max-inline-size: 100%;
+		max-block-size: 30px;
+		margin: 0;
+		object-fit: contain;
+	}
+}
+
+@media (max-width: 700px) {
+	.posting-editor-body:has(> .smiley-box > .posting-smilies) {
+		display: flex;
+		flex-direction: column;
+
+		> .smiley-box {
+			order: 1;
+		}
+	}
+
+	.posting-smilies {
+		max-block-size: 145px;
+	}
+}
+
 @media (width > 700px) {
 	.section-posting fieldset.fields1 > .posting-editor-field {
 		display: grid;
