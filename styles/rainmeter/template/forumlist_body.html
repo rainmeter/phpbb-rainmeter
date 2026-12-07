@@ -37,7 +37,7 @@
 					{% elseif '_locked' in forumrow.FORUM_IMG_STYLE %}
 						{% set forum_icon = 'fa-lock' %}
 					{% else %}
-						{% set forum_icon = 'fa-comment-o' %}
+						{% set forum_icon = forumrow.S_UNREAD_FORUM ? 'fa-comment' : 'fa-comment-o' %}
 					{% endif %}
 					<i class="icon fa-fw row-status-icon {{ forum_icon }}<!-- IF forumrow.S_UNREAD_FORUM --> unread-icon<!-- ENDIF -->" aria-hidden="true"></i>
 					<!-- IF forumrow.S_UNREAD_FORUM --><a href="{forumrow.U_VIEWFORUM}" class="row-item-link"></a><!-- ENDIF -->

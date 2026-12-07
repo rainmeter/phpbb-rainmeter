@@ -4,6 +4,12 @@
 
 'use strict';
 
+function markRowIconRead($rowHeading) {
+	var $icon = $rowHeading.children('.row-status-icon').removeClass('unread-icon');
+	$icon.filter('.fa-comment').removeClass('fa-comment').addClass('fa-comment-o');
+	$icon.filter('.fa-commenting').removeClass('fa-commenting').addClass('fa-commenting-o');
+}
+
 // This callback will mark all forum icons read
 phpbb.addAjaxCallback('mark_forums_read', function(res) {
 	var readTitle = res.NO_UNREAD_POSTS;
@@ -24,7 +30,7 @@ phpbb.addAjaxCallback('mark_forums_read', function(res) {
 		});
 		var $forum = $this.children('dt');
 		$forum.filter('[title="' + unreadTitle + '"]').attr('title', readTitle);
-		$forum.children('.row-status-icon').removeClass('unread-icon');
+		markRowIconRead($forum);
 		$forum.children('a.row-item-link').remove();
 	});
 
@@ -88,7 +94,7 @@ phpbb.addAjaxCallback('mark_topics_read', function(res, updateTopicLinks) {
 		});
 		var $topic = $this.children('dt');
 		$topic.filter('[title="' + unreadTitle + '"]').attr('title', readTitle);
-		$topic.children('.row-status-icon').removeClass('unread-icon');
+		markRowIconRead($topic);
 		$topic.children('a.row-item-link').remove();
 		$topic.children('.list-inner').children('a.unread').remove();
 	});

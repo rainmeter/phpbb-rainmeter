@@ -60,6 +60,27 @@ $button-outer-height:	$button-inner-height + $button-border-width * 2;
 	}
 }
 
+.post-buttons .button-icon-only,
+.button.dropdown-select:has(> .caret) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-block-size: $button-outer-height;
+}
+
+.button.dropdown-select > .caret {
+	display: grid;
+	align-self: stretch;
+	place-items: center;
+	padding-inline: 4.5px;
+
+	// Font Awesome's sort arrow sits below the center of its glyph box.
+	.fa-sort-down {
+		transform: translateY(-2px);
+	}
+}
+
 /* Posting page styles
 ----------------------------------------*/
 .button-search,

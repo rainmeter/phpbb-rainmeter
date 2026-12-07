@@ -955,7 +955,7 @@ dl.row-item:has(> dt > .row-status-icon) {
 	place-items: center;
 	font-size: 22px;
 
-	&:is(.fa-comment-o, .fa-commenting-o) {
+	&:is(.fa-comment, .fa-comment-o, .fa-commenting, .fa-commenting-o) {
 		font-size: 24px;
 
 		&::before {

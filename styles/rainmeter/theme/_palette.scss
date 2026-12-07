@@ -119,8 +119,8 @@ $dark-palette: (
 		forum-list-background: mix($surface-background, $page-background, 40%),
 		inline-code-background: if($dark, $bbcode-background, #dceaf6),
 		nested-quote-background: mix($bbcode-background, $surface-alt-background),
-		pinned-topic-background: if($dark, mix($rules-color, $surface-background, 5%), mix(#df9b55, $surface-background, 13%)),
-		pinned-topic-color: if($dark, $rules-color, #77502d),
+		pinned-topic-background: mix(#54956b, $surface-background, 11%),
+		pinned-topic-color: if($dark, #94bba0, #326348),
 		poll-bar-1: desaturate($accent-hover-color, 30%),
 		poll-bar-2: desaturate($accent-hover-color, 25%),
 		poll-bar-3: desaturate($accent-hover-color, 20%),
@@ -139,7 +139,7 @@ $dark-palette: (
 		surface-shadow-color: map.get($palette, shadow),
 		topic-row-divider: mix($accent-color, $border-color, 22%),
 		topic-status-color: mix($muted-color, $surface-background, 75%),
-		unread-color: if($dark, #ff9142, #c95400),
+		unread-color: if($dark, #d9aa75, #a65300),
 
 		// Notifications
 		notification-bottom-border: darken($surface-background, 10%),
