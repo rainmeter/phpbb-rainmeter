@@ -73,6 +73,7 @@ $button-outer-height:	$button-inner-height + $button-border-width * 2;
 	display: grid;
 	align-self: stretch;
 	place-items: center;
+	margin-inline-start: 6px;
 	padding-inline: 4.5px;
 
 	// Font Awesome's sort arrow sits below the center of its glyph box.

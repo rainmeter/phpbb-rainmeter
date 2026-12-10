@@ -25,7 +25,7 @@
 	}
 }
 
-.cp-main .content {
+.cp-main .content:not(:where(.post.pm .postbody-inner > .content)) {
 	padding: 0;
 }
 
@@ -287,10 +287,16 @@ a.responsive-tab-link {
 
 // Preferences pane layout
 // ----------------------------------------
+$cp-heading-inset: 10px;
+
 .cp-main h2 {
 	border-bottom: none;
 	padding: 0;
-	margin-left: 10px;
+	margin-inline-start: $cp-heading-inset;
+}
+
+.cp-main .post.pm {
+	margin-inline-start: $cp-heading-inset;
 }
 
 // Friends list

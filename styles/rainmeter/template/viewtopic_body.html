@@ -137,7 +137,6 @@
 
 <!-- EVENT viewtopic_body_poll_after -->
 
-{% set current_year = 'now'|date('Y') %}
 <!-- BEGIN postrow -->
 	<!-- EVENT viewtopic_body_postrow_post_before -->
 	<!-- IF postrow.S_FIRST_UNREAD -->
@@ -180,35 +179,7 @@
 		<!-- EVENT viewtopic_body_postrow_custom_fields_after -->
 
 		<!-- EVENT viewtopic_body_contact_fields_before -->
-		<!-- IF postrow.POSTER_POSTS > 0 or postrow.POSTER_JOINED -->
-		<dd class="profile-details">
-			<!-- IF postrow.POSTER_POSTS > 0 -->
-				<span class="profile-posts" title="{L_POSTS}{L_COLON} {postrow.POSTER_POSTS}">
-					<i class="icon fa-trophy" aria-hidden="true"></i>
-					<!-- IF postrow.U_SEARCH !== '' --><a href="{postrow.U_SEARCH}"><!-- ENDIF --><span aria-hidden="true">{postrow.POSTER_POSTS}</span><span class="sr-only">{L_POSTS}{L_COLON} {postrow.POSTER_POSTS}</span><!-- IF postrow.U_SEARCH !== '' --></a><!-- ENDIF -->
-				</span>
-			<!-- ENDIF -->
-			<!-- IF postrow.POSTER_JOINED -->
-				{# phpBB supplies the viewer's formatted date, so only use a standalone four-digit year. #}
-				{% set joined_date = ' ' ~ postrow.POSTER_JOINED|striptags ~ ' ' %}
-				{% set joined_year = null %}
-				{% if joined_date|length >= 6 %}
-					{% for offset in 0..(joined_date|length - 6) %}
-						{% set candidate = joined_date|slice(offset, 6) %}
-						{# phpBB's legacy lexer treats brace quantifiers as template variables. #}
-						{% if joined_year is null and candidate matches '/^[^0-9](?:19|20)[0-9][0-9][^0-9]$/' %}
-							{% set joined_year = candidate|slice(1, 4) %}
-						{% endif %}
-					{% endfor %}
-				{% endif %}
-				<span class="profile-joined" title="{{ (lang('JOINED') ~ lang('COLON') ~ ' ' ~ postrow.POSTER_JOINED)|e('html_attr') }}">
-					<i class="icon fa-graduation-cap" aria-hidden="true"></i>
-					{% if joined_year is not null and joined_year <= current_year %}<span aria-hidden="true">{{ current_year - joined_year }}</span>{% endif %}
-					<span class="sr-only">{L_JOINED}{L_COLON} {postrow.POSTER_JOINED}</span>
-				</span>
-			<!-- ENDIF -->
-		</dd>
-		<!-- ENDIF -->
+		{% include 'post_profile_details.html' with { post_count: postrow.POSTER_POSTS, posts_url: postrow.U_SEARCH, joined: postrow.POSTER_JOINED } %}
 		<!-- EVENT viewtopic_body_contact_fields_after -->
 
 		</dl>
