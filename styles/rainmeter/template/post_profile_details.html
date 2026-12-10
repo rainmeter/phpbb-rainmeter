@@ -1,0 +1,30 @@
+{% if post_count > 0 or joined %}
+	<dd class="profile-details">
+		{% if post_count > 0 %}
+			<span class="profile-posts" title="{L_POSTS}{L_COLON} {{ post_count }}">
+				<i class="icon fa-trophy" aria-hidden="true"></i>
+				{% if posts_url %}<a href="{{ posts_url|raw }}">{% endif %}<span aria-hidden="true">{{ post_count }}</span><span class="sr-only">{L_POSTS}{L_COLON} {{ post_count }}</span>{% if posts_url %}</a>{% endif %}
+			</span>
+		{% endif %}
+		{% if joined %}
+			{# phpBB supplies the viewer's formatted date, so only use a standalone four-digit year. #}
+			{% set joined_date = ' ' ~ joined|striptags ~ ' ' %}
+			{% set joined_year = null %}
+			{% set current_year = 'now'|date('Y') %}
+			{% if joined_date|length >= 6 %}
+				{% for offset in 0..(joined_date|length - 6) %}
+					{% set candidate = joined_date|slice(offset, 6) %}
+					{# phpBB's legacy lexer treats brace quantifiers as template variables. #}
+					{% if joined_year is null and candidate matches '/^[^0-9](?:19|20)[0-9][0-9][^0-9]$/' %}
+						{% set joined_year = candidate|slice(1, 4) %}
+					{% endif %}
+				{% endfor %}
+			{% endif %}
+			<span class="profile-joined" title="{{ (lang('JOINED') ~ lang('COLON') ~ ' ' ~ joined)|e('html_attr') }}">
+				<i class="icon fa-graduation-cap" aria-hidden="true"></i>
+				{% if joined_year is not null and joined_year <= current_year %}<span aria-hidden="true">{{ current_year - joined_year }}</span>{% endif %}
+				<span class="sr-only">{L_JOINED}{L_COLON} {{ joined|raw }}</span>
+			</span>
+		{% endif %}
+	</dd>
+{% endif %}
