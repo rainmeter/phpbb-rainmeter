@@ -43,10 +43,13 @@
 
 </form>
 
-<div class="team-credits" style="margin-top: 20px; text-align: center; color: var(--forum-muted-color); font-size: 0.875rem; line-height: 1.6;">
+<!-- INCLUDE jumpbox.html -->
+
+{% set team_credits %}
+<div class="page-width team-credits" style="padding-inline: 12px; text-align: center; color: var(--forum-muted-color); font-size: 0.875rem; line-height: 1.6;">
 	{{ CREDIT_LINE }}<br />
 	Hosting courtesy of <a href="https://osuosl.org/">The Open Source Lab at Oregon State University</a>
 </div>
+{% endset %}
 
-<!-- INCLUDE jumpbox.html -->
 <!-- INCLUDE overall_footer.html -->

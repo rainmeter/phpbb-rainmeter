@@ -7,7 +7,10 @@
 
 </div>
 
-<footer id="page-footer" class="rainmeter-footer">
+{% if team_credits is defined %}
+	{{ team_credits }}
+{% endif %}
+<footer id="page-footer" class="rainmeter-footer"{% if team_credits is defined %} style="margin-block-start: 12px;"{% endif %}>
 	<div class="page-width rainmeter-footer-row">
 		<div>
 			© 2026 Rainmeter Team
